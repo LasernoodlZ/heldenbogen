@@ -1,0 +1,488 @@
+{
+ "kind": "character",
+ "id": "testbarde",
+ "name": "Testbarde",
+ "species": {
+  "name": "Halbelf"
+ },
+ "background": "Unterhaltungskünstler",
+ "alignment": "Chaotisch Neutral",
+ "size": "Mittel",
+ "height": "1,83 m",
+ "speed": "9 m",
+ "senses": "Dunkelsicht 18 m",
+ "languages": "Gemeinsprache, Elfisch, Zwergisch, Goblinisch, Infernalisch",
+ "xp": 5456,
+ "classes": [
+  {
+   "id": "barde",
+   "name": "Barde",
+   "level": 4,
+   "subclass": "Schule des Wissens"
+  }
+ ],
+ "abilities": {
+  "str": 8,
+  "dex": 15,
+  "con": 10,
+  "int": 14,
+  "wis": 12,
+  "cha": 18
+ },
+ "saves": [
+  "dex",
+  "cha"
+ ],
+ "skills": {
+  "geschichte": 1,
+  "nachforschungen": 1,
+  "akrobatik": 1,
+  "fingerfertigkeit": 1,
+  "motiv-erkennen": 1,
+  "wahrnehmung": 1,
+  "taeuschen": 1,
+  "auftreten": 2,
+  "ueberzeugen": 2
+ },
+ "flags": {},
+ "bonuses": {},
+ "ac": {
+  "base": 11,
+  "dex": "full",
+  "shield": false,
+  "bonus": 0
+ },
+ "hp": {
+  "max": 23,
+  "current": 23,
+  "temp": 0
+ },
+ "hitDice": {
+  "die": 8,
+  "used": 0
+ },
+ "deathSaves": {
+  "success": 0,
+  "failure": 0
+ },
+ "heroicInspiration": false,
+ "conditions": [],
+ "exhaustion": 0,
+ "concentration": null,
+ "proficiencies": {
+  "armor": "Leichte Rüstung",
+  "weapons": "Einfache Waffen",
+  "tools": "Laute"
+ },
+ "attacks": [
+  {
+   "id": "a-d",
+   "name": "Dolch",
+   "ability": "dex",
+   "proficient": true,
+   "dice": "1W4",
+   "bonus": 0,
+   "addMod": true,
+   "type": "Stich",
+   "range": "Nahkampf 1,5 m oder Wurf 6/18 m",
+   "notes": "Finesse, leicht, Wurfwaffe"
+  },
+  {
+   "id": "a-e",
+   "name": "Dolch (Zweithand)",
+   "ability": "dex",
+   "proficient": true,
+   "dice": "1W4",
+   "bonus": 0,
+   "addMod": false,
+   "type": "Stich",
+   "range": "Nahkampf 1,5 m oder Wurf 6/18 m",
+   "notes": "Bonusaktion nach einem Angriff mit einer leichten Waffe"
+  }
+ ],
+ "resources": [
+  {
+   "id": "r-f",
+   "name": "Bardische Inspiration",
+   "classRef": {
+    "classId": "barde",
+    "resourceId": "bardische_inspiration"
+   },
+   "used": 0,
+   "note": "Auch für Schnitte (Reaktion)"
+  }
+ ],
+ "spellcasting": {
+  "used": {},
+  "pactUsed": 0,
+  "slotOverride": {}
+ },
+ "spells": [
+  {
+   "id": "s-g",
+   "ref": "gehaessiger-spott",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": "Auf dem Papierbogen: Spöttischer Hohn"
+  },
+  {
+   "id": "s-h",
+   "ref": "botschaft",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": "Auf dem Papierbogen: Nachricht"
+  },
+  {
+   "id": "s-i",
+   "ref": "taschenspielerei",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-j",
+   "ref": "sprachen-verstehen",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-k",
+   "ref": "wunden-heilen",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-l",
+   "ref": "heilendes-wort",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-m",
+   "ref": "identifizieren",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-n",
+   "ref": "donnerwoge",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": "Auf dem Papierbogen: Donnerschlag"
+  },
+  {
+   "id": "s-o",
+   "ref": "dissonantes-fluestern",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-p",
+   "ref": "einfluesterung",
+   "prepared": true,
+   "always": false,
+   "source": "Barde",
+   "free": null,
+   "note": ""
+  },
+  {
+   "id": "s-q",
+   "ref": "segnen",
+   "prepared": true,
+   "always": true,
+   "source": "Feenberührt",
+   "free": {
+    "max": 1,
+    "used": 0,
+    "reset": "long"
+   },
+   "note": ""
+  },
+  {
+   "id": "s-r",
+   "ref": "nebelschritt",
+   "prepared": true,
+   "always": true,
+   "source": "Feenberührt",
+   "free": {
+    "max": 1,
+    "used": 0,
+    "reset": "long"
+   },
+   "note": ""
+  }
+ ],
+ "features": [
+  {
+   "id": "f-1",
+   "name": "Zauberwirken",
+   "source": "Barde",
+   "text": "Zauberwirken mit Charisma als Zauberwirkungsmerkmal.",
+   "level": 1
+  },
+  {
+   "id": "f-2",
+   "name": "Bardische Inspiration",
+   "source": "Barde",
+   "text": "Bonusaktion: Kreatur in 18 m erhält Bardische Inspiration (W6). Einsätze = max(1, CHA-Mod). Lange Rast.",
+   "level": 1
+  },
+  {
+   "id": "f-3",
+   "name": "Tausendsassa",
+   "source": "Barde",
+   "text": "Halber Übungsbonus auf alle Fertigkeiten, in denen du keine Übung hast.",
+   "level": 2
+  },
+  {
+   "id": "f-4",
+   "name": "Expertise",
+   "source": "Barde",
+   "text": "Wähle 2 Fertigkeiten mit Übung: Doppelter Übungsbonus.\n\nGewählt: Auftreten und Überzeugen.",
+   "level": 2
+  },
+  {
+   "id": "f-5",
+   "name": "Barden-Unterklasse",
+   "source": "Barde",
+   "text": "Wähle eine Bardenschule (Unterklasse).",
+   "level": 3
+  },
+  {
+   "id": "f-6",
+   "name": "Bonus-Fertigkeiten",
+   "source": "Schule des Wissens",
+   "text": "Du erhältst Übung in 3 Fertigkeiten deiner Wahl.\n\nTrage die drei gewählten Fertigkeiten hier ein.",
+   "level": 3
+  },
+  {
+   "id": "f-7",
+   "name": "Schnitte",
+   "source": "Schule des Wissens",
+   "text": "Du lernst 2 Schnitte deiner Wahl. Wenn eine Kreatur in 18 m einen Angriffs-, Rettungs- oder Fähigkeitswurf macht, kannst du als Reaktion einen Schnitt einsetzen und einen W6 vom Ergebnis abziehen. Du kannst diese Fähigkeit einsetzen, nachdem du den Wurf siehst, aber bevor der Effekt eintritt. Du erhältst Schnitte aus dem Barden-Schnitte-Pool.",
+   "level": 3
+  },
+  {
+   "id": "f-8",
+   "name": "Feenberührt",
+   "source": "Talent",
+   "text": "Talent auf Stufe 4. Charisma +1 (17 → 18).\n\nDu hast Nebelschritt und Segnen immer vorbereitet. Jeden der beiden Zauber kannst du einmal pro langer Rast ohne Zauberplatz wirken, außerdem ganz normal mit deinen Zauberplätzen.",
+   "level": 4
+  },
+  {
+   "id": "f-9",
+   "name": "Dunkelsicht",
+   "source": "Halbelf",
+   "text": "Du siehst im Dämmerlicht im Umkreis von 18 m wie bei hellem Licht und in Dunkelheit wie bei Dämmerlicht (nur Graustufen)."
+  },
+  {
+   "id": "f-a",
+   "name": "Feenabstammung",
+   "source": "Halbelf",
+   "text": "Vorteil bei Rettungswürfen gegen den Zustand Bezaubert. Magie kann dich nicht einschläfern."
+  },
+  {
+   "id": "f-b",
+   "name": "Fertigkeitsvielfalt",
+   "source": "Halbelf",
+   "text": "Übung in zwei zusätzlichen Fertigkeiten deiner Wahl."
+  },
+  {
+   "id": "f-c",
+   "name": "Unterhaltungskünstler",
+   "source": "Hintergrund",
+   "text": "Hintergrund aus dem Spielerhandbuch. Fertigkeiten, Werkzeug und Herkunftstalent hier ergänzen."
+  }
+ ],
+ "inventory": [
+  {
+   "id": "i-s",
+   "name": "Lederrüstung",
+   "qty": 1,
+   "equipped": true,
+   "attune": false,
+   "attuned": false,
+   "notes": "RK 11 + GE",
+   "text": ""
+  },
+  {
+   "id": "i-t",
+   "name": "Dolch",
+   "qty": 2,
+   "equipped": true,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-u",
+   "name": "Laute",
+   "qty": 1,
+   "equipped": true,
+   "attune": false,
+   "attuned": false,
+   "notes": "Zauberfokus",
+   "text": ""
+  },
+  {
+   "id": "i-v",
+   "name": "Rucksack",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-w",
+   "name": "Öl (Flasche)",
+   "qty": 7,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-x",
+   "name": "Rationen",
+   "qty": 10,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-y",
+   "name": "Bettrolle",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-z",
+   "name": "Glocke",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-10",
+   "name": "Zunderbüchse",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-11",
+   "name": "Wasserschlauch",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-12",
+   "name": "Spiegel",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-13",
+   "name": "Laterne",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-14",
+   "name": "Kostüm",
+   "qty": 3,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "",
+   "text": ""
+  },
+  {
+   "id": "i-15",
+   "name": "Heiltrank",
+   "qty": 1,
+   "equipped": false,
+   "attune": false,
+   "attuned": false,
+   "notes": "Stellt 2W4+2 TP wieder her",
+   "text": ""
+  },
+  {
+   "id": "i-17",
+   "name": "Ring des bezaubernden Wortes",
+   "qty": 1,
+   "equipped": true,
+   "attune": false,
+   "attuned": false,
+   "notes": "1× pro Tag: ein Rettungswurf scheitert",
+   "text": "",
+   "charges": {
+    "max": 1,
+    "used": 0,
+    "reset": "day"
+   }
+  }
+ ],
+ "coins": {
+  "cp": 5,
+  "sp": 1,
+  "ep": 0,
+  "gp": 0,
+  "pp": 0
+ },
+ "notes": {},
+ "portrait": null,
+ "log": [],
+ "updatedAt": 1797002749732
+}

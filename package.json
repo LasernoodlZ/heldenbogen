@@ -1,0 +1,10 @@
+{
+  "name": "heldenbogen",
+  "private": true,
+  "type": "module",
+  "description": "Charakterbogen-App für D&D (Regeln 2024, SRD 5.2.1)",
+  "scripts": {
+    "test": "node --test test/rules.test.mjs",
+    "build:data": "node scripts/build-spells.mjs && node scripts/build-rules.mjs"
+  }
+}
