@@ -285,5 +285,58 @@ export function applyHealing(c, amount) {
   return c;
 }
 
+// ---------- Klassen- und Unterklassenmerkmale ----------
+// Alle Merkmale aus den Regeldaten, die zu den Klassen des Charakters gehören (auch künftige Stufen)
+export function classFeatureDefs(c) {
+  const out = [];
+  for (const k of c.classes || []) {
+    const def = classDef(k.id);
+    if (!def) continue;
+    for (let l = 1; l <= 20; l++) {
+      for (const f of def.levels?.[l]?.features || []) out.push({ ...f, level: f.level || l, owner: def.name, classId: k.id, active: l <= k.level });
+    }
+    const sub = k.subclass ? subclassDef(k.id, k.subclass) : null;
+    for (const [l, list] of Object.entries(sub?.featuresByLevel || {})) {
+      for (const f of list) out.push({ ...f, level: f.level || Number(l), owner: sub.name, classId: k.id, subclass: true, active: Number(l) <= k.level });
+    }
+  }
+  return out.sort((a, b) => a.level - b.level);
+}
+export function featureDef(key) {
+  if (!key || !RULES) return null;
+  for (const c of RULES.classes) for (const l of Object.values(c.levels || {})) for (const f of l.features || []) if (f.key === key) return { ...f, owner: c.name, classId: c.id };
+  for (const s of RULES.subclasses) for (const list of Object.values(s.featuresByLevel || {})) for (const f of list) if (f.key === key) return { ...f, owner: s.name, classId: s.classId, subclass: true };
+  return null;
+}
+// Ist das Merkmal auf der aktuellen Stufe schon freigeschaltet?
+export function featureActive(c, def) {
+  if (!def) return true;
+  const k = (c.classes || []).find((x) => x.id === def.classId);
+  return !!k && k.level >= (def.level || 1);
+}
+// Ressource des Charakters, auf die ein Merkmal zugreift (z. B. Schneidende Worte → Bardische Inspiration)
+export function linkedResource(c, uses) {
+  if (!uses) return null;
+  const r = (c.resources || []).find((x) => x.classRef?.classId === uses.classId && x.classRef?.resourceId === uses.resourceId);
+  return r ? { raw: r, info: resourceInfo(c, r) } : null;
+}
+
+// Woher eine Fertigkeitsübung stammt: von Hand eingetragen, sonst „Expertise“ bei doppeltem Übungsbonus
+export function skillSource(c, id) {
+  const own = c.skillSources?.[id];
+  if (skillRank(c, id) === 2) return own ? `${own} · Expertise` : 'Expertise';
+  return skillRank(c, id) === 1 ? own || '' : '';
+}
+
+// Höchstzahl vorbereiteter Zauber laut Klassentabelle (ohne „stets vorbereitete“)
+export function preparedMax(c) {
+  let sum = 0; let any = false;
+  for (const k of c.classes || []) {
+    const t = classDef(k.id)?.preparedByLevel;
+    if (t) { any = true; sum += t[Math.min(20, k.level)] || 0; }
+  }
+  return any ? sum : null;
+}
+
 export const hitDieOf = (c) => Number(c.hitDice?.die) || classDef(c.classes?.[0]?.id)?.hitDie || 8;
 export const hitDiceTotal = (c) => totalLevel(c);

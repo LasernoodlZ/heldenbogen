@@ -1,0 +1,1240 @@
+{
+ "classes": {
+  "barbar": [
+   {
+    "level": 1,
+    "name": "Kampfrausch",
+    "text": "Eine Urmacht namens Kampfrausch gewährt dir außergewöhnliche Macht und Zähigkeit. Du kannst dich als Bonusaktion in Kampfrausch versetzen, sofern du keine schwere Rüstung trägst.\n\nBarbarenmerkmale Stufe Übungsbonus Klassenmerkmale Kampfrausch-Anzahl Kampfrausch-Schaden Waffenbeherrschung 1 +2 Kampfrausch, Ungerüstete Verteidigung, Waffenbeherrschung 2 +2 2 2 +2 Gefahrengespür, Rücksichtsloser Angriff 2 +2 2 3 +2 Barbaren Unterklasse, Urwissen 3 +2 2 4 +2 Attributswerterhöhung 3 +2 3 5 +3 Zusätzlicher Angriff, Schnelle Bewegung 3 +2 3 6 +3 Unterklassenmerkmal 4 +2 3 7 +3 Instinktiver Sprung, Wilder Instinkt 4 +2 3 8 +3 Attributswerterhöhung 4 +2 3 9 +4 Brutaler Hieb 4 +3 3 10 +4 Unterklassenmerkmal 4 +3 4 11 +4 Unerbittlicher Kampfrausch 4 +3 4 12 +4 Attributswerterhöhung 5 +3 4 13 +5 Verbesserter Brutaler Hieb 5 +3 4 14 +5 Unterklassenmerkmal 5 +3 4 15 +5 Anhaltender Kampfrausch 5 +3 4 16 +5 Attributswerterhöhung 5 +4 4 17 +6 Verbesserter Brutaler Hieb 6 +4 4 18 +6 Unbändige Stärke 6 +4 4 19 +6 Epische Gabe 6 +4 4 20 +6 Meister der Wildnis 6 +4 4 Wie oft du dies tun kannst, ist in der Spalte „Kampfrausch“ der Tabelle „Barbarenmerkmale“ nach Barbarenstufe aufgeführt. Nach einer kurzen Rast erhältst du eine verbrauchte Anwendung zurück. Nach einer langen Rast erhältst du alle verbrauchten Anwendungen zurück.\n\nSolange dein Kampfrausch aktiv ist, gelten für ihn folgende Regeln:\n\nSchadensresistenz: Du bist gegen Hieb-, Stichund Wuchtschaden resistent.\n\nKampfrausch-Schaden: Wenn du einen Angriff ausführst, der Stärke erfordert – entweder mit einer Waffe oder als waffenlosen Angriff –, und dem Ziel Schaden zufügst, erhältst du einen Bonus auf den Schaden, der sich erhöht, wenn du Barbarenstufen hinzugewinnst. Dies ist in der Spalte „Kampfrausch-Schaden“ der Tabelle „Barbarenmerkmale“ aufgeführt.\n\nStärkevorteil: Du bist bei Stärkewürfen und Stärkerettungswürfen im Vorteil.\n\nKeine Konzentration und keine Zauber:\n\nDu kannst keine Konzentration aufrechterhalten und keine Zauber wirken.\n\nWirkungsdauer: Der Kampfrausch währt bis zum Ende deines nächsten Zugs und endet vorzeitig, wenn du schwere Rüstung anlegst oder kampfunfähig wirst. Wenn dein Kampfrausch in deinem nächsten Zug noch aktiv ist, kannst du ihn um eine weitere Runde verlängern, indem du eine der folgenden Handlungen ausführst:\n\n• Führe einen Angriffswurf gegen einen Gegner aus.\n\n• Zwinge einen Gegner, einen Rettungswurf auszuführen.\n\n• Führe eine Bonusaktion aus, um deinen Kampfrausch zu verlängern.\n\nWann immer der Kampfrausch verlängert wird, währt er bis zum Ende deines nächsten Zugs. Du kannst einen Kampfrausch bis zu zehn Minuten lang aufrechterhalten."
+   },
+   {
+    "level": 1,
+    "name": "Ungerüstete Verteidigung",
+    "text": "Wenn du keine Rüstung trägst, entspricht deine Basis-Rüstungsklasse 10 plus deinem Geschicklichkeitsmodifikator plus deinem Konstitutionsmodifikator. Von diesem Vorzug profitierst du auch, wenn du einen Schild verwendest."
+   },
+   {
+    "level": 1,
+    "name": "Waffenbeherrschung",
+    "text": "Deine Vertrautheit mit Waffen gestattet dir, die Meisterschaftseigenschaften zweier Arten von einfachen Nahkampfwaffen oder Nahkampf-Kriegswaffen deiner Wahl wie Zweihandäxten und Beilen zu verwenden. Wann immer du eine lange Rast beendest, kannst du Waffenübungen ausführen und eine dieser Waffenentscheidungen ändern. Wenn du bestimmte Barbarenstufen erreichst, erhältst du das Attribut zum Verwenden der Meisterschaftseigenschaften von mehr Waffenarten, wie in der Spalte „Waffenbeherrschung“ der Tabelle „Barbarenmerkmale“ dargestellt."
+   },
+   {
+    "level": 2,
+    "name": "Gefahrengespür",
+    "text": "Du bekommst du einen untrüglichen Sinn dafür, ob die Dinge so sind, wie sie sein sollten, sodass du Gefahren besser ausweichen kannst. Du bist bei Geschicklichkeitsrettungswürfen im Vorteil, sofern du nicht kampfunfähig bist."
+   },
+   {
+    "level": 2,
+    "name": "Rücksichtsloser Angriff",
+    "text": "Du kannst deine Verteidigung völlig außer Acht lassen und mit noch mehr Wildheit angreifen. Bei deinem ersten Angriffswurf in deinem Zug kannst du beschließen, einen Rücksichtslosen Angriff auszuführen. Damit sind deine Angriffswürfe, die Stärke erfordern, bis zum Beginn deines nächsten Zugs im Vorteil, doch Angriffswürfe gegen dich sind in dieser Zeit ebenfalls im Vorteil."
+   },
+   {
+    "level": 3,
+    "name": "Barbaren-Unterklasse",
+    "text": "Du erhältst eine Barbaren-Unterklasse deiner Wahl. Die Unterklasse Pfad des Berserkers wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Barbarenstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Barbarenstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 3,
+    "name": "Urwissen",
+    "text": "Du erhältst Übung in einer weiteren Fertigkeit deiner Wahl aus der Liste von Fertigkeiten, die für Barbaren auf der 1. Stufe verfügbar sind.\n\nAußerdem kannst du während deines Kampfrauschs Urmacht kanalisieren, wenn du bestimmte Aufgaben auszuführen versuchst. Wann immer du einen Attributswurf unter Verwendung einer der folgenden Fertigkeiten ausführst, kannst du ihn auch dann als Stärkewurf ausführen, wenn er sonst ein anderes Attribut erfordert: Akrobatik, Einschüchtern, Heimlichkeit, Überlebenskunst oder Wahrnehmung. Wenn du dieses Attribut verwendest, repräsentiert deine Stärke die Urmacht, die in dir kreist, um deine Beweglichkeit, deine Haltung und deine Sinne zu optimieren."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Barbarenstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Schnelle Bewegung",
+    "text": "Deine Bewegungsrate erhöht sich um drei Meter, sofern du keine schwere Rüstung trägst."
+   },
+   {
+    "level": 5,
+    "name": "Zusätzlicher Angriff",
+    "text": "Du kannst jetzt zweimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 7,
+    "name": "Instinktiver Sprung",
+    "text": "Als Teil der Bonusaktion, mit der du dich in Kampfrausch versetzt, kannst du bis zur Hälfte deiner Bewegungsrate zurücklegen."
+   },
+   {
+    "level": 7,
+    "name": "Wilder Instinkt",
+    "text": "Deine Instinkte sind derart geschärft, dass du bei Initiativewürfen im Vorteil bist."
+   },
+   {
+    "level": 9,
+    "name": "Brutaler Hieb",
+    "text": "Wenn du Rücksichtsloser Angriff einsetzt, kannst du in deinem Zug bei einem stärkebasierten Angriffswurf deiner Wahl auf den Vorteil verzichten. Der ausgewählte Angriffswurf darf nicht im Nachteil sein. Wenn der ausgewählte Angriffswurf trifft, erleidet das Ziel zusätzlich 1W10 Schaden des Typs, den auch die Waffe oder der waffenlose Angriff bewirkt, und du kannst einen Effekt des Brutalen Hiebs deiner Wahl bewirken. Folgende Effekte stehen zur Auswahl: Kraftvoller Hieb: Das Ziel wird in gerader Linie 4,5 Meter weit von dir weggestoßen. Du kannst dich dann um bis zur Hälfte deiner Bewegungsrate in gerader Linie auf das Ziel zubewegen, ohne Gelegenheitsangriffe zu provozieren.\n\nSchenkelhieb: Die Bewegungsrate des Ziels ist bis zum Beginn deines nächsten Zugs um 4,5 Meter verringert. Es kann immer nur ein Schenkelhieb wirken – jeweils der letzte."
+   },
+   {
+    "level": 11,
+    "name": "Unerbittlicher Kampfrausch",
+    "text": "Dein Kampfrausch versetzt dich in die Lage, trotz schwerer Verletzungen weiterzukämpfen. Wenn deine Trefferpunkte auf 0 sinken, während du im Kampfrausch bist, stirbst du nicht sofort, sondern führst einen SG-10-Konstitutionsrettungswurf aus. Bei einem Erfolg erhältst du Trefferpunkte in doppelter Höhe deiner Barbarenstufe.\n\nJedes Mal, wenn du dieses Merkmal nutzt, erhöht sich der SG um 5. Nach einer kurzen oder langen Rast sinkt der SG wieder auf 10."
+   },
+   {
+    "level": 13,
+    "name": "Verbesserter Brutaler Hieb",
+    "text": "Du hast neue wilde Angriffsmethoden verfeinert. Nun stehen folgende Effekte des Brutalen Hiebs zur Auswahl:\n\nWankendmachender Hieb: Das Ziel ist bei seinem nächsten Rettungswurf im Nachteil und kann bis zum Beginn deines nächsten Zugs keine Gelegenheitsangriffe ausführen.\n\nEntzweiender Hieb: Vor Beginn deines nächsten Zugs erhält der nächste Angriffswurf, den eine andere Kreatur gegen das Ziel ausführt, einen Bonus von +5. Ein Angriffswurf kann nur jeweils einen Bonus durch Entzweiender Hieb erhalten."
+   },
+   {
+    "level": 15,
+    "name": "Anhaltender Kampfrausch",
+    "text": "Wenn du die Initiative auswürfelst, kannst du alle verbrauchten Anwendungen von Kampfrausch zurückerhalten. Gelingt dies, so ist es erst nach einer langen Rast erneut möglich.\n\nAußerdem ist dein Kampfrausch so wild, dass er nun zehn Minuten lang erhalten bleibt, ohne dass du ihn zwischen den Runden verlängern musst. Deine Kampfrausch endet vorzeitig, wenn du bewusstlos (nicht nur kampfunfähig) wirst oder schwere Rüstung anlegst."
+   },
+   {
+    "level": 17,
+    "name": "Verbesserter Brutaler Hieb",
+    "text": "Der zusätzliche Schaden deines Brutalen Hiebs wird auf 2W10 erhöht. Außerdem kannst du zwei verschiedene Effekte von Brutaler Hieb verwenden, wann immer du dieses Merkmal einsetzt."
+   },
+   {
+    "level": 18,
+    "name": "Unbändige Stärke",
+    "text": "Wenn das Gesamtergebnis deines Stärkewurfs oder Stärkerettungswurfs unter deinem Stärkewert liegt, kannst du diesen statt des Gesamtergebnisses verwenden."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Unwiderstehlichen Angriffs wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Meister der Wildnis",
+    "text": "Du verkörperst Urmacht. Deine Werte für Stärke und Konstitution werden um 4 erhöht (auf höchstens 25)."
+   }
+  ],
+  "barde": [
+   {
+    "level": 1,
+    "name": "Bardische Inspiration",
+    "text": "Du kannst andere durch Worte, Musik oder Tänze übernatürlich stark inspirieren. Diese Inspiration wird durch einen Bardische-Inspiration-Würfel (W6) repräsentiert.\n\nBardische Inspiration verwenden: Du kannst als Bonusaktion eine andere Kreatur im Abstand von bis zu 18 Metern von dir inspirieren, die dich hören oder sehen kann. Diese Kreatur erhält einen deiner Bardische-Inspiration-Würfel. Eine Kreatur darf immer nur über einen Bardische-Inspiration-Würfel verfügen.\n\nEinmal innerhalb der nächsten Stunde gilt:\n\nWenn die Kreatur bei einer W20-Prüfung scheitert, kann sie mit dem Bardische-Inspiration-Würfel würfeln, das Ergebnis der Prüfung hinzufügen und so aus dem Misserfolg möglicherweise einen Erfolg machen. Ein Bardische-Inspiration-Würfel wird verbraucht, wenn mit ihm gewürfelt wird.\n\nAnzahl der Anwendungen: Die Anzahl der möglichen Anwendungen deines Bardische-Inspiration-Würfels entspricht deinem Charismamodifikator (mindestens einmal). Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück.\n\nAuf höheren Stufen: Dein Bardische-Inspiration-Würfel verändert sich, wenn du bestimmte Bardenstufen erreichst, wie in der Spalte „Bardenwürfel“ der Tabelle „Bardenmerkmale“ dargestellt.\n\nDer Würfel wird auf der 5. Stufe zu W8, auf der 10. Stufe zu W10 und auf der 15. Stufe zu W12."
+   },
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Du hast gelernt, durch deine bardischen Künste Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Bardenzaubern verwendest, die in der Zauberliste des Barden weiter hinten in dieser Klassenbeschreibung aufgeführt sind.\n\nZaubertricks: Du beherrschst zwei Zaubertricks deiner Wahl aus der Zauberliste des Barden.\n\nGehässiger Spott und Tanzende Lichter werden empfohlen.\n\nWann immer du eine Bardenstufe erhältst, kannst du einen deiner Zaubertricks mit einem anderen Zaubertrick deiner Wahl aus der Zauberliste des Barden ersetzen.\n\nWenn du die 4. und 10. Bardenstufe erreichst, erlernst du einen weiteren Zaubertrick deiner Wahl aus der Zauberliste des Barden, wie in der Spalte „Zaubertricks“ der Tabelle „Bardenmerkmale“ dargestellt.\n\nZauberplätze: Die Tabelle „Bardenmerkmale“ zeigt, wie viele Zauberplätze dir zum Wirken deiner Zauber ab dem 1. Grad zur Verfügung stehen.\n\nDu erhältst alle verbrauchten Zauberplätze nach einer langen Rast zurück.\n\nVorbereitete Zauber ab dem 1. Grad: Du bereitest die Liste der Zauber ab dem 1. Grad vor, die dir mit diesem Merkmal zur Verfügung stehen. Wähle zu Beginn vier Zauber des 1. Grades aus der Zauberliste des Barden aus. Dissonantes Flüstern, Heilendes Wort, Person bezaubern und Sprühende Farben werden empfohlen.\n\nDie Anzahl der Zauber auf deiner Liste erhöht sich, wenn du weitere Bardenstufen erhältst, wie in der Spalte „Vorbereitete Zauber“ der Tabelle „Bardenmerkmale“ dargestellt. Wann immer sich diese Anzahl erhöht, wählst du zusätzliche Zauber aus der Zauberliste des Barden aus, bis die Anzahl von Zaubern auf deiner Liste der Anzahl entspricht, die in der Tabelle aufgeführt ist. Der Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen. Beispiel: Wenn du ein Barde der 3. Stufe bist, kann deine Liste vorbereiteter Zauber sechs Zauber des 1. und 2. Grades in beliebiger Kombination enthalten.\n\nWenn ein anderes Bardenmerkmal dir Zauber gibt, die du stets vorbereitet hast, zählen diese Zauber nicht bei der Anzahl von Zaubern, die du mit diesem Merkmal vorbereiten kannst. Ansonsten zählen diese Zauber jedoch als Bardenzauber für dich.\n\nDeine vorbereiteten Zauber ändern: Wann immer du eine Bardenstufe erhältst, kannst du einen der Zauber auf deiner Liste mit einem anderen Bardenzauber ersetzen, für den du Zauberplätze hast. Attribut zum Zauberwirken: Dein Attribut zum Wirken der Bardenzauber ist Charisma.\n\nZauberfokus: Du kannst ein Musikinstrument als Zauberfokus für deine Bardenzauber verwenden."
+   },
+   {
+    "level": 2,
+    "name": "Alleskönner",
+    "text": "Du kannst die Hälfte deines Übungsbonus (abgerundet) jedem Attributswurf hinzufügen, der eine Fertigkeit verwendet, in der du nicht geübt bist, und der folglich sonst nicht deinen Übungsbonus nutzen würde.\n\nBeispiel: Wenn du einen Stärkewurf (Athletik) ausführst und in Athletik nicht geübt bist, kannst du dem Ergebnis die Hälfte deines Übungsbonus hinzufügen."
+   },
+   {
+    "level": 2,
+    "name": "Expertise",
+    "text": "Du erhältst Expertise (siehe „Regelglossar“) in zwei Fertigkeiten deiner Wahl, in denen du geübt bist. Auftreten und Überzeugen werden empfohlen, wenn du in ihnen geübt bist.\n\nAuf der 9. Stufe erhältst du Expertise in zwei weiteren Fertigkeiten deiner Wahl, in denen du geübt bist."
+   },
+   {
+    "level": 3,
+    "name": "Barden-Unterklasse",
+    "text": "Du erhältst eine Barden-Unterklasse deiner Wahl. Die Unterklasse Schule des Wissens wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Bardenstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Bardenstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Bardenstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Quelle der Inspiration",
+    "text": "Du erhältst alle verbrauchten Anwendungen der Bardischen Inspiration nach einer kurzen oder langen Rast zurück.\n\nAußerdem kannst du einen Zauberplatz verbrauchen (keine Aktion erforderlich), um eine verbrauchte Anwendung von Bardische Inspiration zurückzuerhalten."
+   },
+   {
+    "level": 7,
+    "name": "Bannlied",
+    "text": "Du kannst Musiknoten oder Worte der Macht verwenden, um Effekte zu unterbrechen, die den Verstand beeinflussen. Wenn du oder eine Kreatur im Abstand von bis zu neun Metern von dir bei einem Rettungswurf gegen einen Effekt scheitert, der die Zustände Bezaubert oder Verängstigt bewirkt, kannst du eine Reaktion ausführen, um den Rettungswurf erneut auszuführen.\n\nBei diesem neuen Rettungswurf bist du im Vorteil."
+   },
+   {
+    "level": 10,
+    "name": "Magische Geheimnisse",
+    "text": "Du hast die Geheimnisse verschiedener magischer Traditionen erfahren. Wann immer du eine Bardenstufe (einschließlich dieser Stufe) erreichst und sich die Anzahl vorbereiteter Zauber in der Tabelle „Bardenmerkmale“ erhöht, kannst du beliebige deiner vorbereiteten Zauber von den Zauberlisten des Barden, des Druiden, des Klerikers und des Magiers auswählen. Die ausgewählten Zauber zählen bei dir als Bardenzauber (die Zauberlisten findest du in den Abschnitten der Klassen).\n\nWann immer du außerdem einen für diese Klasse vorbereiteten Zauber ersetzt, kannst du ihn mit einem Zauber von diesen Listen ersetzen."
+   },
+   {
+    "level": 18,
+    "name": "Überlegene Inspiration",
+    "text": "Wenn du die Initiative auswürfelst, erhältst du verbrauchte Anwendungen Bardischer Inspiration zurück, bis du zwei Anwendungen hast (sofern du weniger als zwei hast)."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe der Zaubererinnerung wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Worte der Schöpfung",
+    "text": "Du hast zwei der Worte der Schöpfung gemeistert: die Worte von Leben und Tod. Daher hast du die Zauber Wort der Macht: Heilung und Wort der Macht: Tod stets vorbereitet. Wenn du einen der Zauber wirkst, kannst du damit auf eine zweite Kreatur zielen, wenn diese sich im Abstand von bis zu drei Metern vom ersten Ziel befindet."
+   }
+  ],
+  "druide": [
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Du hast gelernt, Zauber zu wirken, indem du die mystischen Kräfte der Natur studiert hast. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Druidenzaubern verwendest, die in der Zauberliste des Druiden weiter hinten in dieser Klassenbeschreibung aufgeführt sind. Zaubertricks: Du beherrschst zwei Zaubertricks deiner Wahl aus der Zauberliste des Druiden. Druidenkunst und Flammen erzeugen werden empfohlen. Wann immer du eine Druidenstufe erhältst, kannst du einen deiner Zaubertricks mit einem anderen Zaubertrick deiner Wahl aus der Zauberliste des Druiden ersetzen.\n\nWenn du die 4. und 10. Druidenstufe erreichst, erlernst du einen weiteren Zaubertrick deiner Wahl aus der Zauberliste des Druiden, wie in der Spalte „Zaubertricks“ der Tabelle „Druidenmerkmale“ dargestellt.\n\nZauberplätze: Die Tabelle „Druidenmerkmale“ zeigt, wie viele Zauberplätze dir zum Wirken deiner Zauber ab dem 1. Grad zur Verfügung stehen.\n\nDu erhältst alle verbrauchten Zauberplätze nach einer langen Rast zurück.\n\nVorbereitete Zauber ab dem 1. Grad:\n\nDu bereitest die Liste der Zauber ab dem 1. Grad vor, die dir mit diesem Merkmal zur Verfügung stehen. Wähle zu Beginn vier Zauber des 1. Grades aus der Zauberliste des Druiden aus. Donnerwoge, Feenfeuer, Tierfreundschaft und Wunden heilen werden empfohlen.\n\nDie Anzahl der Zauber auf deiner Liste erhöht sich, wenn du weitere Druidenstufen erhältst, wie in der Spalte „Vorbereitete Zauber“ der Tabelle „Druidenmerkmale“ dargestellt. Wann immer sich diese Anzahl erhöht, wählst du zusätzliche Zauber aus der Zauberliste des Druiden aus, bis die Anzahl von Zaubern auf deiner Liste der Anzahl entspricht, die in der Tabelle aufgeführt ist. Der Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen. Beispiel: Wenn du ein Druide der 3. Stufe bist, kann deine Liste vorbereiteter Zauber sechs Zauber des 1. und 2. Grades in beliebiger Kombination enthalten.\n\nWenn ein anderes Druidenmerkmal dir Zauber gibt, die du stets vorbereitet hast, zählen diese Zauber nicht bei der Anzahl von Zaubern, die du mit diesem Merkmal vorbereiten kannst. Ansonsten zählen diese Zauber jedoch als Druidenzauber für dich. Druidenmerkmale Stufe Übungsbonus Klassenmerkmale Tiergestalt Zaubertricks Vorbereitete Zauber – Zauberplätze pro Zaubergrad – 1 2 3 4 5 6 7 8 9 1 +2 Zauberwirken, Druidisch, Urtümliche Ordnung − 2 4 2 − − − − − − − − 2 +2 Tiergestalt, Wilder Gefährte 2 2 5 3 − − − − − − − − 3 +2 Druiden Unterklasse 2 2 6 4 2 − − − − − − − 4 +2 Attributswerterhöhung 2 3 7 4 3 − − − − − − − 5 +3 Wilde Wiederkehr 2 3 9 4 3 2 − − − − − − 6 +3 Unterklassenmerkmal 3 3 10 4 3 3 − − − − − − 7 +3 Elementare Wut 3 3 11 4 3 3 1 − − − − − 8 +3 Attributswerterhöhung 3 3 12 4 3 3 2 − − − − − 9 +4 − 3 3 14 4 3 3 3 1 − − − − 10 +4 Unterklassenmerkmal 3 4 15 4 3 3 3 2 − − − − 11 +4 − 3 4 16 4 3 3 3 2 1 − − − 12 +4 Attributswerterhöhung 3 4 16 4 3 3 3 2 1 − − − 13 +5 − 3 4 17 4 3 3 3 2 1 1 − − 14 +5 Unterklassenmerkmal 3 4 17 4 3 3 3 2 1 1 − − 15 +5 Verbesserte Elementare Wut 3 4 18 4 3 3 3 2 1 1 1 − 16 +5 Attributswerterhöhung 3 4 18 4 3 3 3 2 1 1 1 − 17 +6 − 4 4 19 4 3 3 3 2 1 1 1 1 18 +6 In Tiergestalt zaubern 4 4 20 4 3 3 3 3 1 1 1 1 19 +6 Epische Gabe 4 4 21 4 3 3 3 3 2 1 1 1 20 +6 Erzdruide 4 4 22 4 3 3 3 3 2 2 1 1 Deine vorbereiteten Zauber ändern: Wann immer du eine lange Rast beendest, kannst du deine Liste vorbereiteter Zauber ändern und beliebige Zauber von der Liste mit anderen Druidenzaubern ersetzen, für die du Zauberplätze hast.\n\nAttribut zum Zauberwirken: Dein Attribut zum Wirken der Druidenzauber ist Weisheit.\n\nZauberfokus: Du kannst einen Druidischen Fokus als Zauberfokus für deine Druidenzauber verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Druidisch",
+    "text": "Du beherrschst Druidisch, die Geheimsprache der Druiden. Beim Erlernen dieser uralten Sprache hast du auch die Magie erlangt, mit Tieren zu kommunizieren. Daher hast du den Zauber Mit Tieren sprechen stets vorbereitet.\n\nDu kannst Druidisch verwenden, um verborgene Botschaften zu hinterlassen. Jeder, der dieser Sprache mächtig ist, findet eine solche Botschaft automatisch. Andere erkennen sie nur, wenn sie einen SG-15-Intelligenzwurf (Nachforschungen) bestehen, und können den Inhalt nicht ohne magische Hilfe entschlüsseln."
+   },
+   {
+    "level": 1,
+    "name": "Urtümliche Ordnung",
+    "text": "Du hast dich nach deiner Wahl einer der folgenden heiligen Rollen verschrieben.\n\nMagier: Du kennst einen zusätzlichen Zaubertrick aus der Zauberliste des Druiden. Außerdem gibt dir deine mystische Verbindung mit der Natur einen Bonus auf deine Intelligenzwürfe (Arkane Kunde oder Naturkunde). Dieser Bonus entspricht deinem Weisheitsmodifikator (mindestens +1).\n\nWächter: Du wurdest für den Kampf ausgebildet, daher hast du Übung im Umgang mit Kriegswaffen und Vertrautheit mit mittelschwerer Rüstung."
+   },
+   {
+    "level": 2,
+    "name": "Tiergestalt",
+    "text": "Die Mächte der Natur erlauben dir, die Gestalt eines Tieres anzunehmen. Als Bonusaktion nimmst du eine Tiergestalt an, die du für dieses Merkmal erlernt hast (siehe „Bekannte Gestalten“ unten). Du bleibst für eine Anzahl von Stunden in Höhe der Hälfte deiner Druidenstufe in dieser Gestalt, oder bis du Tiergestalt erneut wirkst, kampfunfähig wirst oder stirbst. Du kannst die Gestalt auch als Bonusaktion vorzeitig aufgeben.\n\nAnzahl der Anwendungen: Du kannst Tiergestalt zweimal einsetzen. Nach einer kurzen Rast erhältst du eine verbrauchte Anwendung zurück. Nach einer langen Rast erhältst du alle verbrauchten Anwendungen zurück.\n\nDu erhältst zusätzliche Anwendungen, wenn du bestimmte Druidenstufen erreichst, wie in der Spalte „Tiergestalt“ der Tabelle „Druidenmerkmale“ dargestellt.\n\nBekannte Gestalten: Du kennst vier Tiergestalten für dieses Merkmal, ausgewählt aus Tieren, die höchstens einen Herausforderungsgrad von 1/4 und keine Flugbewegungsrate haben (Optionen siehe Wertekästen unter „Tiere“ unter „Monster“). Ratte, Reitpferd, Spinne und Wolf werden empfohlen. Wann immer du eine lange Rast beendest, kannst du eine deiner bekannten Gestalten durch eine andere Gestalt ersetzen, welche die Bedingungen erfüllt. Wenn du bestimmte Druidenstufen erreichst, werden die Anzahl deiner bekannten Gestalten sowie der maximale Herausforderungsgrad dieser Gestalten erhöht, wie in der Tabelle „Tiergestalten“ dargestellt. Außerdem kannst du ab 8. Stufe Gestalten mit Flugbewegungsrate annehmen.\n\nBeim Auswählen deiner bekannten Gestalten kannst du in anderen Quellen nach Tieren suchen, die in Frage kommen, wenn der Spielleiter dir dies gestattet.\n\nTiergestalten Druidenstufe Bekannte Gestalten Max. HG Flugbewegungsrate 2 4 1/4 Nein 4 6 1/2 Nein 8 8 1 Ja Regeln bei verwandelter Gestalt: In verwandelter Gestalt behältst du deine Persönlichkeit, deine Erinnerungen und deine Sprechfähigkeit bei, und es gelten folgende Regeln:\n\nTemporäre Trefferpunkte: Wenn du Tiergestalt annimmst, erhältst du eine Anzahl von temporären Trefferpunkten in Höhe deiner Druidenstufe.\n\nSpielwerte: Deine Spielwerte werden durch den Wertekasten des Tieres ersetzt, aber du behältst deinen Kreaturentyp, deine Trefferpunkte, deine Trefferpunktewürfel, deine Werte für Intelligenz, Weisheit und Charisma, deine Klassenmerkmale, deine Sprachen und deine Talente bei. Außerdem behältst du Übung in Fertigkeiten und Rettungswürfen bei und wendest deinen entsprechenden Übungsbonus an. Übung der Kreatur kommen noch dazu. Wenn ein Fertigkeits- oder Rettungswurfmodifikator im Wertekasten des Tieres höher als deiner ist, verwendest du den im Wertekasten.\n\nKein Zauberwirken: Du kannst keine Zauber wirken, aber der Gestaltwandel unterbricht nicht deine Konzentration oder beeinträchtigt auf andere Weise einen Zauber, den du bereits gewirkt hast.\n\nGegenstände: Deine Fähigkeit, mit Gegenständen zu interagieren, wird von den Gliedmaßen der Tiergestalt bestimmt statt von deinen. Außerdem entscheidest du, ob deine Ausrüstung an Ort und Stelle zu Boden fällt, mit deiner neuen Gestalt verschmilzt oder von ihr getragen wird. Getragene Ausrüstung funktioniert wie gewohnt, aber der SL entscheidet je nach Größe und Gestalt der Kreatur, ob die Ausrüstung ihr etwas nutzt.\n\nDeine Ausrüstung verändert weder Größe noch Form, um sich an die neue Gestalt anzupassen. Jede Ausrüstung, die in der neuen Gestalt nicht getragen werden kann, muss entweder zu Boden fallen oder mit der Gestalt verschmelzen.\n\nAusrüstung, die mit der Gestalt verschmilzt, hat keinen Effekt, solange du diese Gestalt beibehältst."
+   },
+   {
+    "level": 2,
+    "name": "Wilder Gefährte",
+    "text": "Du kannst einen Naturgeist herbeirufen, der eine Tiergestalt annimmt und dich unterstützt. Als magische Aktion kannst du einen Zauberplatz oder eine Anwendung von Tiergestalt verbrauchen, um den Zauber Vertrauten finden ohne Materialkomponenten zu wirken.\n\nWenn du den Zauber auf diese Art wirkst, ist der Vertraute ein Feenwesen und verschwindet nach einer langen Rast."
+   },
+   {
+    "level": 3,
+    "name": "Druiden-Unterklasse",
+    "text": "Du erhältst eine Druiden-Unterklasse deiner Wahl. Die Unterklasse Zirkel des Landes wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Druidenstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Druidenstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Druidenstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Wilde Wiederkehr",
+    "text": "Einmal in jedem deiner Züge kannst du, wenn keine Anwendungen von Tiergestalt mehr übrig sind, eine Anwendung wiederherstellen, indem du einen Zauberplatz verbrauchst (keine Aktion erforderlich). Außerdem kannst du eine Anwendung von Tiergestalt verbrauchen (keine Aktion erforderlich) um dir einen Zauberplatz des 1. Grades zu geben. Dies kannst du erst nach einer langen Rast wiederholen."
+   },
+   {
+    "level": 7,
+    "name": "Elementare Wut",
+    "text": "Die Macht der Elemente durchfließt dich. Du erhältst eine der folgenden Optionen nach deiner Wahl. Verstärkte Zaubertricks: Füge dem Schaden, den du mit Druidenzaubertricks bewirkst, deinen Weisheitsmodifikator hinzu.\n\nUrschlag: Einmal in jedem deiner Züge kannst du, wenn du eine Kreatur mit einem Angriffswurf triffst, den du mit einer Waffe oder in Tiergestalt mit dem Angriff des Tieres ausführst, dem Ziel zusätzlich 1W8 Blitz-, Feuer-, Kälte- oder Schallschaden (nach deiner Wahl) zufügen."
+   },
+   {
+    "level": 15,
+    "name": "Verbesserte Elementare Wut",
+    "text": "Die für Elementare Wut ausgewählte Option wird mächtiger, wie unten beschrieben.\n\nVerstärkte Zaubertricks: Wenn du einen Druidenzaubertrick mit eine Reichweite von mindestens drei Metern wirkst, ist die Reichweite des Zaubers um 90 Meter erhöht.\n\nUrschlag: Der zusätzliche Schaden deines Urschlags erhöht sich auf 2W8."
+   },
+   {
+    "level": 18,
+    "name": "In Tiergestalt zaubern",
+    "text": "Wenn du Tiergestalt verwendest, kannst du in Tiergestalt Zauber wirken, sofern diese weder Materialkomponenten mit angegebenen Kosten erfordern noch Materialkomponenten verbrauchen."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Dimensionsreisens wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Erzdruide",
+    "text": "Die Lebenskraft der Natur gedeiht in dir und gewährt dir folgende Vorzüge:\n\nAusdauernde Tiergestalt: Wann immer du die Initiative auswürfelst und keine Anwendungen von Tiergestalt übrig hast, erhältst du eine verbrauchte Anwendung zurück.\n\nNaturmagier: Du kannst Anwendungen von Tiergestalt in einen Zauberplatz umwandeln (keine Aktion erforderlich). Wähle eine Anzahl von unverbrauchten Anwendungen von Tiergestalt aus und wandle sie in einen einzigen Zauberplatz um, wobei jede Anwendung zwei Zauberplatzgrade beiträgt. Beispiel: Wenn du zwei Anwendungen von Tiergestalt umwandelst, erhältst du einen Zauberplatz des 4. Grades. Du kannst diesen Vorzug erst nach einer langen Rast erneut verwenden. Langlebigkeit: Die Urmagie, die du wirkst, lässt dich langsamer altern. Wenn zehn Jahre vergehen, altert dein Körper nur um ein Jahr."
+   }
+  ],
+  "hexenmeister": [
+   {
+    "level": 1,
+    "name": "Paktmagie",
+    "text": "In einer okkulten Zeremonie hast du einen Pakt mit einer mysteriösen Wesenheit geschlossen, um magische Kräfte zu erhalten. Diese Wesenheit ist eine Stimme in den Schatten, ihre Identität ist unklar – doch ihre Gabe für dich ist konkret: die Fähigkeit, Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Hexenmeisterzaubern verwendest, die in der"
+   },
+   {
+    "level": 1,
+    "name": "Schauerliche Anrufungen",
+    "text": "Du bist auf Schauerliche Anrufungen gestoßen, auf verbotenes Wissen, das dich mit einem dauerhaften magischen Attribut oder anderen Lektionen versehen hat. Du erhältst eine Anrufung deiner Wahl, beispielsweise Pakt des Buches. Die Anrufungen sind im Abschnitt „Schauerliche-Anrufung-Optionen“ weiter hinten in dieser Klassenbeschreibung erläutert.\n\nVoraussetzungen: Wenn eine Anrufung eine Voraussetzung hat, musst du diese erfüllen, um die Anrufung zu erlernen. Beispiel: Wenn eine Anrufung erfordert, dass du ein Hexenmeister ab der 5. Stufe bist, kannst du diese Anrufung erst auswählen, wenn du die 5. Hexenmeisterstufe erreicht hast.\n\nAnrufungen erlangen und ersetzen: Wann immer du eine Hexenmeisterstufe erhältst, kannst du eine deiner Anrufungen durch eine andere ersetzen, für die du qualifiziert bist. Du kannst eine Anrufung nicht ersetzen, wenn sie die Voraussetzung für eine andere Anrufung ist, über die du verfügst.\n\nWenn du bestimmte Hexenmeisterstufen erreichst, erhältst du weitere Anrufungen deiner Wahl, wie in der Spalte „Bekannte Anrufungen“ in der Tabelle „Hexenmeistermerkmale“ dargestellt. Du kannst eine Anrufung nicht mehrfach auswählen, sofern in ihrer Beschreibung nicht anders angegeben."
+   },
+   {
+    "level": 2,
+    "name": "Magische Raffinesse",
+    "text": "Du kannst eine Minute lang einen esoterischen Ritus ausführen. Danach erhältst du verbrauchte Paktmagie-Zauberplätze zurück, jedoch höchstens eine Anzahl in Höhe der Hälfte deines Maximums (aufgerundet). Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 3,
+    "name": "Hexenmeister-Unterklasse",
+    "text": "Du erhältst eine Hexenmeister-Unterklasse deiner Wahl. Die Unterklasse Unhold-Schutzherr wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Hexenmeisterstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Hexenmeisterstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Hexenmeisterstufe erneut."
+   },
+   {
+    "level": 9,
+    "name": "Schutzherrn kontaktieren",
+    "text": "Bisher hast du deinen Schutzherrn normalerweise durch Mittler angesprochen. Jetzt kannst du direkt mit ihm kommunizieren und hast den Zauber Kontakt zu anderen Ebenen stets vorbereitet. Mit diesem Merkmal kannst du zur Kontaktherstellung den Zauber wirken, ohne einen Zauberplatz zu verbrauchen, und bestehst den Rettungswurf des Zaubers automatisch.\n\nDu kannst den Zauber erst nach einer langen Rast erneut auf diese Art wirken."
+   },
+   {
+    "level": 11,
+    "name": "Mystisches Arkanum",
+    "text": "Dein Schutzherr gewährt dir ein magisches Geheimnis, das Arkanum genannt wird. Wähle einen Hexenmeisterzauber des 6. Grades als dieses Arkanum aus.\n\nDu kannst diesen Arkanum-Zauber einmal wirken, ohne einen Zauberplatz zu verbrauchen, ihn dann aber erst nach einer langen Rast erneut auf diese Art wirken.\n\nWie in der Tabelle „Hexenmeistermerkmale“ dargestellt, erhältst du je einen weiteren Hexenmeisterzauber deiner Wahl, der auf diese Art gewirkt werden kann, wenn du die 13. (Zauber des 7. Grades), die 15. (Zauber des 8. Grades) und die 17. (Zauber des 9. Grades) Hexenmeisterstufe erreichst. Du erhältst alle verbrauchten Anwendungen von Mystisches Arkanum nach einer langen Rast zurück.\n\nWann immer du eine Hexenmeisterstufe erhältst, kannst du einen deiner Arkanum-Zauber durch einen anderen Hexenmeisterzauber des gleichen Grades ersetzen."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Schicksals wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Mystischer Meister",
+    "text": "Wenn du Magische Raffinesse einsetzt, erhältst du alle verbrauchten Paktmagie-Zauberplätze zurück. Schauerliche-Anrufung-Optionen Die Schauerliche-Anrufung-Optionen sind in alphabetischer Reihenfolge aufgeführt.\n\nAufsteigender Schritt Voraussetzung: Ab 5. Hexenmeisterstufe Du kannst Schweben auf dich selbst wirken, ohne einen Zauberplatz zu verbrauchen.\n\nAußerweltlicher Sprung Voraussetzung: Ab 2. Hexenmeisterstufe Du kannst Springen auf dich selbst wirken, ohne einen Zauberplatz zu verbrauchen.\n\nDürstende Klinge Voraussetzung: Ab 5. Hexenmeisterstufe, Anrufung Pakt der Klinge Du erhältst das Merkmal Zusätzlicher Angriff, das nur für deine Paktwaffe gilt. Wenn du in deinem Zug die Angriffsaktion ausführst, kannst du mit dieser Waffe zweimal statt einmal angreifen. Gabe der Beschützer Voraussetzung: Ab 9. Hexenmeisterstufe, Anrufung Pakt des Buches In deinem Buch der Schatten erscheint eine neue Seite, wenn du es beschwörst. Eine Kreatur kann mit deiner Erlaubnis eine Aktion ausführen, um ihren Namen auf diese Seite zu schreiben. Die höchstmögliche Anzahl von Namen auf der Seite entspricht deinem Charismamodifikator (mindestens ein Name).\n\nWenn die Trefferpunkte einer Kreatur, deren Name auf der Seite steht, auf 0 sinken, die Kreatur aber noch nicht stirbt, erhält sie auf magische Art einen Trefferpunkt zurück. Wenn diese Magie ausgelöst wurde, kann sie erst nach einer langen Rast erneut verwendet werden.\n\nAls magische Aktion kannst du einen Namen von der Seite entfernen, indem du ihn berührst. Gabe des Kettenmeisters Voraussetzung: Ab 5. Hexenmeisterstufe, Anrufung Pakt der Kette Wenn du Vertrauten finden wirkst, verleihst du dem beschworenen Vertrauten etwas von deiner schauerlichen Kraft und gewährst ihm damit folgende Vorzüge:\n\nFlugfähig oder aquatisch: Der Vertraute erhält entweder eine Flug- oder eine Schwimmbewegungsrate (nach deiner Wahl) von zwölf Metern.\n\nSchneller Angriff: Als Bonusaktion kannst du deinem Vertrauten befehlen, die Angriffsaktion auszuführen.\n\nGleißender oder nekrotischer Schaden: Wann immer der Vertraute Hieb-, Stich- oder Wuchtschaden bewirkt, kannst du diesen in gleißenden oder nekrotischen Schaden umwandeln.\n\nDein Rettungswurf-SG: Wenn der Vertraute eine Kreatur zu einem Rettungswurf zwingt, gilt dein Zauberrettungswurf-SG.\n\nResistenz: Wenn der Vertraute Schaden erleidet, kannst du eine Reaktion ausführen, um ihm Resistenz gegen diese Schadensart zu gewähren.\n\nGabe der Tiefen Voraussetzung: Ab 5. Hexenmeisterstufe Du kannst unter Wasser atmen und erhältst eine Schwimmbewegungsrate in Höhe deiner Bewegungsrate.\n\nAußerdem kannst du den Zauber Wasser atmen wirken, ohne einen Zauberplatz zu verbrauchen. Du erhältst die Fähigkeit, ihn auf diese Art zu wirken, nach einer langen Rast zurück.\n\nGedankenblick Voraussetzung: Ab 5. Hexenmeisterstufe Du kannst eine Bonusaktion verwenden, um eine bereitwillige Kreatur zu berühren und bis zum Ende deines nächsten Zugs ihre Sinne zu nutzen. Solange sich diese Kreatur auf derselben Existenzebene wie du befindet, kannst du in den nächsten Zügen eine Bonusaktion ausführen, um die Verbindung aufrechtzuhalten und die Wirkungsdauer bis zum Ende deines jeweils nächsten Zugs zu verlängern. Die Verbindung endet, wenn sie nicht auf diese Weise aufrechterhalten wird.\n\nWährend du die Sinne der anderen Kreatur nutzt, stehen dir auch all ihre Spezialsinne zur Verfügung, und sofern der Abstand zwischen euch höchstens 18 Meter beträgt, kannst du Zauber nach deiner Wahl von deinem Bereich oder von dem der Kreatur aus wirken.\n\nGrabesflüstern Voraussetzung: Ab 7. Hexenmeisterstufe Du kannst Mit Toten sprechen wirken, ohne einen Zauberplatz zu verbrauchen.\n\nHexensicht Voraussetzung: Ab 15. Hexenmeisterstufe Du hast Wahrer Blick mit einer Reichweite von neun Metern.\n\nLebenstrinker Voraussetzung: Ab 9. Hexenmeisterstufe, Anrufung Pakt der Klinge Einmal pro Zug kannst du, wenn du eine Kreatur mit deiner Paktwaffe triffst, der Kreatur zusätzlich 1W6 gleißenden, nekrotischen oder psychischen Schaden (nach deiner Wahl) zufügen, und du kannst einen deiner Trefferpunktewürfel verbrauchen, mit ihm würfeln und eine Anzahl von Trefferpunkten in Höhe des Ergebnisses plus deines Konstitutionsmodifikators (mindestens 1 Trefferpunkt) zurückerhalten.\n\nLektionen der Ältesten Voraussetzung: Ab 2. Hexenmeisterstufe Du hast Wissen von einer Ältesten-Wesenheit des Multiversums erhalten, das dir ein Herkunftstalent deiner Wahl (siehe „Talente“) gewährt.\n\nKann wiederholt werden: Du kannst diese Anrufung mehr als einmal erhalten. Wähle bei Wiederholung ein anderes Herkunftstalent aus. Maske der vielen Gesichter Voraussetzung: Ab 2. Hexenmeisterstufe Du kannst Selbstverkleidung wirken, ohne einen Zauberplatz zu verbrauchen.\n\nMeister der myriaden Formen Voraussetzung: Ab 5. Hexenmeisterstufe Du kannst Gestalt verändern wirken, ohne einen Zauberplatz zu verbrauchen.\n\nMit den Schatten verschmelzen Voraussetzung: Ab 5. Hexenmeisterstufe In dämmrigem Licht oder Dunkelheit kannst du Unsichtbarkeit auf dich selbst wirken, ohne einen Zauberplatz zu verbrauchen.\n\nNeblige Visionen Voraussetzung: Ab 2. Hexenmeisterstufe Du kannst Lautloses Trugbild wirken, ohne einen Zauberplatz zu verbrauchen.\n\nPakt des Buches Du fügst die Fäden der Schatten zusammen und beschwörst am Ende einer kurzen oder langen Rast ein Buch in deiner Hand. Dieses Buch der Schatten (du bestimmst sein Erscheinungsbild) enthält mystische Magie, die nur dir zur Verfügung steht und dir die unten beschriebenen Vorzüge gewährt. Das Buch verschwindet, wenn du ein weiteres Buch mit diesem Merkmal beschwörst oder wenn du stirbst.\n\nZaubertricks und Rituale: Wenn das Buch erscheint, wähle drei Zaubertricks und zwei Zauber des 1. Grades aus, die als Rituale gekennzeichnet sind. Die Zauber dürfen aus Zauberlisten aller Klassen stammen. Es muss sich um Zauber handeln, die du nicht schon vorbereitet hast. Solange du das Buch bei dir hast, sind die ausgewählten Zauber vorbereitet und zählen für dich als Hexenmeisterzauber.\n\nZauberfokus: Du kannst das Buch als Zauberfokus verwenden.\n\nPakt der Kette Du erlernst den Zauber Vertrauten finden und kannst ihn als magische Aktion wirken, ohne einen Zauberplatz zu verbrauchen.\n\nWenn du den Zauber wirkst, wählst du für deinen Vertrauten eine der normalen Gestalten oder eine der folgenden besonderen Gestalten aus: Feengeist, Giftschlange, Pseudodrache, Quasit, Skelett, Sphinx des Wunders oder Teufelchen (Wertekasten des Vertrauten siehe „Monster“). Wenn du außerdem in deinem Zug die Angriffsaktion ausführst, kannst du auf einen deiner Angriffe verzichten und stattdessen deinen Vertrauten mit seiner Reaktion einen eigenen Angriff ausführen lassen.\n\nPakt der Klinge Als Bonusaktion kannst du eine Paktwaffe in deiner Hand beschwören – eine einfache Nahkampfwaffe oder eine Nahkampf-Kriegswaffe deiner Wahl, mit der du eine Bindung herstellst – oder eine Bindung mit einer magischen Waffe herstellen, indem du sie berührst. Du kannst keine Bindung mit einer magischen Waffe herstellen, wenn jemand anders auf sie eingestimmt oder ein anderer Hexenmeister an sie gebunden ist. Bis die Bindung endet, hast du Übung im Umgang mit der Waffe und kannst sie als Zauberfokus verwenden.\n\nWann immer du einen Angriff mit der Waffe ausführst, an die du gebunden bist, kannst du bei den Angriffs- und Schadenswürfen deinen Charismamodifikator statt Stärke oder Geschicklichkeit verwenden, und du kannst mit der Waffe gleißenden, nekrotischen oder psychischen Schaden oder ihre normale Schadensart bewirken.\n\nDeine Bindung an die Waffe endet, wenn du die Bonusaktion dieses Merkmals erneut einsetzt, wenn die Waffe länger als eine Minute mehr als 1,5 Meter von dir entfernt ist oder wenn du stirbst. Eine beschworene Waffe verschwindet, wenn die Bindung endet.\n\nQualvoller Strahl Voraussetzung: Ab 2. Hexenmeisterstufe, ein Hexenmeisterzaubertrick, der Schaden bewirkt Wähle einen der dir bekannten Hexenmeisterzaubertricks aus, die Schaden bewirken. Du kannst den Schadenswürfen des Zaubers deinen Charismamodifikator hinzufügen.\n\nKann wiederholt werden: Du kannst diese Anrufung mehr als einmal erhalten. Wähle bei Wiederholung einen anderen passenden Zaubertrick aus.\n\nSchattenrüstung Du kannst Magierrüstung auf dich selbst wirken, ohne einen Zauberplatz zu verbrauchen.\n\nSchauerliches Niederstrecken Voraussetzung: Ab 5. Hexenmeisterstufe, Anrufung Pakt der Klinge Einmal pro Zug kannst du, wenn du eine Kreatur mit deiner Paktwaffe triffst, einen Paktmagie-Zauberplatz verbrauchen, um dem Ziel zusätzlich 1W8 Energieschaden sowie 1W8 pro Zauberplatzgrad zuzufügen. Wenn das Ziel von höchstens riesiger Größe ist, kannst du es außerdem umstoßen.\n\nSchauerlicher Verstand Du bist bei Konstitutionsrettungswürfen zum Aufrechterhalten der Konzentration im Vorteil. Teufelssicht Voraussetzung: Ab 2. Hexenmeisterstufe Du hast bei dämmrigem Licht und bei Dunkelheit – sowohl magischer als auch nichtmagischer – normale Sicht mit einer Reichweite von 36 Metern. Unheimlicher Speer Voraussetzung: Ab 2. Hexenmeisterstufe, ein Hexenmeisterzaubertrick, der Schaden bewirkt Wähle einen der dir bekannten Hexenmeisterzaubertricks aus, die Schaden bewirken und eine Reichweite von mindestens drei Metern haben. Wenn du diesen Zauber wirkst, ist seine Reichweite um das Zehnfache deiner Hexenmeisterstufe in Metern erhöht.\n\nKann wiederholt werden: Du kannst diese Anrufung mehr als einmal erhalten. Wähle bei Wiederholung einen anderen passenden Zaubertrick aus.\n\nUnholdische Vitalität Voraussetzung: Ab 2. Hexenmeisterstufe Du kannst Falsches Leben auf dich selbst wirken, ohne einen Zauberplatz zu verbrauchen. Wenn du den Zauber mit diesem Merkmal wirkst, würfelst du nicht, um die temporären Trefferpunkte zu ermitteln, sondern erhältst automatisch das höchste Würfelergebnis.\n\nVerschlingende Klinge Voraussetzung: Ab 12. Hexenmeisterstufe, Anrufung Dürstende Klinge Der zusätzliche Angriff deiner Anrufung Dürstende Klinge bewirkt jetzt zwei zusätzliche Angriffe statt einem.\n\nVisionen von fernen Gefilden Voraussetzung: Ab 9. Hexenmeisterstufe Du kannst Arkanes Auge wirken, ohne einen Zauberplatz zu verbrauchen.\n\nZurückdrängender Strahl Voraussetzung: Ab 2. Hexenmeisterstufe, ein Hexenmeisterzaubertrick, der Schaden über einen Angriffswurf bewirkt Wähle einen dir bekannten Hexenmeisterzaubertrick aus, der einen Angriffswurf erfordert. Wenn du eine Kreatur von höchstens großer Größe mit diesem Zaubertrick triffst, kannst du sie um bis zu drei Meter in gerader Linie von dir wegstoßen. Kann wiederholt werden: Du kannst diese Anrufung mehr als einmal erhalten. Wähle bei Wiederholung einen anderen passenden Zaubertrick aus."
+   }
+  ],
+  "kaempfer": [
+   {
+    "level": 1,
+    "name": "Durchschnaufen",
+    "text": "Du hast einen gewissen Vorrat an körperlicher und geistiger Ausdauer zur Verfügung. Als Bonusaktion kannst du Trefferpunkte in Höhe von 1W10 plus deiner Kämpferstufe zurückerhalten.\n\nDu kannst dieses Merkmal zweimal anwenden.\n\nNach einer kurzen Rast erhältst du eine verbrauchte Anwendung zurück. Nach einer langen Rast erhältst du alle verbrauchten Anwendungen zurück.\n\nWenn du bestimmte Kämpferstufen erreichst, erhältst du mehr Anwendungen dieses Merkmals, wie in der Spalte „Durchschnaufen“ der Tabelle „Kämpfermerkmale“ dargestellt."
+   },
+   {
+    "level": 1,
+    "name": "Kampfstil",
+    "text": "Du hast deine Kampfkünste verfeinert und erhältst ein Kampfstil-Talent deiner Wahl (siehe „Talente“). Verteidigung wird empfohlen.\n\nWann immer du eine Kämpferstufe erhältst, kannst du das ausgewählte Talent durch ein anderes Kampfstil-Talent ersetzen."
+   },
+   {
+    "level": 1,
+    "name": "Waffenbeherrschung",
+    "text": "Deine Vertrautheit mit Waffen gestattet dir, die Meisterschaftseigenschaften dreier Arten von einfachen Waffen oder Kriegswaffen deiner Wahl zu verwenden. Wann immer du eine lange Rast beendest, kannst du Waffenübungen ausführen und eine dieser Waffenentscheidungen ändern. Wenn du bestimmte Kämpferstufen erreichst, erhältst du das Attribut zum Verwenden der Meisterschaftseigenschaften von mehr Waffenarten, wie in der Spalte „Waffenbeherrschung“ der Tabelle „Kämpfermerkmale“ dargestellt."
+   },
+   {
+    "level": 2,
+    "name": "Taktisches Verständnis",
+    "text": "Du hast auf dem Schlachtfeld sowie anderswo einen ausgeprägten Sinn für Taktik. Wenn du bei einem Attributswurf scheiterst, kannst du eine Anwendung von Durchschnaufen verbrauchen, um einen Erfolg anzustreben. Anstatt Trefferpunkte zurückzuerhalten, würfelst du mit 1W10, fügst das Ergebnis dem Attributswurf hinzu und machst so aus dem Misserfolg möglicherweise einen Erfolg. Misslingt der Wurf dennoch, so wird diese Anwendung von Durchschnaufen nicht verbraucht."
+   },
+   {
+    "level": 2,
+    "name": "Tatendrang",
+    "text": "Du kannst kurzzeitig deine normalen Grenzen überwinden. In deinem Zug kannst du eine zusätzliche Aktion (außer der magischen Aktion) ausführen. Du kannst dieses Merkmal erst nach einer kurzen oder langen Rast erneut verwenden. Ab 17. Stufe kannst du Tatendrang zweimal vor einer Rast, jedoch nur einmal pro Zug einsetzen.\n\nKämpfermerkmale Stufe Übungsbonus Klassenmerkmale Durchschnaufen Waffenbeherrschung 1 +2 Kampfstil, Durchschnaufen, Waffenbeherrschung 2 3 2 +2 Taktisches Verständnis, Tatendrang (einmalig) 2 3 3 +2 Kämpfer Unterklasse 2 3 4 +2 Attributswerterhöhung 3 4 5 +3 Taktikwechsel, Zusätzlicher Angriff 3 4 6 +3 Attributswerterhöhung 3 4 7 +3 Unterklassenmerkmal 3 4 8 +3 Attributswerterhöhung 3 4 9 +4 Taktischer Meister, Unbeugsamkeit (eine Anwendung) 3 4 10 +4 Unterklassenmerkmal 4 5 11 +4 Zwei zusätzliche Angriffe 4 5 12 +4 Attributswerterhöhung 4 5 13 +5 Angriffsstudien, Unbeugsamkeit (zwei Anwendungen) 4 5 14 +5 Attributswerterhöhung 4 5 15 +5 Unterklassenmerkmal 4 5 16 +5 Attributswerterhöhung 4 6 17 +6 Tatendrang (zwei Anwendungen), Unbeugsamkeit (drei Anwendungen) 4 6 18 +6 Unterklassenmerkmal 4 6 19 +6 Epische Gabe 4 6 20 +6 Drei zusätzliche Angriffe 4 6"
+   },
+   {
+    "level": 3,
+    "name": "Kämpfer-Unterklasse",
+    "text": "Du erhältst eine Kämpfer-Unterklasse deiner Wahl. Die Unterklasse Champion wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Kämpferstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Kämpferstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 6., 8., 12., 14. und 16. Kämpferstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Taktikwechsel",
+    "text": "Wann immer du Durchschnaufen mit einer Bonusaktion aktivierst, kannst du bis zur Hälfte deiner Bewegungsrate nutzen, ohne Gelegenheitsangriffe zu provozieren."
+   },
+   {
+    "level": 5,
+    "name": "Zusätzlicher Angriff",
+    "text": "Du kannst jetzt zweimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 9,
+    "name": "Taktischer Meister",
+    "text": "Wenn du mit einer Waffe angreifst, deren Meisterschaftseigenschaft du nutzen kannst, so kannst du die Eigenschaft bei diesem Angriff durch eine der Eigenschaften Auslaugen, Stoßen oder Verlangsamen ersetzen."
+   },
+   {
+    "level": 9,
+    "name": "Unbeugsamkeit",
+    "text": "Wenn du bei einem Rettungswurf scheiterst, kannst du ihn mit einem Bonus in Höhe deiner Kämpferstufe erneut ausführen. In diesem Fall musst du das neue Ergebnis verwenden und kannst das Merkmal erst nach einer langen Rast erneut verwenden.\n\nDu kannst dieses Merkmal ab der 13. Stufe zweimal vor einer langen Rast und ab der 17. Stufe dreimal vor einer langen Rast anwenden."
+   },
+   {
+    "level": 11,
+    "name": "Zwei zusätzliche Angriffe",
+    "text": "Du kannst jetzt dreimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 13,
+    "name": "Angriffsstudien",
+    "text": "Du studierst deine Gegner und lernst aus jedem Angriff, den du ausführst. Wenn du bei einem Angriffswurf gegen eine Kreatur scheiterst, bist du bei deinem nächsten Angriffswurf gegen diese Kreatur vor Ende deines nächsten Zugs im Vorteil."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe der Kampffertigkeit wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Drei zusätzliche Angriffe",
+    "text": "Du kannst jetzt viermal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   }
+  ],
+  "kleriker": [
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Du hast gelernt, durch Gebete und Meditation Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Klerikerzaubern verwendest, die in der Zauberliste des Klerikers weiter hinten in dieser Klassenbeschreibung aufgeführt sind.\n\nZaubertricks: Du beherrschst drei Zaubertricks deiner Wahl aus der Zauberliste des Klerikers. Göttliche Führung, Heilige Flamme und Thaumaturgie werden empfohlen.\n\nWann immer du eine Klerikerstufe erhältst, kannst du einen deiner Zaubertricks mit einem anderen Zaubertrick deiner Wahl aus der"
+   },
+   {
+    "level": 1,
+    "name": "Göttliche Ordnung",
+    "text": "Du hast dich nach deiner Wahl einer der folgenden heiligen Rollen verschrieben.\n\nBeschützer: Du wurdest für den Kampf ausgebildet, daher hast du Übung im Umgang mit Kriegswaffen und Vertrautheit mit schwerer Rüstung.\n\nThaumaturg: Du kennst einen zusätzlichen Zaubertrick aus der Zauberliste des Klerikers. Außerdem gibt dir deine mystische Verbindung mit dem Göttlichen einen Bonus auf deine Intelligenzwürfe (Arkane Kunde oder Religion). Dieser Bonus entspricht deinem Weisheitsmodifikator (mindestens +1)."
+   },
+   {
+    "level": 2,
+    "name": "Göttliche Macht fokussieren",
+    "text": "Du kannst göttliche Energie direkt von den Äußeren Ebenen kanalisieren, um magische Effekte zu wirken. Du beginnst mit zwei solchen Effekten: Göttlicher Funke und Untote vertreiben (beide unten beschrieben). Wann immer du Göttliche Macht fokussieren dieser Klasse einsetzt, wählst du aus, welchen Effekt von Göttliche Macht fokussieren dieser Klasse du bewirkst. Auf höheren Klerikerstufen erhältst du zusätzliche Optionen für Effekte.\n\nDu kannst Göttliche Macht fokussieren dieser Klasse zweimal anwenden. Wenn du eine kurze Rast beendest, erhältst du eine verbrauchte Anwendung zurück. Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück. Wenn du bestimmte Klerikerstufen erreichst, erhältst du zusätzliche Anwendungen, wie in der Spalte „Göttliche Macht fokussieren“ der Tabelle „Klerikermerkmale“ dargestellt.\n\nWenn ein Effekt von Göttliche Macht fokussieren einen Rettungswurf erfordert, entspricht der SG dem Zauberrettungswurf-SG des Merkmals Zauberwirken dieser Klasse.\n\nGöttlicher Funke: Als magische Aktion richtest du dein heiliges Symbol auf eine andere Kreatur im Abstand von bis zu neun Metern von dir, die du sehen kannst, und fokussierst göttliche Energie auf sie. Würfle mit 1W8 und füge deinen Weisheitsmodifikator hinzu. Nach deiner Wahl stellt die Kreatur entweder Trefferpunkte in Höhe des Gesamtergebnisses wieder her, oder sie ist zu einem Konstitutionsrettungswurf gezwungen. Misslingt der Wurf, so erleidet die Kreatur gleißenden oder nekrotischen Schaden (nach deiner Wahl) in Höhe des Gesamtergebnisses. Bei einem erfolgreichen Rettungswurf erleidet die Kreatur halb so viel Schaden (abgerundet).\n\nDu würfelst mit jeweils einem zusätzlichen W8, wenn du die 7. (2W8), die 13. (3W8) und die 18. (4W8) Klerikerstufe erreicht hast.\n\nUntote vertreiben: Als magische Aktion präsentierst du dein heiliges Symbol und rügst untote Kreaturen. Jeder Untote deiner Wahl im Abstand von bis zu neun Metern von dir muss einen Weisheitsrettungswurf ausführen. Misslingt der Wurf, so ist die Kreatur eine Minute lang verängstigt und kampfunfähig. Während dieser Dauer versucht sie in ihren Zügen, sich so weit wie möglich von dir zu entfernen. Dieser Effekt endet vorzeitig, wenn die Kreatur Schaden erleidet, wenn du kampfunfähig wirst oder wenn du stirbst."
+   },
+   {
+    "level": 3,
+    "name": "Kleriker-Unterklasse",
+    "text": "Du erhältst eine Kleriker-Unterklasse deiner Wahl. Die Unterklasse Domäne des Lebens wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Klerikerstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Klerikerstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Klerikerstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Untote versengen",
+    "text": "Wann immer du Untote vertreiben einsetzt, kannst du mit einer Anzahl von W8 in Höhe deines Weisheitsmodifikators (mindestens 1W8) würfeln. Jeder Untote, dessen Rettungswurf gegen diesen Einsatz von Untote vertreiben misslingt, erleidet gleißenden Schaden in Höhe des Gesamtergebnisses. Dieser Schaden beendet nicht den Effekt von Untote vertreiben."
+   },
+   {
+    "level": 7,
+    "name": "Gesegnete Schläge",
+    "text": "Göttliche Macht erfüllt dich im Kampf. Du erhältst eine der folgenden Optionen nach deiner Wahl (wenn du eine der Optionen von einer Kleriker-Unterklasse aus einem älteren Buch erhältst, verwende nur die Option, die du für dieses Merkmal auswählst).\n\nGöttlicher Schlag: Einmal in jedem deiner Züge kannst du, wenn du eine Kreatur bei einem Angriffswurf mit einer Waffe triffst, dem Ziel zusätzlich 1W8 gleißenden oder nekrotischen Schaden (nach deiner Wahl) zufügen.\n\nVerstärkte Zaubertricks: Füge dem Schaden, den du mit Klerikerzaubertricks bewirkst, deinen Weisheitsmodifikator hinzu."
+   },
+   {
+    "level": 10,
+    "name": "Göttliche Intervention",
+    "text": "Du kannst deine Gottheit oder dein Pantheon anrufen, damit sie beziehungsweise es in deinem Sinne eingreift. Wähle als magische Aktion einen beliebigen Klerikerzauber des höchstens 5. Grades aus, den zu wirken keine Reaktion erfordert. Als Teil derselben Aktion wirkst du diesen Zauber, ohne einen Zauberplatz zu verbrauchen oder Materialkomponenten zu benötigen. Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 14,
+    "name": "Verbesserte Gesegnete Schläge",
+    "text": "Die Option, die du für Gesegnete Schläge ausgewählt hast, wird mächtiger.\n\nGöttlicher Schlag: Der zusätzliche Schaden deines Göttlichen Schlags ist auf 2W8 erhöht.\n\nVerstärkte Zaubertricks: Wenn du einen Klerikerzaubertrick wirkst und einer Kreatur damit Schaden zufügst, kannst du dir selbst oder einer anderen Kreatur im Abstand von bis zu 18 Metern von dir Lebenskraft geben, die eine Anzahl von temporären Trefferpunkten in doppelter Höhe deines Weisheitsmodifikators gewährt."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Schicksals wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Mächtige Göttliche Intervention",
+    "text": "Du kannst um noch mächtigere göttliche Intervention bitten. Wenn du dein Merkmal Göttliche Intervention einsetzt, kannst du den Zauber Wunsch auswählen. In diesem Fall kannst du Göttliche Intervention erst nach 2W4 langen Rasten erneut einsetzen."
+   }
+  ],
+  "magier": [
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Als Student arkaner Magie hast du gelernt, Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Magierzaubern verwendest, die in der Zauberliste des Magiers weiter hinten in dieser Klassenbeschreibung aufgeführt sind.\n\nZaubertricks: Du kennst drei Magierzaubertricks deiner Wahl. Kältestrahl, Licht und Magierhand werden empfohlen. Wann immer du eine lange Rast beendest, kannst du einen deiner Zaubertricks dieses Merkmals durch einen anderen Magierzaubertrick deiner Wahl ersetzen.\n\nAuf der 4. und 10. Magierstufe erlernst du jeweils einen weiteren Magierzaubertrick deiner Wahl, wie in der Spalte „Zaubertricks“ der Tabelle „Magiermerkmale“ dargestellt.\n\nZauberbuch: Die Krönung deiner magischen Ausbildung bestand in der Erschaffung eines Buchs – deines Zauberbuchs. Dieses ist ein winziger Gegenstand, der 1,5 Kilogramm wiegt, 100 Seiten enthält und nur von dir oder jemandem, der den Zauber Identifizieren wirkt, gelesen werden kann. Du bestimmst Erscheinungsbild und Materialien des Buchs. Lege fest, ob es sich beispielsweise um einen Folianten mit Blattgold oder eine Sammlung von verzwirnten Pergamentseiten handelt.\n\nDas Buch enthält die Zauber ab dem 1. Grad, die du kennst. Es beginnt mit sechs Magierzaubern des 1. Grades nach deiner Wahl. Donnerwoge, Federfall, Magie entdecken, Magierrüstung, Magisches Geschoss und Schlaf werden empfohlen.\n\nVorbereitete Zauber ab dem 1. Grad: Du bereitest die Liste der Zauber ab dem 1. Grad vor, die dir mit diesem Merkmal zur Verfügung stehen. Wähle dazu vier Zauber aus deinem Zauberbuch aus.\n\nDer Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen.\n\nDie Anzahl der Zauber auf deiner Liste erhöht sich, wenn du weitere Magierstufen erhältst, wie in der Spalte „Vorbereitete Zauber“ der Tabelle „Magiermerkmale“ dargestellt. Wann immer sich diese Anzahl erhöht, wählst du zusätzliche Magierzauber aus, bis die Anzahl von Zaubern auf deiner Liste der Anzahl in der Tabelle entspricht. Der Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen. Beispiel: Wenn du ein Magier der 3. Stufe bist, kann deine Liste vorbereiteter Zauber sechs Zauber des 1. und 2. Grades aus deinem Zauberbuch in beliebiger Kombination enthalten.\n\nWenn ein anderes Magiermerkmal dir Zauber gibt, die du stets vorbereitet hast, zählen diese Zauber nicht bei der Anzahl von Zaubern, die du mit diesem Merkmal vorbereiten kannst. Ansonsten zählen diese Zauber jedoch als Magierzauber für dich. Deine vorbereiteten Zauber ändern: Wann immer du eine lange Rast beendest, kannst du deine Liste vorbereiteter Zauber ändern und beliebige Zauber von der Liste mit anderen Zaubern aus deinem Zauberbuch ersetzen.\n\nAttribut zum Zauberwirken: Dein Attribut zum Wirken der Magierzauber ist Intelligenz.\n\nZauberfokus: Du kannst einen arkanen Fokus oder dein Zauberbuch als Zauberfokus für deine Magierzauber verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Arkane Erholung",
+    "text": "Durch das Studium deines Zauberbuchs kannst du einen Teil deiner magischen Energie zurückerhalten. Nach einer kurzen Rast kannst du dir verbrauchte Zauberplätze aussuchen, die du zurückerhältst. Die Zauberplätze dürfen zusammen nur eine Gradzahl besitzen, die höchstens der Hälfte deiner Magierstufe entspricht (aufgerundet), und keiner der Zauberplätze darf den 6. Grad oder höher aufweisen. Beispiel: Wenn du ein Magier der 4. Stufe bist, kannst du Zauberplätze im Wert von zwei Graden zurückerhalten: entweder einen Zauberplatz des 2. oder zwei Zauberplätze des 1. Grades.\n\nDu kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Ritual-Adept",
+    "text": "Du kannst jeden Zauber als Ritual wirken, sofern er als Ritual gekennzeichnet und in deinem Zauberbuch enthalten ist. Ein solcher Zauber muss nicht vorbereitet sein, doch du musst ihn aus dem Buch lesen, um ihn auf diese Art zu wirken."
+   },
+   {
+    "level": 2,
+    "name": "Gelehrter",
+    "text": "Beim Studium der Magie hast du dich noch auf ein weiteres Fachgebiet spezialisiert. Wähle eine der folgenden Fertigkeiten aus, sofern du Übung darin hast: Arkane Kunde, Geschichte, Heilkunde, Nachforschungen, Naturkunde oder Religion.\n\nDu hast Expertise in der ausgewählten Fertigkeit."
+   },
+   {
+    "level": 3,
+    "name": "Magier-Unterklasse",
+    "text": "Du erhältst eine Magier-Unterklasse deiner Wahl. Die Unterklasse Hervorrufer wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Magierstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Magierstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Magierstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Zauber auswendig lernen",
+    "text": "Wann immer du eine kurze Rast beendest, kannst du dein Zauberbuch studieren und einen der Magierzauber ab dem 1. Grad, die du für dein Merkmal Zauberwirken vorbereitet hast, durch einen anderen Zauber ab dem 1. Grad aus dem Buch ersetzen."
+   },
+   {
+    "level": 18,
+    "name": "Zaubermeisterschaft",
+    "text": "Du beherrschst bestimmte Zauber derart meisterhaft, dass du sie beliebig oft wirken kannst. Wähle einen Zauber des 1. und einen Zauber des 2. Grades aus deinem Zauberbuch aus, die den Zeitaufwand von einer Aktion haben. Du hast diese Zauber stets vorbereitet und kannst sie auf dem niedrigsten Grad wirken, ohne einen Zauberplatz zu verbrauchen. Um einen der Zauber auf einem höheren Grad zu wirken, musst du einen Zauberplatz verbrauchen. dAs zAuberbuch erweitern oder ersetzen Die Zauber, die du deinem Zauberbuch bei Stufen aufstiegen hinzufügst, spiegeln deine fortlaufenden magischen Forschungen wider. Du könntest im Verlauf deines Abenteuers aber noch andere Zauber finden, die du dem Buch hinzufügen kannst. Beispielsweise könntest du auf einer Zauberschriftrolle einen Magier zauber entdecken, den du in dein Zauberbuch kopierst. Einen Zauber ins Buch kopieren: Wenn du einen Magierzauber ab dem 1. Grad findest, kannst du ihn in dein Zauberbuch kopieren, sofern er einen Grad aufweist, den du vorbereiten kannst, und du genügend Zeit zum Kopieren hast. Pro Zaubergrad dauert das Kopieren zwei Stunden und kostet 50 GM. Danach kannst du den Zauber wie alle anderen in deinem Zauberbuch vorbereiten.\n\nDas Buch kopieren: Du kannst Zauber aus deinem Zauberbuch in ein anderes Buch kopieren. Dies funktioniert wie das Kopieren eines neuen Zaubers, jedoch schneller und einfacher, da du diese Zauber bereits kennst. Pro Zaubergrad dauert dieser Vorgang nur eine Stunde und kostet 10 GM.\n\nWenn du dein Zauberbuch verlierst, kannst du die vorbereiteten Magierzauber auf die gleiche Weise in ein neues Zauberbuch übertragen. Zum Ausfüllen des restlichen neuen Buchs musst du neue Zauber finden. Aus diesem Grund halten viele Magier ein Ersatzzauberbuch bereit.\n\nWann immer du eine lange Rast beendest, kannst du dein Zauberbuch studieren und einen dieser Zauber durch einen passenden Zauber des gleichen Grades aus dem Buch ersetzen."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe der Zaubererinnerung wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Lieblingszauber",
+    "text": "Wähle zwei Zauber des 3. Grades aus deinem Zauberbuch als Lieblingszauber aus. Du hast diese Zauber stets vorbereitet und kannst sie jeweils einmal auf dem 3. Grad wirken, ohne einen Zauberplatz zu verbrauchen. Du kannst dies erst nach einer kurzen oder langen Rast erneut tun. Um einen der Zauber auf einem höheren Grad zu wirken, musst du einen Zauberplatz verbrauchen."
+   }
+  ],
+  "moenche": [
+   {
+    "level": 1,
+    "name": "Kampfkünste",
+    "text": "Deine Vertrautheit mit Kampfkünsten lässt dich folgende Kampfstile mit waffenlosen Angriffen sowie mit Mönchswaffen beherrschen:\n\n• Einfache Nahkampfwaffen • Nahkampf-Kriegswaffen mit der Eigenschaft Leicht Mönchsmerkmale Stufe Übungsbonus Klassenmerkmale Kampfkünste Fokuspunkte Ungerüstete Bewegung 1 +2 Kampfkünste, Ungerüstete Verteidigung 1W6 − − 2 +2 Mönchsfokus, Ungerüstete Bewegung, Unglaublicher Stoffwechsel 1W6 2 +3 m 3 +2 Angriffe umleiten, Mönch Unterklasse 1W6 3 +3 m 4 +2 Attributswerterhöhung, Sturz abfedern 1W6 4 +3 m 5 +3 Betäubender Schlag, Zusätzlicher Angriff 1W8 5 +3 m 6 +3 Mächtige Schläge, Unterklassenmerkmal 1W8 6 +4,5 m 7 +3 Entrinnen 1W8 7 +4,5 m 8 +3 Attributswerterhöhung 1W8 8 +4,5 m 9 +4 Akrobatische Bewegung 1W8 9 +4,5 m 10 +4 Erhöhter Fokus, Selbstwiederherstellung 1W8 10 +6 m 11 +4 Unterklassenmerkmal 1W10 11 +6 m 12 +4 Attributswerterhöhung 1W10 12 +6 m 13 +5 Energie umleiten 1W10 13 +6 m 14 +5 Der disziplinierte Überlebende 1W10 14 +7,5 m 15 +5 Perfekter Fokus 1W10 15 +7,5 m 16 +5 Attributswerterhöhung 1W10 16 +7,5 m 17 +6 Unterklassenmerkmal 1W12 17 +7,5 m 18 +6 Überlegene Verteidigung 1W12 18 +9 m 19 +6 Epische Gabe 1W12 19 +9 m 20 +6 Körper und Geist 1W12 20 +9 m Du erhältst folgende Vorzüge, wenn du unbewaffnet bist oder nur Mönchswaffen verwendest und weder Rüstung noch Schild trägst:\n\nWaffenloser Bonusangriff: Du kannst als Bonusaktion einen waffenlosen Angriff ausführen. Kampfkünste-Würfel: Bei waffenlosen Angriffen oder im Kampf mit Mönchswaffen kannst du mit 1W6 statt mit dem normalen Schadenswürfel würfeln. Dieser Würfel verändert sich auf höheren Mönchsstufen, wie in der Spalte „Kampfkünste“ der Tabelle „Mönchsmerkmale“ aufgeführt.\n\nGeschickte Angriffe: Du kannst für deine Angriffsund Schadenswürfe mit waffenlosen Angriffen oder Mönchswaffen deinen Geschicklichkeitsmodifikator statt des Stärkemodifikators verwenden.\n\nAußerdem kannst du, wenn du die Packen- oder die Stoßen-Option deines waffenlosen Angriffs verwendest, deinen Geschicklichkeitsmodifikator statt des Stärkemodifikators verwenden, um den Rettungswurf-SG zu bestimmen."
+   },
+   {
+    "level": 1,
+    "name": "Ungerüstete Verteidigung",
+    "text": "Solange du weder Rüstung noch Schild trägst, entspricht deine Basis-Rüstungsklasse 10 plus deinem Geschicklichkeitsmodifikator plus deinem Weisheitsmodifikator."
+   },
+   {
+    "level": 2,
+    "name": "Mönchsfokus",
+    "text": "Dein Fokus und deine Vertrautheit mit Kampfkünsten gestatten dir, eine Quelle außergewöhnlicher Energie in dir selbst zu nutzen. Diese Energie wird durch Fokuspunkte repräsentiert. Deine Mönchsstufe bestimmt die Anzahl deiner Punkte, die in der Spalte „Fokuspunkte“ der Tabelle „Mönchsmerkmale“ aufgeführt sind.\n\nDu kannst diese Punkte verbrauchen, um bestimmte Mönchsmerkmale einzusetzen oder zu verstärken. Zu Beginn kennst du drei solche Merkmale: Geduldige Verteidigung, Schlaghagel und Windschritt (jeweils unten beschrieben).\n\nWenn du einen Fokuspunkt verbrauchst, ist er nicht mehr verfügbar. Du erhältst verbrauchte Fokuspunkte nach einer kurzen oder langen Rast zurück.\n\nManche Merkmale, die Fokuspunkte verwenden, erfordern, dass das Ziel einen Rettungswurf ausführt. Der Rettungswurf-SG entspricht 8 plus deinem Weisheitsmodifikator plus deinem Übungsbonus. Schlaghagel: Du kannst 1 Fokuspunkt verbrauchen, um zwei waffenlose Angriffe als Bonusaktion auszuführen.\n\nGeduldige Verteidigung: Du kannst die Rückzug-Aktion als Bonusaktion ausführen. Alternativ kannst du 1 Fokuspunkt verbrauchen, um sowohl die Rückzug- als auch die Ausweichaktion als Bonusaktion auszuführen.\n\nWindschritt: Du kannst die Spurt-Aktion als Bonusaktion ausführen. Alternativ kannst du 1 Fokuspunkt verbrauchen, um sowohl die Rückzug- als auch die Spurt-Aktion als Bonusaktion auszuführen, und deine Sprungdistanz ist in diesem Zug verdoppelt."
+   },
+   {
+    "level": 2,
+    "name": "Ungerüstete Bewegung",
+    "text": "Deine Bewegungsrate erhöht sich um drei Meter, sofern du weder Rüstung noch Schild trägst. Dieser Bonus erhöht sich, wenn du bestimmte Mönchsstufen erreichst, wie in der Tabelle „Mönchsmerkmale“ angegeben."
+   },
+   {
+    "level": 2,
+    "name": "Unglaublicher Stoffwechsel",
+    "text": "Wenn du die Initiative auswürfelst, kannst du alle verbrauchten Fokuspunkte zurückerhalten. Würfle dazu mit deinem Kampfkünste-Würfel. Du erhältst eine Anzahl von Trefferpunkten in Höhe deiner Mönchsstufe plus des Ergebnisses zurück.\n\nDu kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 3,
+    "name": "Angriffe umleiten",
+    "text": "Wenn ein Angriffswurf dich trifft und dir Hieb-, Stich- oder Wuchtschaden zufügt, kannst du eine Reaktion ausführen, um den Gesamtschaden des Angriffs zu verringern. Die Verringerung entspricht 1W10 plus deinem Geschicklichkeitsmodifikator plus deiner Mönchsstufe.\n\nWird der Schaden auf 0 verringert, so kannst du 1 Fokuspunkt verbrauchen, um einen Teil der Angriffsenergie umzuleiten. Wenn der Angriff ein Nahkampfangriff war, wähle dazu eine Kreatur im Abstand von bis zu 1,5 Metern von dir aus, die du sehen kannst. Wenn der Angriff ein Fernkampfangriff war, wähle eine Kreatur im Abstand von bis zu 18 Metern von dir aus, die du sehen kannst und die nicht über vollständige Deckung verfügt. Diese Kreatur muss einen Geschicklichkeitsrettungswurf bestehen, oder sie erleidet Schaden in Höhe von zwei Würfen mit deinem Kampfkünste-Würfel plus deinem Geschicklichkeitsmodifikator. Die Schadensart entspricht der des Angriffs."
+   },
+   {
+    "level": 3,
+    "name": "Mönch-Unterklasse",
+    "text": "Du erhältst eine Mönch-Unterklasse deiner Wahl. Die Unterklasse Krieger der Offenen Hand wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Mönchsstufen Merkmale gewähren.\n\nDu erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Mönchsstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Mönchsstufe erneut."
+   },
+   {
+    "level": 4,
+    "name": "Sturz abfedern",
+    "text": "Wenn du stürzt, kannst du eine Reaktion ausführen, um den Sturzschaden um einen Betrag in Höhe des Fünffachen deiner Mönchsstufe zu verringern."
+   },
+   {
+    "level": 5,
+    "name": "Betäubender Schlag",
+    "text": "Einmal pro Zug kannst du, wenn du eine Kreatur mit einer Mönchswaffe oder einem waffenlosen Angriff triffst, 1 Fokuspunkt verbrauchen, um einen Betäubenden Schlag zu versuchen. Das Ziel muss einen Konstitutionsrettungswurf ausführen. Misslingt der Wurf, so ist das Ziel bis zum Beginn deines nächsten Zugs betäubt. Bei einem erfolgreichen Rettungswurf ist die Bewegungsrate des Ziels bis zum Beginn deines nächsten Zugs halbiert, und der nächste Angriffswurf gegen das Ziel während dieser Dauer ist im Vorteil."
+   },
+   {
+    "level": 5,
+    "name": "Zusätzlicher Angriff",
+    "text": "Du kannst jetzt zweimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 6,
+    "name": "Mächtige Schläge",
+    "text": "Wann immer du mit deinem waffenlosen Angriff Schaden bewirkst, kannst du damit auch Energieschaden oder die normale Schadensart (nach deiner Wahl) bewirken."
+   },
+   {
+    "level": 7,
+    "name": "Entrinnen",
+    "text": "Bist du einem Effekt ausgesetzt, der dir einen Geschicklichkeitsrettungswurf erlaubt, um den Schaden zu halbieren, so erleidest du stattdessen bei einem Erfolg gar keinen und bei einem Misserfolg den halben Schaden.\n\nDu erhältst den Vorzug dieses Merkmals nicht, wenn du kampfunfähig bist."
+   },
+   {
+    "level": 9,
+    "name": "Akrobatische Bewegung",
+    "text": "Sofern du weder Rüstung noch Schild trägst, erhältst du die Fähigkeit, dich in deinem Zug an vertikalen Oberflächen oder auf Flüssigkeiten zu bewegen, ohne zu stürzen."
+   },
+   {
+    "level": 10,
+    "name": "Erhöhter Fokus",
+    "text": "Geduldige Verteidigung, Schlaghagel und Windschritt erhalten folgende Vorzüge.\n\nSchlaghagel: Du kannst 1 Fokuspunkt verbrauchen, um Schlaghagel einzusetzen und damit drei waffenlose Angriffe statt zwei auszuführen. Geduldige Verteidigung: Wenn du einen Fokuspunkt verbrauchst, um Geduldige Verteidigung einzusetzen, erhältst du eine Anzahl von temporären Trefferpunkten in Höhe von zwei Würfen mit deinem Kampfkünste-Würfel.\n\nWindschritt: Wenn du einen Fokuspunkt verbrauchst, um Windschritt einzusetzen, kannst du eine bereitwillige Kreatur im Abstand von bis zu 1,5 Metern von dir und von höchstens großer Größe auswählen. Diese Kreatur bewegt sich bis zum Ende deines Zugs mit dir. Die Bewegung der Kreatur provoziert keine Gelegenheitsangriffe."
+   },
+   {
+    "level": 10,
+    "name": "Selbstwiederherstellung",
+    "text": "Durch schiere Willenskraft kannst du am Ende jedes deiner Züge einen der folgenden Zustände von dir selbst entfernen: Bezaubert, Verängstigt oder Vergiftet. Außerdem erhältst du keine Erschöpfungsstufen, wenn du keine Nahrung und keine Flüssigkeit zu dir nimmst."
+   },
+   {
+    "level": 13,
+    "name": "Energie umleiten",
+    "text": "Du kannst jetzt dein Merkmal Angriffe umleiten auch gegen Angriffe einsetzen, die eine beliebige andere Schadensart als Hieb-, Stich- oder Wuchtschaden bewirken."
+   },
+   {
+    "level": 14,
+    "name": "Der disziplinierte Überlebende",
+    "text": "Deine körperliche und mentale Disziplin gibt dir Übung in allen Rettungswürfen.\n\nAußerdem kannst du, wann immer du bei einem Rettungswurf scheiterst, 1 Fokuspunkt verbrauchen, um erneut zu würfeln. In diesem Fall musst du das neue Ergebnis verwenden."
+   },
+   {
+    "level": 15,
+    "name": "Perfekter Fokus",
+    "text": "Wenn du die Initiative auswürfelst und nicht Unglaublicher Stoffwechsel verwendest, erhältst du verbrauchte Fokuspunkte zurück, bis du 4 davon hast, sofern du höchstens 3 Punkte hast."
+   },
+   {
+    "level": 18,
+    "name": "Überlegene Verteidigung",
+    "text": "Zu Beginn deines Zugs kannst du 3 Fokuspunkte verbrauchen, um dich eine Minute lang – oder bis du kampfunfähig wirst – vor Schaden zu schützen. In dieser Zeit bist du gegen alle Schadensarten außer Energieschaden resistent."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Unwiderstehlichen Angriffs wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Körper und Geist",
+    "text": "Du hast Körper und Geist auf neue Höhen weiterentwickelt. Deine Werte für Geschicklichkeit und Weisheit werden um 4 erhöht (auf höchstens 25)."
+   }
+  ],
+  "paladin": [
+   {
+    "level": 1,
+    "name": "Handauflegen",
+    "text": "Deine gesegnete Berührung kann Wunden heilen. Du hast einen Vorrat an Heilkraft, der nach einer langen Rast aufgefüllt wird. Mit diesem Vorrat kannst du das Fünffache deiner Paladinstufe an Trefferpunkten wiederherstellen.\n\nAls Bonusaktion kannst du eine Kreatur (auch dich selbst) berühren und Kraft aus deinem Vorrat an Heilkraft ziehen, um bei der Kreatur höchstens so viele Trefferpunkte wiederherzustellen, wie noch im Vorrat vorhanden sind.\n\nDu kannst auch 5 Trefferpunkte aus dem Vorrat an Heilkraft verbrauchen, um den Zustand Vergiftet von der Kreatur zu entfernen. Diese Punkte werden nicht als Trefferpunkte der Kreatur wiederhergestellt."
+   },
+   {
+    "level": 1,
+    "name": "Waffenbeherrschung",
+    "text": "Deine Vertrautheit mit Waffen erlaubt dir, die Meisterschaftseigenschaften zweier Waffenarten deiner Wahl zu verwenden, sofern du Übung im Umgang mit diesen hast, beispielsweise Langschwerter und Wurfspeere.\n\nWann immer du eine lange Rast beendest, kannst du die Art der ausgewählten Waffen ändern. Beispiel: Du könntest beschließen, die Meisterschaftseigenschaft von Hellebarden und Flegeln zu verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Du hast gelernt, durch Gebete und Meditation Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Paladinzaubern verwendest, die in der Zauberliste des Paladins weiter hinten in dieser Klassenbeschreibung aufgeführt sind.\n\nZauberplätze: Die Tabelle „Paladinmerkmale“ zeigt, wie viele Zauberplätze dir zum Wirken deiner Zauber ab dem 1. Grad zur Verfügung stehen.\n\nDu erhältst alle verbrauchten Zauberplätze nach einer langen Rast zurück. deinen schwur brechen Paladine versuchen, sich nach den höchsten Verhaltensstandards zu richten, doch selbst die Tugendhaftesten können scheitern. Manchmal werden Paladine ihren Schwüren nicht gerecht. Wenn ein Paladin seinen Schwur gebrochen hat, ersucht er üblicherweise um Absolution, leistet als Zeichen der Buße eine Nachtwache oder legt eine Fastenzeit ein. Nach einem Vergebungsritual ist dem Paladin ein Neuanfang möglich.\n\nBricht dein Paladin seinen Schwur allerdings reuelos, so sprich mit deinem SL. Dein Paladin sollte wahrscheinlich eine geeignetere Unterklasse auswählen oder sogar seine Klasse wechseln.\n\nVorbereitete Zauber ab dem 1. Grad: Du bereitest die Liste der Zauber ab dem 1. Grad vor, die dir mit diesem Merkmal zur Verfügung stehen. Wähle zu Beginn zwei Paladinzauber des 1. Grades aus. Heldenmut und Sengendes Niederstrecken werden empfohlen.\n\nDie Anzahl der Zauber auf deiner Liste erhöht sich, wenn du weitere Paladinstufen erhältst, wie in der Spalte „Vorbereitete Zauber“ der Tabelle „Paladinmerkmale“ dargestellt. Wann immer sich diese Anzahl erhöht, wählst du zusätzliche Paladinzauber aus, bis die Anzahl von Zaubern auf deiner Liste der Anzahl in der Tabelle „Paladinmerkmale“ entspricht. Der Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen. Beispiel: Wenn du ein Paladin der 5. Stufe bist, kann deine Liste vorbereiteter Zauber sechs Paladinzauber des 1. und 2. Grades in beliebiger Kombination enthalten.\n\nWenn ein anderes Paladinmerkmal dir Zauber gibt, die du stets vorbereitet hast, zählen diese Zauber nicht bei der Anzahl von Zaubern, die du mit diesem Merkmal vorbereiten kannst. Ansonsten zählen diese Zauber jedoch als Paladinzauber für dich. Deine vorbereiteten Zauber ändern: Wann immer du eine lange Rast beendest, kannst du einen der Zauber auf deiner Liste durch einen anderen Paladinzauber ersetzen, für den du Zauberplätze hast.\n\nAttribut zum Zauberwirken: Dein Attribut zum Wirken der Paladinzauber ist Charisma.\n\nZauberfokus: Du kannst ein heiliges Symbol als Zauberfokus für deine Paladinzauber verwenden."
+   },
+   {
+    "level": 2,
+    "name": "Kampfstil",
+    "text": "Du erhältst ein Kampfstil-Talent deiner Wahl (Talente siehe „Talente“). Anstatt eins dieser Talente auszuwählen, kannst du dich auch für die Option unten entscheiden.\n\nGesegneter Krieger: Du erlernst zwei Klerikerzaubertricks deiner Wahl (eine Liste der Klerikerzauber findest du im Abschnitt zur Klerikerklasse). Göttliche Führung und Heilige Flamme werden empfohlen. Die ausgewählten Zaubertricks zählen für dich als Paladinzauber, und dein Attribut zum Wirken dieser Zauber ist Charisma. Wann immer du eine Paladinstufe erhältst, kannst du einen dieser Zaubertricks durch einen anderen Klerikerzaubertrick ersetzen."
+   },
+   {
+    "level": 2,
+    "name": "Paladin-Niederstrecken",
+    "text": "Du hast den Zauber Göttliches Niederstrecken stets vorbereitet. Du kannst diesen Zauber wirken, ohne einen Zauberplatz zu verbrauchen, kannst ihn aber erst nach einer langen Rast erneut auf diese Art wirken."
+   },
+   {
+    "level": 3,
+    "name": "Göttliche Macht fokussieren",
+    "text": "Du kannst göttliche Energie direkt von den Äußeren Ebenen kanalisieren, um magische Effekte zu wirken. Du beginnst mit einem solchen Effekt: Göttliches Gespür (unten beschrieben). Andere Paladinmerkmale verleihen dir zusätzliche Effektoptionen bei Göttliche Macht fokussieren. Wann immer du Göttliche Macht fokussieren dieser Klasse einsetzt, wählst du aus, welchen Effekt dieser Klasse du bewirkst.\n\nDu kannst Göttliche Macht fokussieren dieser Klasse zweimal anwenden. Wenn du eine kurze Rast beendest, erhältst du eine verbrauchte Anwendung zurück. Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück.\n\nDu erhältst eine zusätzliche Anwendung, wenn du die 11. Paladinstufe erreichst.\n\nWenn ein Effekt von Göttliche Macht fokussieren einen Rettungswurf erfordert, entspricht der SG dem Zauberrettungswurf-SG des Merkmals Zauberwirken dieser Klasse.\n\nGöttliches Gespür: Als Bonusaktion kannst du dein Bewusstsein öffnen, um celestische Wesen, Unholde und Untote zu erkennen. In den nächsten zehn Minuten – oder bis du kampfunfähig wirst – kennst du den Ort von jeder Kreatur dieser Typen im Abstand von bis zu 18 Metern von dir, und du erkennst den jeweiligen Kreaturentyp. Innerhalb der gleichen Reichweite erkennst du auch Orte und Gegenstände, die geweiht oder entweiht wurden, als würdest du den Zauber Weihen wirken."
+   },
+   {
+    "level": 3,
+    "name": "Paladin-Unterklasse",
+    "text": "Du erhältst eine Paladin-Unterklasse deiner Wahl. Die Unterklasse Schwur der Hingabe wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Paladinstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Paladinstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Paladinstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Zusätzlicher Angriff",
+    "text": "Du kannst jetzt zweimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 5,
+    "name": "Treues Reittier",
+    "text": "Du kannst ein außerweltliches Reittier herbeirufen. Du hast den Zauber Reittier finden stets vorbereitet. Du kannst den Zauber auch einmal wirken, ohne einen Zauberplatz zu verbrauchen. Diese Fähigkeit erhältst du nach einer langen Rast zurück."
+   },
+   {
+    "level": 6,
+    "name": "Aura des Schutzes",
+    "text": "Du hast eine nicht sichtbare beschützende Aura in einer Ausströmung von drei Metern, die von dir ausgeht. Die Aura ist inaktiv, solange du kampfunfähig bist.\n\nDu und deine Verbündeten in der Aura erhaltet einen Bonus in Höhe deines Charismamodifikators (mindestens +1) auf Rettungswürfe.\n\nWenn ein anderer Paladin anwesend ist, kann eine Kreatur nur von jeweils einer Aura des Schutzes (nach ihrer Wahl) profitieren."
+   },
+   {
+    "level": 9,
+    "name": "Gegner verdammen",
+    "text": "Als magische Aktion kannst du eine Anwendung von Göttliche Macht fokussieren dieser Klasse verbrauchen, um Gegnern gehörige Ehrfurcht einzuflößen. Wenn du dein heiliges Symbol oder deine heilige Waffe präsentierst, kannst du auf eine Anzahl von Kreaturen in Höhe deines Charismamodifikators (mindestens eine Kreatur) im Abstand von bis zu 18 Metern von dir zielen, die du sehen kannst. Jedes Ziel muss einen Weisheitsrettungswurf bestehen, oder es ist eine Minute lang – oder bis es Schaden erleidet – verängstigt. Solange es auf diese Art verängstigt ist, kann es in seinen Zügen nur eine der folgenden Handlungen ausführen: sich bewegen, eine Aktion ausführen, eine Bonusaktion ausführen."
+   },
+   {
+    "level": 10,
+    "name": "Aura der Tapferkeit",
+    "text": "Du und deine Verbündeten innerhalb deiner Aura des Schutzes seid gegen den Zustand Verängstigt immun. Wenn ein verängstigter Verbündeter die Aura betritt, hat der Zustand keine Wirkung auf ihn, solange er sich innerhalb der Aura aufhält."
+   },
+   {
+    "level": 11,
+    "name": "Gleißende Schläge",
+    "text": "Deine Schläge haben jetzt übernatürliche Macht. Wenn du ein Ziel mit einer Nahkampfwaffe oder einem waffenlosen Angriff triffst, erleidet es zusätzlich 1W8 gleißenden Schaden."
+   },
+   {
+    "level": 14,
+    "name": "Erquickende Berührung",
+    "text": "Wenn du Handauflegen auf eine Kreatur wirkst, kannst du zusätzlich mindestens einen der folgenden Zustände von der Kreatur entfernen: Betäubt, Bezaubert, Blind, Gelähmt, Taub oder Verängstigt. Du musst für jeden dieser Zustände, den du entfernen willst, 5 Trefferpunkte aus dem Vorrat an Heilkraft von Handauflegen verbrauchen. Diese Punkte werden nicht als Trefferpunkte der Kreatur wiederhergestellt."
+   },
+   {
+    "level": 18,
+    "name": "Aura-Ausdehnung",
+    "text": "Deine Aura des Schutzes ist nun eine Ausströmung von neun Metern."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Wahren Blicks wird empfohlen."
+   }
+  ],
+  "schurke": [
+   {
+    "level": 1,
+    "name": "Diebessprache",
+    "text": "Du hast verschiedene Sprachen in den Gemeinschaften gelernt, in denen du dir deine Schurkentalente zugelegt hast. Du beherrschst die Diebessprache und eine andere Sprache deiner Wahl, die du aus den Sprachentabellen unter „Charaktererstellung“ auswählen kannst."
+   },
+   {
+    "level": 1,
+    "name": "Expertise",
+    "text": "Du erhältst Expertise in zwei Fertigkeiten deiner Wahl, in denen du geübt bist. Fingerfertigkeit und Heimlichkeit werden empfohlen, wenn du in ihnen geübt bist.\n\nAuf der 6. Schurkenstufe erhältst du Expertise in zwei weiteren Fertigkeiten deiner Wahl, in denen du geübt bist."
+   },
+   {
+    "level": 1,
+    "name": "Hinterhältiger Angriff",
+    "text": "Du weißt, wie man die Ablenkung eines Gegners ausnutzt und subtil zuschlägt. Einmal pro Zug kannst du einer Kreatur, die du mit einem Angriffswurf triffst, 1W6 zusätzlichen Schaden zufügen, sofern du beim Wurf im Vorteil bist und eine Finesse- oder Fernkampfwaffe einsetzt.\n\nDer zusätzliche Schaden ist von der gleichen Art wie der Schaden der Waffe.\n\nEs ist kein Vorteil beim Angriffswurf erforderlich, wenn mindestens einer deiner Verbündeten sich im Abstand von bis zu 1,5 Metern vom Ziel befindet, sofern der Verbündete nicht kampfunfähig ist und du beim Angriffswurf nicht im Nachteil bist. Der zusätzliche Schaden wird erhöht, wenn du weitere Schurkenstufen erhältst, wie in der Spalte „Hinterhältiger Angriff“ der Tabelle „Schurkenmerkmale“ dargestellt."
+   },
+   {
+    "level": 1,
+    "name": "Waffenbeherrschung",
+    "text": "Deine Vertrautheit mit Waffen erlaubt dir, die Meisterschaftseigenschaften zweier Waffenarten deiner Wahl zu verwenden, sofern du Übung im Umgang mit diesen hast, beispielsweise Dolche und Kurzbögen.\n\nWann immer du eine lange Rast beendest, kannst du die Art der ausgewählten Waffen ändern. Beispiel: Du könntest beschließen, die Meisterschaftseigenschaft von Krummsäbeln und Kurzschwertern zu verwenden.\n\nSchurkenmerkmale Stufe Übungsbonus Klassenmerkmale Hinterhältiger Angriff 1 +2 Diebessprache, Expertise, Hinterhältiger Angriff, Waffenbeherrschung 1W6 2 +2 Raffinierte Aktion 1W6 3 +2 Schurken Unterklasse, Zielsicher 2W6 4 +2 Attributswerterhöhung 2W6 5 +3 Raffinierter Schlag, Unglaubliches Ausweichen 3W6 6 +3 Expertise 3W6 7 +3 Entrinnen, Verlässliches Talent 4W6 8 +3 Attributswerterhöhung 4W6 9 +4 Unterklassenmerkmal 5W6 10 +4 Attributswerterhöhung 5W6 11 +4 Verbesserter Raffinierter Schlag 6W6 12 +4 Attributswerterhöhung 6W6 13 +5 Unterklassenmerkmal 7W6 14 +5 Hinterhältige Schläge 7W6 15 +5 Entschlüpfender Geist 8W6 16 +5 Attributswerterhöhung 8W6 17 +6 Unterklassenmerkmal 9W6 18 +6 Schwer zu fassen 9W6 19 +6 Epische Gabe 10W6 20 +6 Glückstreffer 10W6"
+   },
+   {
+    "level": 2,
+    "name": "Raffinierte Aktion",
+    "text": "Dank deiner Auffassungsgabe und deiner Beweglichkeit kannst du dich besonders schnell bewegen und rasch handeln. In deinem Zug kannst du eine der folgenden Aktionen als Bonusaktion ausführen: Rückzug, Spurt oder Verstecken."
+   },
+   {
+    "level": 3,
+    "name": "Schurken-Unterklasse",
+    "text": "Du erhältst eine Schurken-Unterklasse deiner Wahl. Die Unterklasse Dieb wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Schurkenstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Schurkenstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 3,
+    "name": "Zielsicher",
+    "text": "Als Bonusaktion bewirkst du, dass dein nächster Angriffswurf im aktuellen Zug im Vorteil ist. Du kannst dieses Merkmal nur anwenden, wenn du dich in diesem Zug noch nicht bewegt hast. Nach der Bonusaktion beträgt deine Bewegungsrate bis zum Ende des Zugs 0."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 10., 12. und 16. Schurkenstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Raffinierter Schlag",
+    "text": "Du hast raffinierte Methoden entwickelt, deinen Hinterhältigen Angriff einzusetzen. Wenn du mit diesem Schaden bewirkst, kannst du einen der folgenden Effekte von Raffinierter Schlag hinzufügen. Jeder Effekt hat Würfelkosten in Form der Schadenswürfel für Hinterhältiger Angriff, auf die du verzichten musst, um den Effekt hinzuzufügen. Du musst diese Würfel vor dem Wurf entfernen, und der Effekt tritt auf, sobald der Schaden des Angriffs bewirkt wurde. Beispiel: Wenn du den Gift-Effekt hinzufügst, entfernst du 1W6 von den Schadenswürfeln des Hinterhältigen Angriffs, bevor du würfelst.\n\nWenn ein Effekt von Raffinierter Schlag einen Rettungswurf erfordert, entspricht der SG 8 plus deinem Geschicklichkeitsmodifikator plus deinem Übungsbonus.\n\nFällen (Kosten: 1W6): Wenn das Ziel von höchstens großer Größe ist, muss es einen Geschicklichkeitsrettungswurf bestehen, oder es wird umgestoßen.\n\nGift (Kosten: 1W6): Du fügst deinem Schlag ein Toxin hinzu, welches das Ziel zu einem Konstitutionsrettungswurf zwingt. Misslingt der Wurf, so ist die Kreatur eine Minute lang vergiftet. Das vergiftete Ziel wiederholt den Rettungswurf am Ende jedes seiner Züge. Bei einem Erfolg endet der Effekt.\n\nDu musst eine Giftmischerausrüstung bei dir haben, um diesen Effekt zu bewirken.\n\nZurückziehen (Kosten: 1W6): Sofort nach dem Angriff nutzt du bis zur Hälfte deiner Bewegungsrate, ohne Gelegenheitsangriffe zu provozieren."
+   },
+   {
+    "level": 5,
+    "name": "Unglaubliches Ausweichen",
+    "text": "Trifft dich ein Angreifer, den du sehen kannst, mit einem Angriffswurf, so kannst du eine Reaktion ausführen, um den Schaden des Angriffs zu halbieren (abgerundet)."
+   },
+   {
+    "level": 7,
+    "name": "Entrinnen",
+    "text": "Du kannst bestimmten Gefahren geschickt ausweichen. Bist du einem Effekt ausgesetzt, der dir einen Geschicklichkeitsrettungswurf erlaubt, um den Schaden zu halbieren, so erleidest du stattdessen bei einem Erfolg gar keinen und bei einem Misserfolg den halben Schaden. Du kannst dieses Merkmal nicht einsetzen, wenn du kampfunfähig bist."
+   },
+   {
+    "level": 7,
+    "name": "Verlässliches Talent",
+    "text": "Wann immer du einen Attributswurf ausführst, der eine deiner Übungen in Fertigkeiten oder im Umgang mit Werkzeug nutzt, kannst du ein W20-Ergebnis von 9 oder darunter als 10 werten."
+   },
+   {
+    "level": 11,
+    "name": "Verbesserter Raffinierter Schlag",
+    "text": "Wenn du mit Hinterhältiger Angriff Schaden bewirkst, kannst du bis zu zwei der folgenden Effekte von Raffinierter Schlag hinzufügen, sofern du die jeweiligen Würfelkosten bezahlst."
+   },
+   {
+    "level": 14,
+    "name": "Hinterhältige Schläge",
+    "text": "Du hast dich in neuen Methoden geübt, deinen Hinterhältigen Angriff auf besonders verschlagene Art auszuführen. Nun stehen folgende Effekte von Raffinierter Schlag zur Auswahl:\n\nIrritieren (Kosten: 2W6): Das Ziel muss einen Konstitutionsrettungswurf bestehen, oder es kann in seinem nächsten Zug nur eine der folgenden Handlungen vollziehen: sich bewegen, eine Aktion ausführen oder eine Bonusaktion ausführen.\n\nLahmlegen (Kosten: 6W6): Das Ziel muss einen Konstitutionsrettungswurf bestehen, andernfalls ist es eine Minute lang – oder bis es Schaden erleidet – bewusstlos. Das bewusstlose Ziel wiederholt den Rettungswurf am Ende jedes seiner Züge. Bei einem Erfolg endet der Effekt.\n\nVerdunkeln (Kosten: 3W6): Das Ziel muss einen Geschicklichkeitsrettungswurf bestehen, oder es ist bis zum Ende seines nächsten Zugs blind."
+   },
+   {
+    "level": 15,
+    "name": "Entschlüpfender Geist",
+    "text": "Dein raffinierter Verstand ist außergewöhnlich schwierig zu kontrollieren. Du erhältst Übung in Weisheits- und Charismarettungswürfen."
+   },
+   {
+    "level": 18,
+    "name": "Schwer zu fassen",
+    "text": "Du kannst derart gut ausweichen, dass Angreifer kaum noch die Oberhand gegen dich gewinnen.\n\nKein Angriffswurf gegen dich kann im Vorteil sein, solange du nicht kampfunfähig bist."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Nachtgeists wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Glückstreffer",
+    "text": "Du bist beneidenswert gut darin, Erfolg zu haben, wenn es darauf ankommt. Wenn du bei einer W20-Prüfung scheiterst, kannst du das Ergebnis in eine 20 verwandeln.\n\nDu kannst dieses Merkmal erst nach einer kurzen oder langen Rast erneut verwenden."
+   }
+  ],
+  "waldlaefer": [
+   {
+    "level": 1,
+    "name": "Erzfeind",
+    "text": "Du hast den Zauber Zeichen des Jägers stets vorbereitet. Du kannst ihn zweimal wirken, ohne einen Zauberplatz zu verbrauchen. Du erhältst alle verbrauchten Anwendungen dieser Fähigkeit nach einer langen Rast zurück.\n\nDie Anzahl möglicher Anwendungen ohne Zauberplatz erhöht sich, wenn du bestimmte Waldläuferstufen erreichst, wie in der Spalte „Erzfeind“ der Tabelle „Waldläufermerkmale“ dargestellt."
+   },
+   {
+    "level": 1,
+    "name": "Waffenbeherrschung",
+    "text": "Deine Vertrautheit mit Waffen erlaubt dir, die Meisterschaftseigenschaften zweier Waffenarten deiner Wahl zu verwenden, sofern du Übung im Umgang mit diesen hast, beispielsweise Langbögen und Kurzschwerter.\n\nWann immer du eine lange Rast beendest, kannst du die Art der ausgewählten Waffen ändern. Beispiel: Du könntest beschließen, die Meisterschaftseigenschaft von Krummsäbeln und Langschwertern zu verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Du hast gelernt, die magische Essenz der Natur zu kanalisieren, um Zauber zu wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Waldläuferzaubern verwendest, die in der"
+   },
+   {
+    "level": 2,
+    "name": "Geschickte Erkundung",
+    "text": "Dank deiner Reisen erhältst du die folgenden Vorzüge:\n\nExpertise: Wähle eine deiner Fertigkeiten aus, in denen du geübt bist, aber keine Expertise hast. Du erhältst Expertise in dieser Fertigkeit.\n\nSprachen: Du kennst zwei Sprachen deiner Wahl aus den Sprachentabellen unter „Charaktererstellung“."
+   },
+   {
+    "level": 2,
+    "name": "Kampfstil",
+    "text": "Du erhältst ein Kampfstil-Talent deiner Wahl (siehe „Talente“). Anstatt eins dieser Talente auszuwählen, kannst du dich auch für die Option unten entscheiden. Druidischer Krieger: Du erlernst zwei Druidenzaubertricks deiner Wahl (siehe Liste der Druidenzauber im Abschnitt zur Druidenklasse). Göttliche Führung und Sternenfunke werden empfohlen. Die ausgewählten Zaubertricks zählen für dich als Waldläuferzauber, und dein Attribut zum Wirken dieser Zauber ist Weisheit. Wann immer du eine Waldläuferstufe erhältst, kannst du einen dieser Zaubertricks durch einen anderen Waldläuferzaubertrick ersetzen."
+   },
+   {
+    "level": 3,
+    "name": "Waldläufer-Unterklasse",
+    "text": "Du erhältst eine Waldläufer-Unterklasse deiner Wahl. Die Unterklasse Jäger wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Waldläuferstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Waldläuferstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Waldläuferstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Zusätzlicher Angriff",
+    "text": "Du kannst jetzt zweimal angreifen, wenn du in deinem Zug eine Angriffsaktion ausführst."
+   },
+   {
+    "level": 6,
+    "name": "Vagabund",
+    "text": "Deine Bewegungsrate erhöht sich um drei Meter, sofern du keine schwere Rüstung trägst.\n\nAußerdem hast du eine Kletterbewegungsrate und eine Schwimmbewegungsrate in Höhe deiner Bewegungsrate."
+   },
+   {
+    "level": 9,
+    "name": "Expertise",
+    "text": "Wähle zwei deiner Fertigkeiten aus, in denen du geübt bist, aber keine Expertise hast. Du erhältst Expertise in diesen Fertigkeiten."
+   },
+   {
+    "level": 10,
+    "name": "Unermüdlichkeit",
+    "text": "Nun helfen dir Urkräfte bei deinen Reisen und gewähren dir folgende Vorzüge:\n\nTemporäre Trefferpunkte: Als magische Aktion kannst du dir eine Anzahl von temporären Trefferpunkten in Höhe von 1W8 plus deinem Weisheitsmodifikator verleihen (mindestens 1). Die Anzahl der möglichen Anwendungen dieser Aktion entspricht deinem Weisheitsmodifikator (mindestens einmal). Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück.\n\nErschöpfung verringern: Wann immer du eine kurze Rast beendest, wird deine Erschöpfungsstufe (sofern vorhanden) um 1 verringert."
+   },
+   {
+    "level": 13,
+    "name": "Unermüdlicher Jäger",
+    "text": "Deine Konzentration auf den Zauber Zeichen des Jägers wird nicht unterbrochen, wenn du Schaden erleidest."
+   },
+   {
+    "level": 14,
+    "name": "Naturschleier",
+    "text": "Du beschwörst Geister der Natur, um dich auf magische Art zu verstecken. Als Bonusaktion kannst du dir bis zum Ende deines nächsten Zugs den Zustand Unsichtbar verleihen.\n\nDie Anzahl der möglichen Anwendungen dieses Merkmals entspricht deinem Weisheitsmodifikator (mindestens einmal). Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück."
+   },
+   {
+    "level": 17,
+    "name": "Präziser Jäger",
+    "text": "Du bist bei Angriffswürfen gegen die Kreatur, die aktuell von deinem Zauber Zeichen des Jägers markiert ist, im Vorteil."
+   },
+   {
+    "level": 18,
+    "name": "Wildes Gespür",
+    "text": "Deine Verbindung mit den Kräften der Natur gewährt dir Blindsicht mit eine Reichweite von neun Metern."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Dimensionsreisens wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Feindestöter",
+    "text": "Der Schadenswürfel deines Zaubers Zeichen des Jägers ist jetzt ein W10 statt eines W6."
+   }
+  ],
+  "zauberer": [
+   {
+    "level": 1,
+    "name": "Zauberwirken",
+    "text": "Mithilfe deiner intuitiven Magie kannst du Zauber wirken. Die Regeln zum Zauberwirken findest du unter „Zauber“. Folgende Informationen erklären, wie du diese Regeln mit den Zaubererzaubern verwendest, die in der Zauberliste des Zauberers weiter hinten in dieser Klassenbeschreibung aufgeführt sind.\n\nZaubertricks: Du kennst vier Zaubererzaubertricks deiner Wahl. Explosion der Zauberei, Licht, Schockgriff und Taschenspielerei werden empfohlen. Wann immer du eine Zaubererstufe erhältst, kannst du einen deiner Zaubertricks dieses Merkmals durch einen anderen Zaubererzaubertrick deiner Wahl ersetzen.\n\nAuf der 4. und 10. Zaubererstufe erlernst du jeweils einen weiteren Zaubererzaubertrick deiner Wahl, wie in der Spalte „Zaubertricks“ der Tabelle „Zauberermerkmale“ dargestellt.\n\nZauberplätze: Die Tabelle „Zauberermerkmale“ zeigt, wie viele Zauberplätze dir zum Wirken deiner Zauber ab dem 1. Grad zur Verfügung stehen.\n\nDu erhältst alle verbrauchten Zauberplätze nach einer langen Rast zurück.\n\nVorbereitete Zauber ab dem 1. Grad: Du bereitest die Liste der Zauber ab dem 1. Grad vor, die dir mit diesem Merkmal zur Verfügung stehen. Wähle zu Beginn zwei Zaubererzauber des 1. Grades aus. Brennende Hände und Magie entdecken werden empfohlen.\n\nDie Anzahl der Zauber auf deiner Liste erhöht sich, wenn du weitere Zaubererstufen erhältst, wie in der Spalte „Vorbereitete Zauber“ der Tabelle „Zauberermerkmale“ dargestellt. Wann immer sich diese Anzahl erhöht, wählst du zusätzliche Zaubererzauber aus, bis die Anzahl von Zaubern auf deiner Liste der Anzahl in der Tabelle „Zauberermerkmale“ entspricht. Der Grad der ausgewählten Zauber muss dem der verfügbaren Zauberplätze entsprechen. Beispiel: Wenn du ein Zauberer der 3. Stufe bist, kann deine Liste vorbereiteter Zauber sechs Zaubererzauber des 1. und 2. Grades in beliebiger Kombination enthalten.\n\nWenn ein anderes Zauberermerkmal dir Zauber gibt, die du stets vorbereitet hast, zählen diese Zauber nicht bei der Anzahl von Zaubern, die du mit diesem Merkmal vorbereiten kannst. Ansonsten zählen diese Zauber jedoch als Zaubererzauber für dich. Deine vorbereiteten Zauber ändern: Wann immer du eine Zaubererstufe erhältst, kannst du einen der Zauber auf deiner Liste durch einen anderen Zaubererzauber ersetzen, für den du Zauberplätze hast.\n\nAttribut zum Zauberwirken: Dein Attribut zum Wirken der Zaubererzauber ist Charisma.\n\nZauberfokus: Du kannst einen arkanen Fokus als Zauberfokus für deine Zaubererzauber verwenden."
+   },
+   {
+    "level": 1,
+    "name": "Intuitive Zauberei",
+    "text": "Ein Ereignis in deiner Vergangenheit hat sein unauslöschliches Zeichen hinterlassen und dich mit schwelender Magie erfüllt. Als Bonusaktion kannst du diese Magie eine Minute lang entfesseln. Während dieser Dauer erhältst du die folgenden Vorzüge:\n\n• Der Zauberrettungswurf-SG deiner Zaubererzauber wird um 1 erhöht.\n\n• Bei den Angriffswürfen der Zaubererzauber, die du wirkst, bist du im Vorteil.\n\nDu kannst dieses Merkmal zweimal anwenden und erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück."
+   },
+   {
+    "level": 2,
+    "name": "Metamagie",
+    "text": "Deine Magie kommt aus deinem Inneren, daher kannst du deine Zauber nach deinen Wünschen ändern. Du erhältst zwei Metamagie-Optionen deiner Wahl unter „Metamagie-Optionen“ weiter hinten in der Beschreibung dieser Klasse. Die ausgewählten Optionen verwendest du, um Zauber, die du wirkst, vorübergehend zu ändern. Zum Verwenden einer Option musst du die jeweils angegebene Anzahl von Zaubereipunkten verbrauchen.\n\nDu kannst nur eine Metamagie-Option auf einen Zauber anwenden, den du wirkst, sofern bei der jeweiligen Option nicht anders angegeben.\n\nWann immer du eine Zaubererstufe erhältst, kannst du eine der Metamagie-Optionen durch eine ersetzen, die du noch nicht kennst. Auf der 10. und 17. Zaubererstufe erhältst du jeweils zwei weitere Optionen."
+   },
+   {
+    "level": 2,
+    "name": "Quelle der Magie",
+    "text": "Du kannst die Quelle der Magie nutzen, die du in dir trägst. Diese Quelle wird durch Zaubereipunkte repräsentiert, die eine Vielzahl magischer Effekte ermöglichen.\n\nDu besitzt 2 Zaubereipunkte und erhältst weitere auf höheren Stufen, wie in der Spalte „Zaubereipunkte“ der Tabelle „Zauberermerkmale“ angegeben. Du kannst nicht mehr Zaubereipunkte besitzen, als für deine Stufe in der Tabelle angegeben sind. Du erhältst alle verbrauchten Zaubereipunkte nach einer langen Rast zurück.\n\nDu kannst deine Zaubereipunkte verwenden, um die Optionen unten sowie andere Merkmale wie Metamagie einzusetzen, welche diese Punkte nutzen.\n\nZauberplätze in Zaubereipunkte umwandeln:\n\nDu kannst einen Zauberplatz verbrauchen, um eine Anzahl von Zaubereipunkten in Höhe des Zauberplatzgrades zu erhalten (keine Aktion erforderlich).\n\nZauberplätze erschaffen: Als Bonusaktion kannst du in deinem Zug unverbrauchte Zaubereipunkte in einen Zauberplatz umwandeln. In der Tabelle „Zauberplätze erschaffen“ sind die Kosten von Zauberplätzen bestimmter Grade sowie die zum Umwandeln erforderliche Zaubererstufe angegeben. Du kannst Zauberplätze des höchstens 5. Grades erzeugen. Alle mit diesem Merkmal erschaffenen Zauberplätze verschwinden nach einer langen Rast.\n\nZauberplätze erschaffen Zauberplatzgrad Zaubereipunktekosten Min.\n\nZaubererstufe 1 2 2 2 3 3 3 5 5 4 6 7 5 7 9"
+   },
+   {
+    "level": 3,
+    "name": "Zauberer-Unterklasse",
+    "text": "Du erhältst eine Zauberer-Unterklasse deiner Wahl. Die Unterklasse Drakonische Zauberei wird nach der Beschreibung dieser Klasse erläutert. Unterklassen sind Spezialisierungen, die dir auf bestimmten Zaubererstufen Merkmale gewähren. Du erhältst für den Rest deiner Laufbahn alle Merkmale deiner Unterklasse, die zu deiner aktuellen Zaubererstufe oder den niedrigeren Stufen gehören."
+   },
+   {
+    "level": 4,
+    "name": "Attributswerterhöhung",
+    "text": "Du erhältst das Talent Attributswerterhöhung (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Du erhältst dieses Merkmal auf der 8., 12. und 16. Zaubererstufe erneut."
+   },
+   {
+    "level": 5,
+    "name": "Zaubereiauffrischung",
+    "text": "Verbrauchte Zaubereipunkte erhältst du nach einer kurzen Rast zurück, jedoch höchstens eine Anzahl in Höhe der Hälfte deiner Zaubererstufe (abgerundet). Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 7,
+    "name": "Zauberei-Inkarnat",
+    "text": "Wenn keine Anwendungen von Intuitive Zauberei mehr übrig sind, kannst du diese dennoch einsetzen. Dazu musst du 2 Zaubereipunkte verbrauchen und zum Aktivieren die Bonusaktion ausführen.\n\nAußerdem kannst du, wenn dein Merkmal Intuitive Zauberei aktiv ist, bei jedem Zauber, den du wirkst, bis zu zwei deiner Metamagie-Optionen verwenden."
+   },
+   {
+    "level": 19,
+    "name": "Epische Gabe",
+    "text": "Du erhältst ein Epische-Gabe-Talent (siehe „Talente“) oder ein anderes Talent deiner Wahl, für das du qualifiziert bist. Gabe des Dimensionsreisens wird empfohlen."
+   },
+   {
+    "level": 20,
+    "name": "Arkane Vergöttlichung",
+    "text": "Wenn dein Merkmal Intuitive Zauberei aktiv ist, kannst in jedem deiner Züge eine Metamagie-Option verwenden, ohne Zaubereipunkte zu verbrauchen. Metamagie-Optionen Durch dein Merkmal Metamagie sind folgende Optionen verfügbar. Die Optionen werden in alphabetischer Reihenfolge aufgeführt.\n\nBedachter Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauber wirkst, der andere Kreaturen zu einem Rettungswurf zwingt, kannst du einige dieser Kreaturen vor der vollen Stärke des Zaubers schützen. Verbrauche dazu einen Zaubereipunkt und wähle eine Anzahl betroffener Kreaturen bis zur Höhe deines Charismamodifikators aus (mindestens eine Kreatur). Eine ausgewählte Kreatur besteht ihren Rettungswurf gegen den Zauber automatisch und erleidet keinen Schaden, wenn sie normalerweise bei einem erfolgreichen Rettungswurf die Hälfte des Schadens erleiden würde.\n\nBeschleunigter Zauber Kosten: 2 Zaubereipunkte Wirkst du einen Zauber mit einem Zeitaufwand von einer Aktion, so kannst du 2 Zaubereipunkte verbrauchen, um den Zeitaufwand in eine Bonusaktion zu ändern. Du kannst einen Zauber nicht auf diese Art verändern, wenn du im aktuellen Zug bereits einen Zauber des mindestens 1. Grades gewirkt hast. Außerdem kannst du im aktuellen Zug keinen Zauber des mindestens 1. Grades wirken, wenn du bereits einen Zauber auf diese Art verändert hast. Gespiegelter Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauber wie Person bezaubern wirkst, der mit einem Zauberplatz eines höheren Grades gewirkt werden kann, um auf eine weitere Kreatur zu zielen, kannst du einen Zaubereipunkt verbrauchen, um den effektiven Grad des Zaubers um 1 zu erhöhen. Konzentrierter Zauber Kosten: 2 Zaubereipunkte Wenn du einen Zauber wirkst, der Kreaturen zu einem Rettungswurf zwingt, kannst du 2 Zaubereipunkte verbrauchen, damit ein Ziel bei Rettungswürfen gegen den Zauber im Nachteil ist.\n\nMächtiger Zauber Kosten: 1 Zaubereipunkt Wenn du den Schaden eines Zaubers auswürfelst, kannst du einen Zaubereipunkt verbrauchen, um mit einer Anzahl von Schadenswürfeln bis zur Höhe deines Charismamodifikators (mindestens einem) erneut zu würfeln. In diesem Fall musst du die neuen Ergebnisse verwenden.\n\nDu kannst Mächtiger Zauber auch dann einsetzen, wenn du beim Wirken des Zaubers schon eine andere Metamagie-Option verwendet hast.\n\nSubtiler Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauber wirkst, kannst du einen Zaubereipunkt verbrauchen, um den Zauber ohne Verbal-, Gesten- oder Materialkomponenten (außer Materialkomponenten, die vom Zauber verbraucht werden oder beim Zauber angegebene Kosten haben) zu wirken.\n\nVerlängerter Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauber mit einer Wirkungsdauer von mindestens einer Minute wirkst, kannst du einen Zaubereipunkt verbrauchen, um die Dauer des Zaubers zu verdoppeln (höchstens 24 Stunden). Wenn dieser Zauber Konzentration erfordert, bist du bei allen Rettungswürfen, die du zum Aufrechterhalten dieser Konzentration ausführst, im Vorteil.\n\nVerwandelter Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauberspruch mit einer Schadensart aus der folgenden Liste wirkst, kannst du einen Zaubereipunkt verbrauchen, um diese Schadensart in eine der anderen aufgeführten zu ändern: Blitz, Feuer, Gift, Kälte, Säure, Schall.\n\nWeitreichender Zauber Kosten: 1 Zaubereipunkt Wenn du einen Zauber mit einer Reichweite von mindestens 1,5 Metern wirkst, kannst du einen Zaubereipunkt verbrauchen, um die Reichweite des Zaubers zu verdoppeln. Wirkst du einen Zauber mit Berührungsreichweite, so kannst du einen Zaubereipunkt verbrauchen, um die Reichweite auf neun Meter zu erhöhen.\n\nZielsuchzauber Kosten: 1 Zaubereipunkt Wenn der Angriffswurf eines deiner Zauber misslingt, kannst du einen Zaubereipunkt verbrauchen und erneut mit dem W20 würfeln. In diesem Fall musst du das neue Ergebnis verwenden.\n\nDu kannst Zielsuchzauber auch dann einsetzen, wenn du beim Wirken des Zaubers schon eine andere Metamagie-Option verwendet hast."
+   }
+  ]
+ },
+ "subclasses": {
+  "barbar:Pfad des Berserkers": [
+   {
+    "level": 3,
+    "name": "Raserei",
+    "text": "Wenn du im Kampfrausch deinen Rücksichtslosen Angriff einsetzt, fügst du dem ersten Ziel, das du in deinem Zug mit einem stärkebasierten Angriff triffst, zusätzlichen Schaden zu. Ermittle den zusätzlichen Schaden, indem du mit einer Anzahl von W6 in Höhe deines Kampfrausch-Schadensbonus würfelst und ihre Summe hinzufügst. Der Schaden ist vom selben Typ wie jener der Waffe oder des waffenlosen Angriffs, die für den Angriff verwendet wurden."
+   },
+   {
+    "level": 6,
+    "name": "Geistloser Kampfrausch",
+    "text": "Im Kampfrausch bist du gegen die Zustände Bezaubert und Verängstigt immun. Wenn du zu Beginn des Kampfrauschs bezaubert oder verängstigt bist, endet der Zustand."
+   },
+   {
+    "level": 10,
+    "name": "Vergeltung",
+    "text": "Wenn du Schaden durch eine Kreatur erleidest, die sich im Abstand von bis zu 1,5 Metern von dir befindet, kannst du als Reaktion einen Nahkampfangriff gegen diese Kreatur ausführen und dazu eine Waffe oder einen waffenlosen Angriff verwenden."
+   },
+   {
+    "level": 14,
+    "name": "Einschüchternde Präsenz",
+    "text": "Als Bonusaktion kannst du andere mit deiner bedrohlichen Präsenz und deiner Urmacht in Panik versetzen. In diesem Fall muss jede Kreatur deiner Wahl in einer Ausströmung von neun Metern, die von dir ausgeht, einen Weisheitsrettungswurf (SG 8 plus dein Stärkemodifikator plus dein Übungsbonus) ausführen. Misslingt der Wurf, so ist die Kreatur eine Minute lang verängstigt. Die verängstigte Kreatur wiederholt den Rettungswurf am Ende jedes ihrer Züge. Bei einem Erfolg endet der Effekt. Wenn du dieses Merkmal verwendet hast, kannst du dies erst nach einer langen Rast erneut tun, sofern du nicht eine Anwendung deines Kampfrauschs zum Wiederherstellen verbrauchst (keine Aktion erforderlich)."
+   }
+  ],
+  "barde:Schule des Wissens": [
+   {
+    "level": 3,
+    "name": "Schneidende Worte",
+    "text": "Du lernst, mit Verstand und Schlagfertigkeit für übernatürliche Ablenkung und Verwirrung zu sorgen oder auf anderen Wegen Einfluss und Selbstsicherheit anderer zu schwächen. Wenn eine Kreatur im Abstand von bis zu 18 Metern von dir, die du sehen kannst, einen Schadenswurf ausführt oder einen Attributs- oder Angriffswurf besteht, kannst du eine Reaktion ausführen, um eine Anwendung deiner Bardischen Inspiration zu verbrauchen. Würfle mit deinem Bardische-Inspiration-Würfel und ziehe das Ergebnis von dem der Kreatur ab, um Schaden zu verringern oder den Erfolg möglicherweise in einen Misserfolg zu verwandeln."
+   },
+   {
+    "level": 3,
+    "name": "Zusätzliches Wissen",
+    "text": "Du erhältst Übung im Umgang mit drei Fertigkeiten deiner Wahl."
+   },
+   {
+    "level": 6,
+    "name": "Magische Entdeckungen",
+    "text": "Du erlernst zwei Zauber deiner Wahl. Diese Zauber dürfen aus der Zauberliste des Druiden, des Klerikers und des Magiers oder einer Kombination daraus stammen (die Zauberlisten findest du in den Abschnitten der Klassen). Die ausgewählten Zauber müssen Zaubertricks oder Zauber sein, für die du Zauberplätze hast, wie in der Tabelle „Bardenmerkmale“ dargestellt.\n\nDu hast die ausgewählten Zauber stets vorbereitet. Wann immer du eine Bardenstufe erhältst, kannst du einen der Zauber mit einem anderen Zauber ersetzen, der diese Voraussetzungen erfüllt."
+   },
+   {
+    "level": 14,
+    "name": "Grenzenlose Begabung",
+    "text": "Wenn du bei einem Attributs- oder Angriffswurf scheiterst, kannst du eine Anwendung von Bardische Inspiration verbrauchen, mit dem Bardische-Inspiration-Würfel würfeln, das Ergebnis dem W20 hinzufügen und so aus dem Misserfolg möglicherweise einen Erfolg machen. Misslingt der Wurf, so wird die Bardische Inspiration nicht verbraucht."
+   }
+  ],
+  "druide:Zirkel des Landes": [
+   {
+    "level": 3,
+    "name": "Zirkelzauber des Landes",
+    "text": "Wann immer du eine lange Rast beendest, wähle ein Art des Landes aus: gemäßigt, polar, trocken oder tropisch. Konsultiere die Tabelle des ausgewählten Typs unten. Die Zauber, die für deine Druidenstufe und darunter aufgeführt sind, hast du vorbereitet. Gemäßigtes Land Druidenstufe Zauber des Zirkels 3 Nebelschritt, Schlaf, Schockgriff 5 Blitz 7 Bewegungsfreiheit 9 Baumwandeln Polares Land Druidenstufe Zauber des Zirkels 3 Kältestrahl, Nebelwolke, Person festhalten 5 Schneesturm 7 Eissturm 9 Kältekegel Trockenes Land Druidenstufe Zauber des Zirkels 3 Brennende Hände, Feuerpfeil, Verschwimmen 5 Feuerball 7 Dürre 9 Steinwand Tropisches Land Druidenstufe Zauber des Zirkels 3 Netz, Säurespritzer, Strahl der Übelkeit 5 Stinkende Wolke 7 Verwandlung 9 Insektenplage"
+   },
+   {
+    "level": 3,
+    "name": "Beistand des Landes",
+    "text": "Als magische Aktion kannst du eine Anwendung von Tiergestalt verbrauchen und einen Punkt im Abstand von bis zu 18 Metern von dir auswählen. Um diesen Punkt erscheinen in einer Kugel mit einem Radius von drei Metern für kurze Zeit Blumen, die Lebenskraft spenden, sowie Dornen, die Lebenskraft entziehen. Jede Kreatur deiner Wahl in der Kugel muss einen Konstitutionsrettungswurf gegen deinen Zauberrettungswurf-SG ausführen. Misslingt der Wurf, so erleidet die Kreatur 2W6 nekrotischen Schaden, anderenfalls die Hälfte. Eine Kreatur deiner Wahl in diesem Bereich erhält 2W6 Trefferpunkte zurück.\n\nSchaden und Heilung werden um jeweils 1W6 erhöht, wenn du die 10. (3W6) und die 14. (4W6) Druidenstufe erreichst."
+   },
+   {
+    "level": 6,
+    "name": "Natürliche Erholung",
+    "text": "Du kannst einen deiner vorbereiteten Zauber ab dem 1. Grad deines Merkmals Zauber des Zirkels wirken, ohne einen Zauberplatz zu verbrauchen. Du musst eine lange Rast beenden, bevor du dies erneut tun kannst.\n\nAußerdem kannst du dir nach einer kurzen Rast verbrauchte Zauberplätze aussuchen, die du zurückerhältst. Die Zauberplätze dürfen zusammen nur eine Gradzahl besitzen, die höchstens der Hälfte deiner Druidenstufe entspricht (aufgerundet), und keiner von ihnen darf den 6. Grad oder höher aufweisen. Beispiel: Wenn du ein Druide der 6. Stufe bist, kannst du Zauberplätze zurückerhalten, deren Grade sich auf bis zu 3 addieren. Du kannst also entweder einen Zauberplatz des 3. Grades, zwei Zauberplätze des 1. und einen Zauberplatz des 2. Grades oder drei Zauberplätze des 1. Grades zurückerhalten. Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden."
+   },
+   {
+    "level": 10,
+    "name": "Schutz der Natur",
+    "text": "Du bist gegen den Zustand Vergiftet immun und bist gegen eine Schadensart resistent, die mit deiner aktuellen Land-Entscheidung beim Merkmal Zauber des Zirkels assoziiert ist, wie in der Tabelle „Schutz der Natur“ dargestellt.\n\nSchutz der Natur Land-Typ Resistenz Gemäßigt Blitz Polar Kälte Land-Typ Resistenz Trocken Feuer Tropisch Gift"
+   },
+   {
+    "level": 14,
+    "name": "Heiligtum der Natur",
+    "text": "Als magische Aktion kannst du eine Anwendung von Tiergestalt verbrauchen und in einem Würfel mit 4,5 Metern Kantenlänge auf dem Boden im Abstand von bis zu 36 Metern von dir geisterhafte Bäume und Ranken erscheinen lassen. Sie bleiben eine Minute lang bestehen, oder bis du kampfunfähig wirst oder stirbst. Du und deine Verbündete habt in diesem Bereich Teildeckung, und deine Verbündeten erhalten die aktuelle Resistenz deines Schutzes der Natur, während sie sich dort befinden.\n\nAls Bonusaktion kannst du den Würfel um bis zu 18 Meter an einen Punkt auf dem Boden im Abstand von bis zu 36 Metern von dir verschieben."
+   }
+  ],
+  "hexenmeister:Unhold-Schutzherr": [
+   {
+    "level": 3,
+    "name": "Segen des Dunklen Meisters",
+    "text": "Wenn du die Trefferpunkte eines Gegners auf 0 verringerst, erhältst du temporäre Trefferpunkte in Höhe deines Charismamodifikator plus deiner Hexenmeisterstufe (mindestens 1 temporärer Trefferpunkt). Du erhältst diesen Vorzug ebenfalls, wenn jemand anders die Trefferpunkte eines Gegners im Abstand von bis zu drei Metern von dir auf 0 verringert."
+   },
+   {
+    "level": 3,
+    "name": "Unhold-Zauber",
+    "text": "Die Magie deines Schutzherrn sorgt dafür, dass du bestimmte Zauber stets verfügbar hast. Wenn du eine Hexenmeisterstufe erreichst, die in der Tabelle „Unhold-Zauber“ angegeben ist, hast du die aufgeführten Zauber stets vorbereitet.\n\nUnhold-Zauber Hexenmeisterstufe Zauber 3 Befehl, Brennende Hände, Einflüsterung, Sengender Strahl 5 Feuerball, Stinkende Wolke 7 Feuerschild, Feuerwand 9 Geas, Insektenplage"
+   },
+   {
+    "level": 6,
+    "name": "Schicksal des Dunklen Meisters",
+    "text": "Du kannst deinen Unhold-Schutzherrn bitten, das Schicksal zu deinen Gunsten zu ändern. Wenn du einen Attributs- oder Rettungswurf ausführst, kannst du dieses Merkmal anwenden, um dem Wurf 1W10 hinzuzufügen. Dies kannst du tun, nachdem der Wurf ausgeführt wurde, aber bevor die Effekte des Wurfs auftreten.\n\nDie Anzahl der möglichen Anwendungen dieses Merkmals entspricht deinem Charismamodifikator (mindestens einmal), doch du kannst es nicht öfter als einmal pro Würfelwurf anwenden. Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück."
+   },
+   {
+    "level": 10,
+    "name": "Widerstandskraft des Unholds",
+    "text": "Wähle eine Schadensart außer Energie aus, wann immer du eine kurze oder lange Rast beendest. Du bist gegen diese Schadensart resistent, bis du mit diesem Merkmal eine andere auswählst."
+   },
+   {
+    "level": 14,
+    "name": "Schlund des Wahnsinns",
+    "text": "Einmal pro Zug kannst du, wenn du eine Kreatur mit einem Angriffswurf triffst, versuchen, das Ziel sofort in die Unteren Ebenen zu schleudern. Das Ziel muss einen Charismarettungswurf gegen deinen Zauberrettungswurf-SG bestehen, oder es verschwindet und trudelt durch eine Albtraumlandschaft. Es erleidet 8W10 psychischen Schaden, sofern es kein Unhold ist, und ist bis zum Ende deines nächsten Zugs kampfunfähig.\n\nDann kehrt es in den Bereich zurück, aus dem es verschwunden ist, oder gelangt in den nächstliegenden freien Bereich.\n\nDu kannst dieses Merkmal erst nach einer langen Rast erneut verwenden, es sei denn, du verbrauchst einen Paktmagie-Zauberplatz (keine Aktion erforderlich), um die Anwendung wiederherzustellen."
+   }
+  ],
+  "kaempfer:Champion": [
+   {
+    "level": 3,
+    "name": "Bemerkenswerter Athlet",
+    "text": "Dank deiner hervorragenden Konstitution bist du bei Initiative- und Stärkewürfen (Athletik) im Vorteil.\n\nAußerdem kannst du sofort nach Erzielen eines kritischen Treffers bis zur Hälfte deiner Bewegungsrate zurücklegen, ohne Gelegenheitsangriffe zu provozieren."
+   },
+   {
+    "level": 3,
+    "name": "Verbesserter kritischer Treffer",
+    "text": "Deine Angriffswürfe mit Waffen und deine waffenlosen Angriffe bewirken kritische Treffer, wenn du mit dem W20 eine 19 oder eine 20 würfelst."
+   },
+   {
+    "level": 7,
+    "name": "Weiterer Kampfstil",
+    "text": "Du erhältst ein weiteres Kampfstil-Talent deiner Wahl."
+   },
+   {
+    "level": 10,
+    "name": "Heldenhafter Krieger",
+    "text": "Der Nervenkitzel der Schlacht treibt dich zum Sieg. Im Kampf kannst du dir selbst Heldische Inspiration geben, wann immer du deinen Zug ohne diese beginnst."
+   },
+   {
+    "level": 15,
+    "name": "Überlegener kritischer Treffer",
+    "text": "Deine Angriffswürfe mit Waffen und deine waffenlosen Angriffe bewirken ab sofort kritische Treffer, wenn du mit dem W20 ein Ergebnis von 18–20 würfelst."
+   },
+   {
+    "level": 18,
+    "name": "Der Überlebende",
+    "text": "Du erreichst den Gipfel der Zähigkeit im Kampf und erhältst folgende Vorzüge:\n\nDem Tode trotzen: Du bist bei Todesrettungswürfen im Vorteil. Außerdem erhältst du, wenn du bei einem Todesrettungswurf ein Ergebnis von 18–20 würfelst, den Vorzug wie bei einem Ergebnis von 20.\n\nHeldischer Schlachtruf: Zu Beginn jedes deiner Züge erhältst du Trefferpunkte in Höhe von 5 plus deinem Konstitutionsmodifikator zurück, wenn du blutig bist und mindestens 1 Trefferpunkt hast."
+   }
+  ],
+  "kleriker:Domäne des Lebens": [
+   {
+    "level": 3,
+    "name": "Domänenzauber des Lebens",
+    "text": "Deine Verbindung mit dieser göttlichen Domäne sorgt dafür, dass du bestimmte Zauber stets bereithalten kannst. Wenn du eine Klerikerstufe erreichst, die in der Tabelle „Domänenzauber des Lebens“ aufgeführt ist, hast du die aufgeführten Zauber fortan stets vorbereitet.\n\nDomänenzauber des Lebens Klerikerstufe Vorbereitete Zauber 3 Beistand, Schwache Genesung, Segnen, Wunden heilen 5 Massen-Heilendes Wort, Wiederbeleben 7 Aura des Lebens, Todesschutz 9 Massen-Wunden heilen, Vollständige Genesung"
+   },
+   {
+    "level": 3,
+    "name": "Jünger des Lebens",
+    "text": "Wenn ein Zauber, den du mit einem Zauberplatz wirkst, Trefferpunkte bei einer Kreatur wiederherstellt, erhält diese Kreatur in dem Zug, in dem du den Zauber wirkst, zusätzliche Trefferpunkte zurück. Die zusätzlichen Trefferpunkte betragen 2 plus Zauberplatzgrad."
+   },
+   {
+    "level": 3,
+    "name": "Leben erhalten",
+    "text": "Als magische Aktion zeigst du dein heiliges Symbol und verbrauchst eine Anwendung von Göttliche Macht fokussieren, um heilende Energie zu beschwören, mit der sich eine Anzahl von Trefferpunkten in Höhe des Fünffachen deiner Klerikerstufe wiederherstellen lässt. Wähle Kreaturen im Abstand von bis zu neun Metern von dir aus, die blutig sind (auch du selbst kannst ein Ziel sein), und teile diese Trefferpunkte unter ihnen auf. Dieses Merkmal kann keine Trefferpunkte über die Hälfte des Trefferpunktemaximums hinaus wiederherstellen."
+   },
+   {
+    "level": 6,
+    "name": "Gesegneter Heiler",
+    "text": "Die Heilzauber, die du auf andere wirkst, wirken auch auf dich. Sofort, nachdem du einen Zauber mit einem Zauberplatz gewirkt hast, der Trefferpunkte bei mindestens einer Kreatur außer dir selbst wiederherstellt, erhältst du Trefferpunkte in Höhe von 2 plus Zauberplatzgrad zurück."
+   },
+   {
+    "level": 17,
+    "name": "Höchste Heilung",
+    "text": "Wenn du normalerweise mit mindestens einen Würfel würfeln würdest, um mit einem Zauber oder Göttliche Macht fokussieren Trefferpunkte einer Kreatur wiederherzustellen, so verwendest du stattdessen die höchstmöglichen Ergebnisse der Würfel. Anstatt beispielsweise mit einem Zauber 2W6 Trefferpunkte bei einer Kreatur wiederherzustellen, stellst du 12 Trefferpunkte wieder her."
+   }
+  ],
+  "magier:Hervorrufer": [
+   {
+    "level": 3,
+    "name": "Gelehrter der",
+    "text": "Hervorrufungsmagie Wähle zwei Magierzauber der Schule der Hervorrufungsmagie des höchstens 2. Grades aus und füge sie gratis deinem Zauberbuch hinzu. Wann immer außerdem ein neuer Zauberplatzgrad in dieser Klasse verfügbar wird, kannst du deinem Zauberbuch gratis einen Magierzauber der Schule der Hervorrufungsmagie hinzufügen. Der Grad des ausgewählten Zaubers muss dem der verfügbaren Zauberplätze entsprechen."
+   },
+   {
+    "level": 3,
+    "name": "Kraftvoller Zaubertrick",
+    "text": "Deine Schadenszaubertricks wirken auch auf Kreaturen, welche die volle Wucht deiner magischen Angriffe zu vermeiden versuchen. Wenn du einen Zaubertrick auf eine Kreatur wirkst und dein Angriffswurf misslingt, oder wenn das Ziel einen Rettungswurf gegen den Zaubertrick besteht, erleidet das Ziel dennoch die Hälfte des Schadens (sofern der Zaubertrick Schaden bewirkt), jedoch keine zusätzliche Effekte."
+   },
+   {
+    "level": 6,
+    "name": "Zauber formen",
+    "text": "Du kannst innerhalb der Effekte deiner Hervorrufungszauber Bereiche von relativer Sicherheit erzeugen. Wenn du einen Hervorrufungszauber wirkst, der andere Kreaturen betrifft, die du sehen kannst, so kannst du eine Anzahl dieser Kreaturen in Höhe von 1 plus Zaubergrad auswählen. Die ausgewählten Kreaturen bestehen ihren Rettungswurf gegen deinen Zauber automatisch und erleiden keinen Schaden, wenn sie normalerweise die Hälfte des Schadens erleiden würden."
+   },
+   {
+    "level": 10,
+    "name": "Mächtige Hervorrufung",
+    "text": "Wann immer du einen Magierzauber von der Schule der Hervorrufungsmagie wirkst, kannst du dem Schadenswurf des Zaubers deinen Intelligenzmodifikator hinzufügen."
+   },
+   {
+    "level": 14,
+    "name": "Überladen",
+    "text": "Du kannst die Macht deiner Zauber erhöhen. Wenn du einen Magierzauber mit einem Zauberplatz des 1. bis 5. Grades wirkst und der Zauber Schaden bewirkt, kannst du mit diesem Zauber in dem Zug, in dem du ihn wirkst, maximalen Schaden bewirken. Beim ersten Mal hat dies keine nachteiligen Effekte für dich. Wenn du dieses Merkmal jedoch vor Ende einer langen Rast erneut einsetzt, erleidest du sofort danach 2W12 nekrotischen Schaden pro Zauberplatzgrad. Dieser Schaden ignoriert Resistenzen und Immunitäten.\n\nWann immer du dieses Merkmal vor Ende einer langen Rast erneut verwendest, erhöht sich der nekrotische Schaden um weitere 1W12 pro Zaubergrad."
+   }
+  ],
+  "moenche:Krieger der Offenen Hand": [
+   {
+    "level": 3,
+    "name": "Technik der Offenen Hand",
+    "text": "Jedes Mal, wenn du eine Kreatur mit einem durch Schlaghagel gewährten Angriff triffst, kannst du einen der folgenden Effekte auf das Ziel wirken: Verdattern: Das Ziel kann bis zum Beginn seines nächsten Zugs keine Gelegenheitsangriffe ausführen. Stoßen: Das Ziel muss einen Stärkerettungswurf bestehen, oder es wird bis zu 4,5 Meter weit von dir weggestoßen.\n\nUmstoßen: Das Ziel muss einen Geschicklichkeitsrettungswurf bestehen, oder es wird umgestoßen."
+   },
+   {
+    "level": 6,
+    "name": "Unversehrtheit des Körpers",
+    "text": "Du erhältst die Fähigkeit, dich selbst zu heilen. Als Bonusaktion kannst du mit deinem Kampfkünste-Würfel würfeln. Du erhältst eine Anzahl von Trefferpunkten in Höhe des Ergebnisses plus deines Weisheitsmodifikators zurück (mindestens 1 Trefferpunkt).\n\nDie Anzahl der möglichen Anwendungen dieses Merkmals entspricht deinem Weisheitsmodifikator (mindestens einmal). Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück."
+   },
+   {
+    "level": 11,
+    "name": "Flinker Schritt",
+    "text": "Wenn du eine andere Bonusaktion als Windschritt ausführst, kannst du Windschritt sofort nach der Bonusaktion ebenfalls ausführen."
+   },
+   {
+    "level": 17,
+    "name": "Vibrierende Handfläche",
+    "text": "Du erhältst die Fähigkeit, tödliche Vibrationen im Körper einer anderen Kreatur auszulösen. Wenn du eine Kreatur mit einem waffenlosen Angriff triffst, kannst du vier Fokuspunkte verbrauchen, um diese nicht spürbaren Vibrationen zu erzeugen. Sie dauern eine Anzahl von Tagen an, die deiner Mönchsstufe entspricht. Die Vibrationen sind harmlos, solange du keine Aktion ausführst, um sie zu beenden. Wenn du alternativ in deinem Zug die Angriffsaktion ausführst, kannst du auf einen der Angriffe verzichten, um die Vibrationen zu beenden. Dazu musst du dich auf derselben Existenzebene befinden wie das Ziel. Wenn du die Vibrationen beendest, muss das Ziel einen Konstitutionsrettungswurf ausführen.\n\nMisslingt der Wurf, so erleidet das Ziel 10W12 Energieschaden, anderenfalls die Hälfte.\n\nDu kannst dieses Merkmal immer nur auf jeweils eine Kreatur wirken. Du kannst die Vibrationen auch harmlos beenden (keine Aktion erforderlich)."
+   }
+  ],
+  "paladin:Schwur der Hingabe": [
+   {
+    "level": 3,
+    "name": "Heilige Waffe",
+    "text": "Wenn du die Angriffsaktion ausführst, kannst du eine Anwendung von Göttliche Macht fokussieren verbrauchen, um eine Nahkampfwaffe, die du hältst, mit positiver Energie zu versehen. Deinen Angriffswürfen mit dieser Waffe fügst du zehn Minuten lang – oder bis du dieses Merkmal erneut einsetzt – deinen Charismamodifikator hinzu (mindestens +1), und bei jedem Treffer mit der Waffe bewirkst du ihre normale Schadensart oder gleißenden Schaden.\n\nAußerdem spendet die Waffe in einem Radius von sechs Metern helles Licht und in einem Radius von weiteren sechs Metern dämmriges Licht.\n\nDu kannst diesen Effekt vorzeitig beenden (keine Aktion erforderlich). Der Effekt endet auch, wenn du die Waffe nicht trägst."
+   },
+   {
+    "level": 3,
+    "name": "Schwurzauber der Hingabe",
+    "text": "Dank der Magie deines Schwurs hast du stets bestimmte Zauber vorbereitet. Wenn du die in der Tabelle „Schwurzauber der Hingabe“ angegebenen Paladinstufen erreichst, hast du fortan stets die aufgeführten Zauber vorbereitet.\n\nSchwurzauber der Hingabe Paladinstufe Zauber 3 Schild des Glaubens, Schutz vor Gut und Böse 5 Beistand, Zone der Wahrheit 9 Leuchtfeuer der Hoffnung, Magie bannen 13 Bewegungsfreiheit, Hüter des Glaubens 17 Flammenschlag, Heiliges Gespräch"
+   },
+   {
+    "level": 7,
+    "name": "Aura der Hingabe",
+    "text": "Du und deine Verbündeten innerhalb deiner Aura des Schutzes seid gegen den Zustand Bezaubert immun. Wenn ein bezauberter Verbündeter die Aura betritt, hat der Zustand keine Wirkung auf ihn, solange er sich innerhalb der Aura aufhält."
+   },
+   {
+    "level": 15,
+    "name": "Schützendes Niederstrecken",
+    "text": "Dein magisches Niederstrecken strahlt nun schützende Energie aus. Wann immer du Göttliches Niederstrecken wirkst, habt du und deine Verbündeten Teildeckung, solange sie sich in deiner Aura des Schutzes aufhalten. Die Aura behält diesen Vorzug bis zum Beginn deines nächsten Zugs bei."
+   },
+   {
+    "level": 20,
+    "name": "Heiliger Nimbus",
+    "text": "Als Bonusaktion kannst du deine Aura des Schutzes mit heiliger Macht versehen, welche zehn Minuten lang – oder bis du sie beendest (keine Aktion erforderlich) – die unten beschriebenen Vorzüge gewährt. Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden. Alternativ kannst du die Anwendung wiederherstellen, indem du einen Zauberplatz des 5. Grades verbrauchst (keine Aktion erforderlich).\n\nGleißender Schaden: Wann immer ein Gegner seinen Zug in der Aura beginnt, erleidet er gleißenden Schaden in Höhe deines Charismamodifikators plus deines Übungsbonus.\n\nHeiliger Schutz: Du bist bei allen Rettungswürfen im Vorteil, zu denen Unholde oder Untote dich zwingen.\n\nSonnenlicht: Die Aura ist von hellem Licht erfüllt, bei dem es sich um Sonnenlicht handelt."
+   }
+  ],
+  "schurke:Dieb": [
+   {
+    "level": 3,
+    "name": "Flinke Finger",
+    "text": "Als Bonusaktion kannst du eine der folgenden Optionen ausführen:\n\nEinen Gegenstand verwenden: Führe die Verwenden-Aktion oder die magische Aktion aus, um einen magischen Gegenstand zu verwenden, der diese Aktion erfordert.\n\nFingerfertigkeit: Führe einen Geschicklichkeitswurf (Fingerfertigkeit) aus, um mit Diebeswerkzeug ein Schloss zu knacken, eine Falle zu entschärfen oder um einen Taschendiebstahl auszuführen."
+   },
+   {
+    "level": 3,
+    "name": "Kletteraffe",
+    "text": "Du bist darin ausgebildet, an besonders schwierig zu erreichende Orte zu gelangen, was dir diese Vorzüge gewährt:\n\nKletterer: Du erhältst eine Kletterbewegungsrate in Höhe deiner Bewegungsrate.\n\nSpringer: Du kannst deine Sprungdistanz anhand deiner Geschicklichkeit anstatt deiner Stärke bestimmen."
+   },
+   {
+    "level": 9,
+    "name": "Außerordentliches Schleichen",
+    "text": "Du erhältst bei Raffinierter Schlag folgende Option: Heimlicher Angriff (Kosten: 1W6): Wenn du aufgrund der Verstecken-Aktion unsichtbar bist, wird die Unsichtbarkeit nicht durch diesen Angriff beendet, sofern du den Zug hinter Dreivierteldeckung oder vollständiger Deckung beendest."
+   },
+   {
+    "level": 13,
+    "name": "Magischen Gegenstand",
+    "text": "verwenden Du hast gelernt, magische Gegenstände optimal zu nutzen, was dir folgende Vorzüge gewährt: Einstimmung: Du kannst dich auf bis zu vier magische Gegenstände auf einmal einstimmen.\n\nLadungen: Wann immer du eine Eigenschaft eines magischen Gegenstands verwendest, die Ladungen verbraucht, würfle mit 1W6. Bei einem Ergebnis von 6 verwendest du die Eigenschaft, ohne eine Ladung zu verbrauchen.\n\nSchriftrollen: Du kannst alle Zauberschriftrollen verwenden, und dein Attribut zum Wirken der Zauber ist Intelligenz. Zaubertricks und Zauber des 1. Grades kannst du zuverlässig wirken. Wenn die Schriftrolle einen Zauber höheren Grades enthält, musst du zunächst einen Intelligenzwurf (Arkane Kunde) bestehen (SG 10 plus Zaubergrad). Bei einem Erfolg wirkst du den Zauber von der Schriftrolle. Misslingt der Wurf, so löst die Schriftrolle sich auf."
+   },
+   {
+    "level": 17,
+    "name": "Reflexe eines Diebes",
+    "text": "Du bist versiert darin, Hinterhalte zu legen und rasch aus Gefahren zu entkommen. In der ersten Runde jedes Kampfs kannst du zwei Züge ausführen. Du führst den ersten Zug mit deiner normalen Initiative und den zweiten Zug mit deiner Initiative minus 10 aus."
+   }
+  ],
+  "waldlaefer:Jäger": [
+   {
+    "level": 3,
+    "name": "Beute des Jägers",
+    "text": "Du erhältst eine der folgenden Merkmal-Optionen nach deiner Wahl. Wann immer du eine kurze oder lange Rast beendest, kannst du die ausgewählte Option durch eine andere ersetzen.\n\nHordenbrecher: Einmal in jedem deiner Züge kannst du, wenn du einen Waffenangriff ausführst, einen weiteren Angriff auf eine andere Kreatur im Abstand von bis zu 1,5 Metern vom ursprünglichen Ziel sowie innerhalb der Waffenreichweite ausführen, sofern du die andere Kreatur in diesem Zug noch nicht angegriffen hast.\n\nKolossschlächter: Deine Hartnäckigkeit kann selbst die zähesten Gegner zermürben. Wenn du eine Kreatur mit einer Waffe triffst, bewirkt diese zusätzlich 1W8 Schaden, sofern das Ziel nicht mehr all seine Trefferpunkte hat. Du kannst diesen zusätzlichen Schaden nur einmal pro Zug bewirken."
+   },
+   {
+    "level": 3,
+    "name": "Jägerkunde",
+    "text": "Du kannst die Kräfte der Natur beschwören, um bestimmte Stärken und Schwächen deiner Beute zu enthüllen. Wenn eine Kreatur mit deinem Zeichen des Jägers markiert ist, erkennst du, ob diese Kreatur Immunitäten, Resistenzen oder Anfälligkeiten hat, und wenn ja, welche."
+   },
+   {
+    "level": 7,
+    "name": "Defensive Taktiken",
+    "text": "Du erhältst eine der folgenden Merkmal-Optionen nach deiner Wahl. Wann immer du eine kurze oder lange Rast beendest, kannst du die ausgewählte Option durch eine andere ersetzen.\n\nDer Horde entkommen: Gelegenheitsangriffe auf dich sind im Nachteil.\n\nVerteidigung gegen Mehrfachangriffe: Wenn eine Kreatur dich mit einem Angriffswurf trifft, ist sie in diesem Zug bei allen anderen Angriffswürfen gegen dich im Nachteil."
+   },
+   {
+    "level": 11,
+    "name": "Beute des überlegenen Jägers",
+    "text": "Einmal pro Zug kannst du, wenn du einer mit deinem Zeichen des Jägers markierten Kreatur Schaden zufügst, den zusätzlichen Schaden des Zaubers noch einer weiteren Kreatur im Abstand von bis zu neun Metern vom ersten Ziel zufügen, die du sehen kannst."
+   },
+   {
+    "level": 15,
+    "name": "Verteidigung des überlegenen",
+    "text": "Jägers Wenn du Schaden erleidest, kannst du eine Reaktion ausführen, um dir bis zum Ende des aktuellen Zugs Resistenz gegen diesen Schaden und jeden anderen Schaden der gleichen Art zu verleihen."
+   }
+  ],
+  "zauberer:Drakonische Zauberei": [
+   {
+    "level": 3,
+    "name": "Drakonische Widerstandskraft",
+    "text": "Die Magie in deinem Körper manifestiert physische Merkmale deiner drakonischen Gabe. Dein Trefferpunktemaximum wird um 3 Punkte und auf jeder höheren Zaubererstufe um 1 weiteren Punkt erhöht. Außerdem sind Teile deines Körpers drachenartig mit Schuppen bedeckt. Solange du keine Rüstung trägst, entspricht deine Basis-Rüstungsklasse 10 plus deinem Geschicklichkeits- plus deinem Charismamodifikator."
+   },
+   {
+    "level": 3,
+    "name": "Drakonische Zauber",
+    "text": "Wenn du eine Zaubererstufe erreichst, die in der Tabelle „Drakonische Zauber“ aufgeführt ist, hast du die aufgeführten Zauber fortan stets vorbereitet. Drakonische Zauber Zaubererstufe Zauber 3 Befehl, Chromatische Kugel, Drachenodem, Gestalt verändern 5 Fliegen, Furcht 7 Arkanes Auge, Monster bezaubern 9 Drachen herbeirufen, Sagenkunde"
+   },
+   {
+    "level": 6,
+    "name": "Elementare Affinität",
+    "text": "Deine drakonische Magie hat eine Affinität mit der Schadensart, die mit Drachen assoziiert ist. Wähle eine der folgenden Arten aus: Blitz, Feuer, Gift, Kälte oder Säure.\n\nDu bist gegen diese Schadensart resistent, und wenn du einen Zauber wirkst, der Schaden dieser Art bewirkt, kannst du einem Schadenswurf dieses Zaubers deinen Charismamodifikator hinzufügen."
+   },
+   {
+    "level": 14,
+    "name": "Drachenflügel",
+    "text": "Als Bonusaktion kannst du drakonische Flügel auf deinem Rücken erscheinen lassen. Sie bleiben eine Stunde lang bestehen, oder bis du sie verwirfst (keine Aktion erforderlich). Für die Wirkungsdauer hast du eine Flugbewegungsrate von 18 Metern. Du kannst dieses Merkmal erst nach einer langen Rast erneut verwenden, es sei denn, du verbrauchst 3 Zaubereipunkte (keine Aktion erforderlich), um die Anwendung wiederherzustellen."
+   },
+   {
+    "level": 18,
+    "name": "Drachengefährte",
+    "text": "Du kannst Drachen herbeirufen ohne Materialkomponente wirken. Du kannst den Zauber auch einmal wirken, ohne einen Zauberplatz zu verbrauchen. Diese Fähigkeit erhältst du nach einer langen Rast zurück.\n\nWann immer du beginnst, diesen Zauber zu wirken, kannst du ihn so verändern, dass er keine Konzentration erfordert. In diesem Fall beträgt die Wirkungsdauer des Zaubers eine Minute."
+   }
+  ]
+ },
+ "prepared": {
+  "barde": {
+   "1": 4,
+   "2": 5,
+   "3": 6,
+   "4": 7,
+   "5": 9,
+   "6": 10,
+   "7": 11,
+   "8": 12,
+   "9": 14,
+   "10": 15,
+   "11": 16,
+   "12": 16,
+   "13": 17,
+   "14": 17,
+   "15": 18,
+   "16": 18,
+   "17": 19,
+   "18": 20,
+   "19": 21,
+   "20": 22
+  },
+  "magier": {},
+  "paladin": {}
+ }
+}

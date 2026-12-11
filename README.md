@@ -24,7 +24,9 @@ Reines HTML, CSS und JavaScript ohne Build-Schritt.
 | `data/rules.json` | Klassen, SRD-Unterklassen, Zauberplatz- und EP-Tabellen |
 | `sw.js` | Offline-Betrieb. Bei jeder Veröffentlichung `VERSION` erhöhen. |
 
-Tests: `npm test`. Daten neu erzeugen: `node scripts/build-spells.mjs <SRD-HTML>` und `node scripts/build-rules.mjs <Ordner mit Klassendaten>`.
+Tests: `npm test`. Daten neu erzeugen: `node scripts/build-spells.mjs <SRD-HTML>`, `node scripts/build-features.mjs <SRD-Text>` und `node scripts/build-rules.mjs <Ordner mit Klassendaten>`.
+
+Klassenmerkmale: Barde und Schule des Wissens kommen im Wortlaut aus dem SRD (`scripts/srd-features.json`), inklusive Spielmechanik (`AUTOMATION` in `build-rules.mjs`): Merkmale mit `uses` verbrauchen eine Anwendung einer Klassenressource, Merkmale mit `choice` speichern eine Auswahl. Charaktere verweisen per `key` auf diese Merkmale, die Migration in `js/character.js` ordnet ältere Spielstände zu.
 
 ## Eigene Inhalte
 

@@ -24,13 +24,25 @@ async function boot() {
   R.setRules(rules);
   SPELLS = new Map(spells.map((s) => [s.id, { ...s, srd: true }]));
   store.load();
-  for (const c of store.characters()) normalize(c);
+  normalizeAll();
   if (!store.active()) ui.view = 'list';
-  store.subscribe((why) => { if (why !== 'silent') render(); });
+  store.subscribe((why) => {
+    if (why === 'remote') normalizeAll();
+    if (why !== 'silent') render();
+  });
   sync.onStatus((s, detail) => { ui.syncState = s; ui.syncDetail = detail; renderSyncDot(); });
   sync.init();
   render();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+// Fehlende Felder auffüllen; geänderte Stände (Migration) speichern und synchronisieren
+function normalizeAll() {
+  for (const c of store.characters()) {
+    const before = c.rulesVersion || 1;
+    normalize(c);
+    if ((c.rulesVersion || 1) !== before) store.updateCharacter(c.id, () => {}, 'silent');
+  }
 }
 
 // Zauber aus SRD oder eigener Bibliothek
@@ -229,7 +241,8 @@ function renderOverview(c) {
           const rank = R.skillRank(c, s.id);
           return `<button class="li" data-act="roll-skill" data-id="${s.id}">
             <span class="dot r${rank}" title="${['nicht geübt', 'geübt', 'Expertise'][rank]}"></span>
-            <span class="name"><span class="t">${s.name}</span> <span class="muted small">${R.ABILITIES.find((a) => a.id === s.ability).short}</span></span>
+            <span class="name"><span class="t">${s.name}</span> <span class="muted small">${R.ABILITIES.find((a) => a.id === s.ability).short}</span>
+              ${R.skillSource(c, s.id) ? `<span class="d">${esc(R.skillSource(c, s.id))}</span>` : ''}</span>
             <span class="bonus">${R.fmt(R.skillBonus(c, s.id))}</span></button>`;
         }).join('')}
       </div>
@@ -300,6 +313,7 @@ function renderCombat(c) {
       ${ab ? `<div class="hr"></div><div class="row small"><span class="muted">Zauber:</span> Angriff <b>${R.fmt(R.spellAttack(c))}</b> · Rettungswurf-SG <b>${R.spellSaveDC(c)}</b>
         <span class="grow"></span><button class="btn sm" data-act="roll-spellatk">Zauberangriff würfeln</button></div>` : ''}
     </section>
+    ${renderQuickFeatures(c)}
     <div class="grid cols-2">
       ${renderResourcesCard(c, true) || ''}
       <section class="card">
@@ -320,6 +334,17 @@ function renderCombat(c) {
   </div>`;
 }
 
+// Freigeschaltete Merkmale mit Einsatz (Bonusaktion, Reaktion …) für den schnellen Zugriff im Kampf
+function renderQuickFeatures(c) {
+  const list = (c.features || []).map((f) => featureView(c, f)).filter((v) => v.def?.uses && v.active);
+  if (!list.length) return '';
+  return `<section class="card"><h2>Bonusaktionen &amp; Reaktionen</h2><div class="list">
+    ${list.map((v) => `<div class="li"><div class="name"><div class="t">${esc(v.name)}</div>
+      <div class="d">${esc([v.def.action, v.def.range].filter(Boolean).join(' · '))}</div></div>
+      <div class="row">${featureUseButton(c, v.def, v.f.id)}</div></div>`).join('')}
+  </div></section>`;
+}
+
 // ---------- Zauber ----------
 function renderSpells(c) {
   const ab = R.spellAbility(c);
@@ -334,7 +359,7 @@ function renderSpells(c) {
         <div class="stat"><div class="lbl">Attribut</div><div class="val" style="font-size:20px">${ab ? R.ABILITY_NAME[ab] : '–'}</div></div>
         <div class="stat"><div class="lbl">Rettungswurf-SG</div><div class="val">${R.spellSaveDC(c) ?? '–'}</div></div>
         <button class="stat" data-act="roll-spellatk"><div class="lbl">Zauberangriff</div><div class="val">${ab ? R.fmt(R.spellAttack(c)) : '–'}</div></button>
-        <div class="stat"><div class="lbl">Vorbereitet</div><div class="val">${entries.filter((x) => x.s.level > 0 && x.e.prepared && !x.e.always).length}</div></div>
+        <div class="stat"><div class="lbl">Vorbereitet</div><div class="val">${entries.filter((x) => x.s.level > 0 && x.e.prepared && !x.e.always).length}${R.preparedMax(c) !== null ? `<small class="muted" style="font-size:16px"> / ${R.preparedMax(c)}</small>` : ''}</div></div>
       </div>
       ${maxGrade || pact ? `<div class="hr"></div><h2>Zauberplätze</h2><div class="list">
         ${[1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => R.slotMax(c, g) > 0).map((g) => {
@@ -369,18 +394,82 @@ function renderSpells(c) {
 }
 
 // ---------- Merkmale ----------
+// Merkmal des Charakters mit den Angaben aus den Regeldaten zusammenführen
+function featureView(c, f) {
+  const def = f.key ? R.featureDef(f.key) : null;
+  return { f, def, name: def?.name || f.name, text: def?.text ?? f.text ?? '', active: R.featureActive(c, def) };
+}
+
+// Knopf zum Einsetzen (verbraucht eine Anwendung der verknüpften Ressource)
+function featureUseButton(c, def, id) {
+  if (!def?.uses || !R.featureActive(c, def)) return '';
+  const res = R.linkedResource(c, def.uses);
+  if (!res) return '<span class="muted small">Ressource fehlt</span>';
+  const left = res.info.max - res.info.used;
+  const label = { grant: `Vergeben (${res.info.die})`, subtract: `Einsetzen (−${res.info.die})`, 'add-refund': `Einsetzen (+${res.info.die})` }[def.mode] || 'Einsetzen';
+  return `<button class="btn sm gold" data-act="feat-use" data-key="${esc(def.key)}" ${left > 0 ? '' : 'disabled'}>${left > 0 ? label : 'Keine Inspiration übrig'}</button>
+    <span class="muted small">${left}/${res.info.max} ${esc(res.info.name)}</span>`;
+}
+
+// Was der Spieler bei einem Merkmal gewählt hat (Fertigkeiten, Expertise, Zauber)
+function featureChoiceHtml(c, def, active) {
+  const ch = def?.choice;
+  if (!ch) return '';
+  if (ch.type === 'skills') {
+    const picked = R.SKILLS.filter((s) => (c.skillSources?.[s.id] || '') === def.owner);
+    return `<div class="row small" style="margin:6px 0"><span class="muted">Gewählt (${picked.length}/${ch.count}):</span>
+      ${picked.map((s) => `<span class="tag gold">${s.name} ${R.fmt(R.skillBonus(c, s.id))}</span>`).join('') || '<span class="muted">noch nichts</span>'}
+      ${active ? `<button class="btn sm" data-act="feat-skills" data-key="${esc(def.key)}">Wählen</button>` : ''}</div>`;
+  }
+  if (ch.type === 'expertise') {
+    const picked = R.SKILLS.filter((s) => R.skillRank(c, s.id) === 2);
+    return `<div class="row small" style="margin:6px 0"><span class="muted">Expertise:</span>
+      ${picked.map((s) => `<span class="tag gold">${s.name} ${R.fmt(R.skillBonus(c, s.id))}</span>`).join('') || '<span class="muted">noch nichts (unter Bearbeiten → Fertigkeiten)</span>'}</div>`;
+  }
+  if (ch.type === 'spells') {
+    const picked = (c.spells || []).filter((e) => e.source === def.name).map(spellOf).filter(Boolean);
+    return `<div class="row small" style="margin:6px 0"><span class="muted">Gewählt (${picked.length}/${ch.count}):</span>
+      ${picked.map((s) => `<span class="tag gold">${esc(s.name)}</span>`).join('') || '<span class="muted">noch nichts</span>'}
+      ${active ? `<button class="btn sm" data-act="feat-spells" data-key="${esc(def.key)}">Zauber wählen</button>` : ''}</div>`;
+  }
+  return '';
+}
+
+function featureCard({ f, def, name, text, active }, c, upcoming = false) {
+  const tags = [def?.action ? `<span class="tag gold">${esc(def.action)}</span>` : '', def?.range ? `<span class="tag">${esc(def.range)}</span>` : '',
+    def?.level ? `<span class="tag">Stufe ${def.level}</span>` : f?.level ? `<span class="tag">Stufe ${f.level}</span>` : ''].join('');
+  return `<details class="feature" ${upcoming ? 'style="opacity:.6"' : ''}><summary><span class="t">${esc(name)}</span>${tags}<span class="muted">▾</span></summary>
+    <div class="body">
+      ${featureChoiceHtml(c, def, active && !upcoming)}
+      <div class="pre">${esc(text)}</div>
+      ${f?.note ? `<div class="pre muted small" style="margin-top:8px">${esc(f.note)}</div>` : ''}
+      ${upcoming ? `<div class="muted small" style="margin-top:8px">Wird auf ${esc(def.owner)}-Stufe ${def.level} freigeschaltet.</div>` : ''}
+      <div class="row" style="margin-top:10px">${upcoming ? '' : featureUseButton(c, def, f?.id)}
+        ${f ? `<button class="btn sm" data-act="feat-edit" data-id="${f.id}">${def ? 'Notiz' : 'Bearbeiten'}</button>` : ''}</div>
+    </div></details>`;
+}
+
 function renderFeatures(c) {
   const groups = {};
-  for (const f of c.features || []) (groups[f.source || 'Sonstiges'] ??= []).push(f);
+  for (const f of c.features || []) {
+    const v = featureView(c, f);
+    (groups[v.def?.owner || f.source || 'Sonstiges'] ??= []).push(v);
+  }
+  for (const list of Object.values(groups)) list.sort((a, b) => (a.def?.level || a.f.level || 0) - (b.def?.level || b.f.level || 0));
+  const haveKeys = new Set((c.features || []).map((f) => f.key).filter(Boolean));
+  const upcoming = R.classFeatureDefs(c).filter((d) => !d.active && !haveKeys.has(d.key));
   return `<div class="grid">
     ${renderResourcesCard(c)}
     <section class="card">
       <h2><span class="grow">Merkmale &amp; Talente</span><button class="btn sm" data-act="feat-edit" data-id="">+ Neu</button></h2>
       ${Object.entries(groups).map(([src, list]) => `<div class="muted small" style="margin-top:10px;text-transform:uppercase;letter-spacing:.06em">${esc(src)}</div>
-        ${list.map((f) => `<details class="feature"><summary><span class="t">${esc(f.name)}</span><span class="muted">▾</span></summary>
-          <div class="body pre">${esc(f.text || '')}</div>
-          <div class="row" style="padding-bottom:10px"><button class="btn sm" data-act="feat-edit" data-id="${f.id}">Bearbeiten</button></div></details>`).join('')}`).join('') || '<div class="muted small">Keine Merkmale</div>'}
+        ${list.map((v) => featureCard(v, c)).join('')}`).join('') || '<div class="muted small">Keine Merkmale</div>'}
     </section>
+    ${upcoming.length ? `<section class="card">
+      <h2>Kommende Merkmale</h2>
+      <div class="muted small" style="margin-bottom:6px">Noch nicht nutzbar. Beim Stufenaufstieg kommen sie automatisch dazu.</div>
+      ${upcoming.map((d) => featureCard({ f: null, def: d, name: d.name, text: d.text, active: false }, c, true)).join('')}
+    </section>` : ''}
     <section class="card">
       <h2>Übung &amp; Vertrautheit</h2>
       <div class="stack small">
@@ -469,8 +558,10 @@ function renderEdit(c) {
     </div></section>
 
     <section class="card"><h2>Fertigkeiten</h2>
+      <datalist id="skill-sources">${[...new Set(['Klasse', 'Hintergrund', 'Spezies', 'Talent', ...(c.classes || []).flatMap((k) => [k.name, k.subclass]), c.species?.name, c.background].filter(Boolean))].map((x) => `<option value="${esc(x)}">`).join('')}</datalist>
       <div class="skills">${R.SKILLS.map((s) => `<div class="li"><span class="name">${s.name}</span>
-        <select style="width:150px" data-bind="skills.${s.id}" data-type="num">
+        <input style="width:150px" list="skill-sources" placeholder="Herkunft" value="${esc(c.skillSources?.[s.id] || '')}" data-bind="skillSources.${s.id}">
+        <select style="width:130px" data-bind="skills.${s.id}" data-type="num">
           ${['nicht geübt', 'geübt', 'Expertise'].map((n, r) => `<option value="${r}" ${R.skillRank(c, s.id) === r ? 'selected' : ''}>${n}</option>`).join('')}
         </select><span class="bonus">${R.fmt(R.skillBonus(c, s.id))}</span></div>`).join('')}</div>
       <label class="check" style="margin-top:10px"><input type="checkbox" data-bind="flags.jackOfAllTrades" data-type="bool" ${c.flags?.jackOfAllTrades ? 'checked' : ''}> Alleskönner von Hand (Barden ab Stufe 2 haben es automatisch)</label>
@@ -694,8 +785,74 @@ const A = {
       ${field('notes', 'Notizen (Eigenschaften, Meisterschaft …)', a.notes || '', 'wide')}
     </div>`),
 
+  // Merkmal einsetzen: verbraucht eine Anwendung der verknüpften Ressource (gemeinsamer Vorrat)
+  'feat-use': (d) => {
+    const c = cur();
+    const def = R.featureDef(d.key);
+    const res = def && R.linkedResource(c, def.uses);
+    if (!res || !R.featureActive(c, def)) return;
+    if (res.info.max - res.info.used <= 0) { note(`${def.name}: keine Anwendung übrig`, `${res.info.name} ist verbraucht.`); return; }
+    const spend = () => edit((ch) => {
+      const r = R.linkedResource(ch, def.uses).raw;
+      r.used = Math.min(R.resourceInfo(ch, r).max, (Number(r.used) || 0) + 1);
+    });
+    if (def.mode === 'grant') {
+      spend();
+      note(`${def.name} vergeben`, `Die Kreatur erhält einen ${res.info.die} (eine Stunde, einmal bei einer gescheiterten W20-Prüfung).`);
+    } else if (def.mode === 'subtract') {
+      spend();
+      rollAndShow(`${def.name}: vom Wurf abziehen`, `1${res.info.die}`);
+    } else if (def.mode === 'add-refund') {
+      const r = rollAndShow(`${def.name}: zum W20 addieren`, `1${res.info.die}`);
+      if (!r) return;
+      openModal(() => `${modalHead(def.name, `+${r.total} auf den gescheiterten Wurf`)}
+        <p>Gelingt der Wurf jetzt? Nur dann wird die Bardische Inspiration verbraucht.</p>
+        <div class="row"><button class="btn gold" data-act="pb-yes">Gelingt – verbrauchen</button><button class="btn" data-act="pb-no">Scheitert weiter – behalten</button></div>`, {
+        'pb-yes': () => { spend(); closeModal(); },
+        'pb-no': () => { closeModal(); note('Nicht verbraucht', `${res.info.name} bleibt erhalten.`); },
+      });
+    }
+  },
+  // Fertigkeiten eines Merkmals wählen (z. B. Zusätzliches Wissen): setzt Übung und Herkunft
+  'feat-skills': (d) => {
+    const def = R.featureDef(d.key);
+    openModal(() => {
+      const c = cur();
+      const picked = R.SKILLS.filter((s) => c.skillSources?.[s.id] === def.owner).length;
+      return `${modalHead(def.name, `${picked} von ${def.choice.count} gewählt`)}
+        <div class="list">${R.SKILLS.map((s) => {
+          const mine = c.skillSources?.[s.id] === def.owner;
+          const other = !mine && R.skillRank(c, s.id) >= 1;
+          return `<div class="li"><span class="name"><span class="t">${s.name}</span>
+            <span class="d">${other ? `schon geübt${c.skillSources?.[s.id] ? ` (${esc(c.skillSources[s.id])})` : ''}` : ''}</span></span>
+            <span class="bonus">${R.fmt(R.skillBonus(c, s.id))}</span>
+            <button class="btn sm ${mine ? 'gold' : ''}" data-act="fs-toggle" data-id="${s.id}" ${mine || (!other && picked < def.choice.count) ? '' : 'disabled'}>${mine ? 'Gewählt' : 'Wählen'}</button></div>`;
+        }).join('')}</div>
+        <button class="btn gold" style="width:100%;margin-top:12px" data-act="close">Fertig</button>`;
+    }, {
+      'fs-toggle': (x) => {
+        edit((c) => {
+          if (c.skillSources[x.id] === def.owner) { delete c.skillSources[x.id]; if (R.skillRank(c, x.id) === 1) c.skills[x.id] = 0; }
+          else { c.skillSources[x.id] = def.owner; c.skills[x.id] = Math.max(1, R.skillRank(c, x.id)); }
+        });
+        renderModal();
+      },
+    });
+  },
+  'feat-spells': (d) => {
+    const def = R.featureDef(d.key);
+    spellPicker({ lists: def.choice.lists, always: def.choice.always, source: def.name, title: def.name });
+  },
   // Merkmale
-  'feat-edit': (d) => editEntry('features', d.id, 'Merkmal', () => ({ id: store.uid(), name: '', source: '', text: '' }), (f) => `
+  'feat-edit': (d) => {
+    const f = d.id && cur().features.find((x) => x.id === d.id);
+    if (f?.key) {
+      return editEntry('features', d.id, 'Notiz', () => f, (e) => `<div class="muted small" style="margin-bottom:8px">${esc(e.name)} kommt aus den Regeldaten (SRD 5.2.1). Hier kannst du eine eigene Notiz ergänzen.</div>
+        <label class="f">Notiz<textarea name="note">${esc(e.note || '')}</textarea></label>`);
+    }
+    return A['feat-edit-custom'](d);
+  },
+  'feat-edit-custom': (d) => editEntry('features', d.id, 'Merkmal', () => ({ id: store.uid(), name: '', source: '', text: '' }), (f) => `
     <div class="form">${field('name', 'Name', f.name)}${field('source', 'Herkunft (Klasse, Spezies, Talent …)', f.source || '')}
     <label class="f wide">Beschreibung<textarea name="text" class="tall">${esc(f.text || '')}</textarea></label></div>`),
 
@@ -893,9 +1050,11 @@ function openSpell(entryId) {
   });
 }
 
-function spellPicker() {
+// opts: { lists, always, source, title } – z. B. Magische Entdeckungen: Druide/Kleriker/Magier, stets vorbereitet
+function spellPicker(opts = {}) {
   const c = cur();
-  const classNames = (c.classes || []).map((k) => k.name);
+  const classNames = opts.lists || (c.classes || []).map((k) => k.name);
+  const maxGrade = Math.max(0, ...[1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => R.slotMax(c, g) > 0));
   let q = '';
   let onlyClass = true;
   let level = 'alle';
@@ -903,9 +1062,10 @@ function spellPicker() {
   const view = () => {
     const have = new Set(cur().spells.map((e) => e.ref));
     const list = all().filter((s) => (!onlyClass || !s.srd || s.classes.some((k) => classNames.includes(k)))
+      && (!opts.lists || s.level <= maxGrade)
       && (level === 'alle' || s.level === Number(level))
       && (!q || s.name.toLowerCase().includes(q.toLowerCase()))).slice(0, 80);
-    return `${modalHead('Zauber hinzufügen', 'Aus dem SRD 5.2.1 oder deiner eigenen Bibliothek')}
+    return `${modalHead(opts.title || 'Zauber hinzufügen', opts.lists ? `Zaubertricks oder Grad 1–${maxGrade} aus ${classNames.join(', ')} · stets vorbereitet` : 'Aus dem SRD 5.2.1 oder deiner eigenen Bibliothek')}
       <input id="sp-q" placeholder="Suchen …" value="${esc(q)}" autocomplete="off">
       <div class="row" style="margin-top:8px">
         <label class="check"><input type="checkbox" data-act-change="sp-onlyclass" ${onlyClass ? 'checked' : ''}> Nur ${esc(classNames.join('/') || 'Klasse')}</label>
@@ -923,7 +1083,7 @@ function spellPicker() {
     'sp-onlyclass': (d, el) => { onlyClass = el.checked; renderModal(); },
     'sp-level': (d, el) => { level = el.value; renderModal(); },
     'sp-pick': (d) => {
-      edit((ch) => { ch.spells.push({ id: store.uid(), ref: d.ref, prepared: true, always: false, source: '', free: null, note: '' }); });
+      edit((ch) => { ch.spells.push({ id: store.uid(), ref: d.ref, prepared: true, always: !!opts.always, source: opts.source || '', free: null, note: '' }); });
       note('Zauber hinzugefügt');
       renderModal();
     },
@@ -1045,8 +1205,13 @@ function levelUpWizard() {
         ch.hp.max += gain; ch.hp.current += gain;
         const src = `${k.name} ${k.level}`;
         const sub = R.subclassDef(k.id, k.subclass);
+        const asiNote = [asi.a, asi.b].filter(Boolean).length ? `Gewählt: ${[asi.a, asi.b].filter(Boolean).map((x) => R.ABILITY_NAME[x]).join(' +1, ')} +1` : '';
+        const haveKeys = new Set(ch.features.map((x) => x.key).filter(Boolean));
         for (const f of [...(def?.levels?.[k.level]?.features || []), ...(sub?.featuresByLevel?.[k.level] || [])]) {
-          ch.features.push({ id: store.uid(), name: f.name, source: sub?.featuresByLevel?.[k.level]?.includes(f) ? k.subclass : k.name, text: f.text, level: k.level });
+          if (f.key && haveKeys.has(f.key)) continue;
+          const isSub = sub?.featuresByLevel?.[k.level]?.includes(f);
+          const featNote = f.asi && feat.trim() ? `Gewählt: Talent ${feat.trim()}${asiNote ? ` (${asiNote.replace('Gewählt: ', '')})` : ''}` : f.asi ? asiNote : '';
+          ch.features.push({ id: store.uid(), key: f.key, name: f.name, source: isSub ? k.subclass : k.name, text: f.key ? '' : f.text, level: k.level, note: featNote });
         }
         for (const id of [asi.a, asi.b]) if (id) ch.abilities[id] = Math.min(20, (Number(ch.abilities[id]) || 10) + 1);
         if (feat.trim()) ch.features.push({ id: store.uid(), name: feat.trim(), source: 'Talent', text: `Erhalten auf ${src}. Beschreibung unter Bearbeiten ergänzen.` });

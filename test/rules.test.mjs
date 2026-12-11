@@ -106,3 +106,59 @@ test('Neuer Charakter aus Klassendaten', () => {
   assert.equal(c.hp.max, 10 + 2 + 2 * (6 + 2));
   assert.ok(c.features.length > 0);
 });
+
+test('Migration: Merkmale aus dem SRD zugeordnet, nichts doppelt', () => {
+  const c = fresh();
+  const keys = c.features.map((f) => f.key).filter(Boolean);
+  assert.equal(new Set(keys).size, keys.length, 'keine doppelten Merkmale');
+  for (const k of ['barde:bardische-inspiration', 'barde:alleskoenner', 'barde:expertise', 'barde:attributswerterhoehung',
+    'schule-des-wissens:schneidende-worte', 'schule-des-wissens:zusaetzliches-wissen']) assert.ok(keys.includes(k), k);
+  assert.ok(!c.features.some((f) => /^(Schnitte|Bonus-Fertigkeiten|Tausendsassa|Zauber stehlen)$/.test(f.name)), 'alte Namen ersetzt');
+  assert.ok(!keys.includes('schule-des-wissens:magische-entdeckungen'), 'Stufe 6 noch nicht aktiv');
+  assert.match(c.features.find((f) => f.key === 'barde:attributswerterhoehung').note, /Feenberührt/);
+  assert.ok(c.features.some((f) => f.name === 'Feenberührt' && f.source === 'Talent'), 'Talent bleibt');
+  assert.equal(c.rulesVersion, 2);
+  // Werte unverändert
+  assert.equal(R.skillBonus(c, 'motiv-erkennen'), 3);
+  assert.equal(c.xp, 5456);
+});
+
+test('Migration setzt Tharions Fertigkeiten aus Zusätzliches Wissen', () => {
+  const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const c = normalize({ ...raw, id: 'tharion-flintquill' });
+  assert.equal(c.skillSources.geschichte, 'Schule des Wissens');
+  assert.equal(c.skillSources.nachforschungen, 'Schule des Wissens');
+  assert.equal(c.skillSources['motiv-erkennen'], 'Schule des Wissens');
+  assert.equal(R.skillSource(c, 'auftreten'), 'Expertise');
+  assert.equal(R.skillBonus(c, 'geschichte'), 4);
+  assert.equal(R.skillBonus(c, 'nachforschungen'), 4);
+  assert.equal(R.skillBonus(c, 'motiv-erkennen'), 3);
+});
+
+test('Schneidende Worte nutzt den Vorrat der Bardischen Inspiration', () => {
+  const c = fresh();
+  const def = R.featureDef('schule-des-wissens:schneidende-worte');
+  assert.equal(def.action, 'Reaktion');
+  assert.equal(def.range, '18 m');
+  const res = R.linkedResource(c, def.uses);
+  assert.equal(res.raw, c.resources.find((r) => r.classRef?.resourceId === 'bardische_inspiration'));
+  assert.equal(c.resources.filter((r) => r.classRef?.resourceId === 'bardische_inspiration').length, 1, 'nur ein Vorrat');
+  assert.equal(res.info.die, 'W6');
+  assert.equal(res.info.max, 4);
+  c.classes[0].level = 5;
+  assert.equal(R.linkedResource(c, def.uses).info.die, 'W8');
+});
+
+test('Kommende Merkmale und vorbereitete Zauber', () => {
+  const c = fresh();
+  const defs = R.classFeatureDefs(c);
+  const md = defs.find((d) => d.key === 'schule-des-wissens:magische-entdeckungen');
+  const pb = defs.find((d) => d.key === 'schule-des-wissens:grenzenlose-begabung');
+  assert.equal(md.level, 6); assert.equal(md.active, false);
+  assert.deepEqual(md.choice.lists, ['Druide', 'Kleriker', 'Magier']);
+  assert.equal(pb.level, 14); assert.equal(pb.active, false); assert.equal(pb.mode, 'add-refund');
+  assert.equal(R.featureActive(c, pb), false);
+  assert.equal(R.preparedMax(c), 7);
+  c.classes[0].level = 5;
+  assert.equal(R.preparedMax(c), 9);
+});

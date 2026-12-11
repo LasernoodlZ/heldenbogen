@@ -30,8 +30,45 @@ export function normalize(c) {
   c.coins ??= { cp: 0, sp: 0, ep: 0, gp: 0, pp: 0 };
   c.notes ??= {};
   c.proficiencies ??= {};
+  c.skillSources ??= {};
   for (const list of [c.attacks, c.spells, c.resources, c.features, c.inventory]) for (const x of list) x.id ??= uid();
+  migrate(c);
   return c;
+}
+
+// Datenstand 2: Klassenmerkmale verweisen per key auf die Regeldaten (SRD-Wortlaut, Spielmechanik).
+// Bestehende Einträge werden zugeordnet statt verdoppelt; Werte und Entscheidungen bleiben unberührt.
+const RULES_VERSION = 2;
+export function migrate(c) {
+  if ((c.rulesVersion || 1) >= RULES_VERSION || !R.getRules()) return false;
+  const defs = R.classFeatureDefs(c);
+  const owners = new Set(defs.map((d) => d.owner));
+  const norm = (s) => String(s || '').trim().toLowerCase();
+  for (const def of defs) {
+    const names = [def.name, ...(def.aliases || [])].map(norm);
+    const hit = c.features.find((f) => (f.key === def.key) || (!f.key && names.includes(norm(f.name)) && (owners.has(f.source) || !f.source)));
+    if (hit) {
+      // Eigene Ergänzungen am alten Text als Notiz behalten (z. B. „Gewählt: …“)
+      const extra = String(hit.text || '').split('\n\n').filter((p) => /^Gewählt:/.test(p.trim())).join('\n');
+      Object.assign(hit, { key: def.key, name: def.name, source: def.owner, level: def.level, text: '' });
+      if (extra && !hit.note) hit.note = extra;
+      continue;
+    }
+    if (!def.active) continue; // künftige Merkmale zeigt die App aus den Regeldaten, sie kommen beim Stufenaufstieg dazu
+    // Talent statt Attributswerterhöhung auf derselben Stufe: Merkmal mit Hinweis anlegen
+    const feat = def.asi ? c.features.find((f) => f.source === 'Talent' && Number(f.level) === def.level) : null;
+    c.features.push({ id: uid(), key: def.key, name: def.name, source: def.owner, level: def.level, text: '', note: feat ? `Gewählt: Talent ${feat.name}` : '' });
+  }
+  // Veraltete Einträge, die es in den Regeln nicht gibt (z. B. „Zauber stehlen“ aus alten Klassendaten)
+  const legacy = new Set(defs.flatMap((d) => (d.aliases || []).map(norm)));
+  c.features = c.features.filter((f) => f.key || !legacy.has(norm(f.name)) || !owners.has(f.source));
+  for (const r of c.resources) if (r.note) r.note = r.note.replace(/\bSchnitte\b/g, 'Schneidende Worte');
+  // Tharion: Fertigkeiten aus „Zusätzliches Wissen“ (Schule des Wissens), vom Spieler so festgelegt
+  if (c.id === 'tharion-flintquill' && !Object.keys(c.skillSources).length) {
+    for (const s of ['geschichte', 'nachforschungen', 'motiv-erkennen']) if (R.skillRank(c, s) >= 1) c.skillSources[s] = 'Schule des Wissens';
+  }
+  c.rulesVersion = RULES_VERSION;
+  return true;
 }
 
 export function newCharacter({ name, species, classId, level, scores }) {
