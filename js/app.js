@@ -484,9 +484,39 @@ function renderFeatures(c) {
 
 // ---------- Inventar ----------
 const COINS = [['cp', 'KM'], ['sp', 'SM'], ['ep', 'EM'], ['gp', 'GM'], ['pp', 'PM']];
+const SLOT_ICON = { head: '🪖', neck: '📿', cloak: '🧥', armor: '🥋', main: '🗡️', off: '🛡️', hands: '🧤', belt: '➰', feet: '🥾', ring1: '💍', ring2: '💍' };
+const SLOT_NAME = Object.fromEntries(R.EQUIP_SLOTS);
+const itemIcon = (c, it, k) => {
+  if (/laute|flöte|harfe|leier|horn|trommel|fiedel|dudelsack|schalmei|instrument/i.test(it.name)) return '🪕';
+  const g = R.guessSlot(c, it);
+  return g === 'hand' ? '🗡️' : g === 'off' ? '🛡️' : SLOT_ICON[k];
+};
+function renderDoll(c) {
+  const { slots, loose } = R.equipLayout(c);
+  const cell = (k) => {
+    const items = slots[k];
+    const it = items[0];
+    const badges = it ? [
+      it.attuned ? '<span class="eq-b gold" title="eingestimmt">✦</span>' : it.attune ? '<span class="eq-b" title="Einstimmung nötig">◇</span>' : '',
+      it.charges ? `<span class="eq-b">${it.charges.max - it.charges.used}/${it.charges.max}</span>` : '',
+      items.length > 1 ? `<span class="eq-b red">+${items.length - 1}</span>` : '',
+    ].join('') : '';
+    const label = it ? `<span class="eq-name">${esc(it.name)}</span>` : `<span class="eq-lbl">${SLOT_NAME[k]}</span>`;
+    return `<button class="eq-slot ${it ? 'full' : ''}" style="grid-area:${k}" data-act="eq-slot" data-slot="${k}" aria-label="${SLOT_NAME[k]}">
+      <span class="eq-ico">${it ? itemIcon(c, it, k) : SLOT_ICON[k]}</span>${label}${badges ? `<span class="eq-badges">${badges}</span>` : ''}</button>`;
+  };
+  const extra = loose.map((i) => `<button class="tag" data-act="item-edit" data-id="${i.id}">${esc(i.name)}</button>`).join(' ');
+  return `<section class="card">
+      <h2><span class="grow">Angelegt</span><span class="tag gold">RK ${R.armorClass(c)}</span></h2>
+      <div class="doll">${R.EQUIP_SLOTS.map(([k]) => cell(k)).join('')}</div>
+      ${loose.length ? `<div class="eq-loose"><span class="muted small">Außerdem angelegt:</span> ${extra}</div>` : ''}
+    </section>`;
+}
+
 function renderInventory(c) {
   const attuned = (c.inventory || []).filter((i) => i.attuned).length;
   return `<div class="grid">
+    ${renderDoll(c)}
     <section class="card">
       <h2>Münzen</h2>
       <div class="stats">${COINS.map(([k, n]) => `<label class="stat"><div class="lbl">${n}</div>
@@ -857,6 +887,7 @@ const A = {
     <label class="f wide">Beschreibung<textarea name="text" class="tall">${esc(f.text || '')}</textarea></label></div>`),
 
   // Inventar
+  'eq-slot': (d) => openSlot(d.slot),
   'item-qty': (d) => edit((c) => {
     const i = c.inventory.find((x) => x.id === d.id);
     i.qty = Math.max(0, (Number(i.qty) || 0) + Number(d.d));
@@ -871,6 +902,11 @@ const A = {
     <div class="form">
       ${field('name', 'Name', i.name)}${field('qty', 'Anzahl', i.qty ?? 1, '', 'number')}
       <label class="check"><input type="checkbox" name="equipped" ${i.equipped ? 'checked' : ''}> Angelegt / in der Hand</label>
+      <label class="f">Platz<select name="slot">
+        <option value="" ${!i.slot ? 'selected' : ''}>Automatisch (${guessLabel(i)})</option>
+        ${R.EQUIP_SLOTS.map(([k, n]) => `<option value="${k}" ${i.slot === k ? 'selected' : ''}>${n}</option>`).join('')}
+        <option value="none" ${i.slot === 'none' ? 'selected' : ''}>Kein fester Platz</option>
+      </select></label>
       <label class="check"><input type="checkbox" name="attune" ${i.attune ? 'checked' : ''}> Erfordert Einstimmung</label>
       <label class="check"><input type="checkbox" name="attuned" ${i.attuned ? 'checked' : ''}> Eingestimmt</label>
       ${field('chargesMax', 'Ladungen / Anwendungen (leer = keine)', i.charges?.max ?? '', '', 'number')}
@@ -878,6 +914,9 @@ const A = {
       ${field('notes', 'Kurznotiz', i.notes || '', 'wide')}
       <label class="f wide">Beschreibung<textarea name="text">${esc(i.text || '')}</textarea></label>
     </div>`, (i, form) => {
+    const before = cur().inventory.find((x) => x.id === i.id)?.slot;
+    if (!i.slot) delete i.slot;
+    else if (i.slot !== 'none' && i.slot !== before) i.equipped = true;
     const max = form.get('chargesMax');
     i.charges = max ? { max: Number(max), used: Math.min(Number(max), i.charges?.used || 0), reset: form.get('chargesReset') } : null;
     delete i.chargesMax; delete i.chargesReset;
@@ -948,6 +987,53 @@ function editEntry(listKey, id, title, create, formHtml, after) {
       closeModal();
     },
     'entry-del': () => { edit((ch) => { ch[listKey] = ch[listKey].filter((x) => x.id !== entry.id); }); closeModal(); },
+  });
+}
+
+// ---------- Ausrüstungsplatz ----------
+function guessLabel(i) {
+  const g = R.guessSlot(cur(), i);
+  return g === 'hand' ? 'Hand' : g === 'ring' ? 'Ring' : SLOT_NAME[g] || 'keiner';
+}
+// Nimmt die Gegenstände von Platz k herunter. Wer zugleich auf einem anderen Platz liegt
+// (z. B. zwei Dolche in beiden Händen), behält nur diesen anderen Platz.
+function vacate(ch, k, keepId) {
+  const { slots } = R.equipLayout(ch);
+  for (const it of slots[k]) {
+    if (it.id === keepId) continue;
+    const item = ch.inventory.find((x) => x.id === it.id);
+    const other = Object.keys(slots).find((o) => o !== k && slots[o].some((x) => x.id === it.id));
+    if (other) item.slot = other;
+    else { item.equipped = false; delete item.slot; }
+  }
+}
+function openSlot(k) {
+  const fits = (c, i) => {
+    const g = R.guessSlot(c, i);
+    return g === k || (g === 'ring' && k.startsWith('ring')) || (g === 'hand' && (k === 'main' || k === 'off'));
+  };
+  const view = () => {
+    const c = cur();
+    const here = R.equipLayout(c).slots[k];
+    const hereIds = new Set(here.map((i) => i.id));
+    const rest = (c.inventory || []).filter((i) => !hereIds.has(i.id) && (Number(i.qty) || 0) > 0)
+      .sort((a, b) => Number(fits(c, b)) - Number(fits(c, a)) || a.name.localeCompare(b.name, 'de'));
+    const where = (i) => (i.equipped ? `angelegt${SLOT_NAME[i.slot] ? ` (${SLOT_NAME[i.slot]})` : ''}` : 'im Rucksack');
+    return `${modalHead(SLOT_NAME[k], here.length ? 'Angelegt' : 'Leer')}
+      ${here.map((i) => `<div class="li"><div class="name"><div class="t">${esc(i.name)}</div><div class="d">${esc(i.notes || '')}</div></div>
+        <button class="btn sm" data-act="item-edit" data-id="${i.id}">Bearbeiten</button>
+        <button class="btn sm ghost" data-act="eq-off">Ablegen</button></div>`).join('')}
+      <div class="muted small" style="margin:16px 0 4px">${here.length ? 'Austauschen gegen' : 'Anlegen'}</div>
+      <div class="list">${rest.map((i) => `<button class="li eq-pick" data-act="eq-put" data-id="${i.id}">
+        <div class="name"><div class="t">${esc(i.name)} ${i.qty > 1 ? `<span class="muted">×${i.qty}</span>` : ''}</div><div class="d">${where(i)}</div></div>
+        ${fits(c, i) ? '<span class="tag gold">passt</span>' : ''}</button>`).join('') || '<div class="muted small">Keine weiteren Gegenstände</div>'}</div>`;
+  };
+  openModal(view, {
+    'eq-put': (d) => {
+      edit((ch) => { vacate(ch, k, d.id); const it = ch.inventory.find((x) => x.id === d.id); it.slot = k; it.equipped = true; });
+      closeModal();
+    },
+    'eq-off': () => { edit((ch) => vacate(ch, k)); closeModal(); },
   });
 }
 

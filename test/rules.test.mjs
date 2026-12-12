@@ -162,3 +162,28 @@ test('Kommende Merkmale und vorbereitete Zauber', () => {
   c.classes[0].level = 5;
   assert.equal(R.preparedMax(c), 9);
 });
+
+test('Ausrüstungsplätze: Vorschlag und ausdrückliche Wahl', () => {
+  const c = {
+    attacks: [{ name: 'Dolch' }, { name: 'Dolch (Zweithand)' }],
+    inventory: [
+      { id: 'a', name: 'Lederrüstung', qty: 1, equipped: true },
+      { id: 'b', name: 'Dolch', qty: 2, equipped: true },
+      { id: 'c', name: 'Laute', qty: 1, equipped: true },
+      { id: 'd', name: 'Ring des bezaubernden Wortes', qty: 1, equipped: true },
+      { id: 'e', name: 'Umhang', qty: 1, equipped: false },
+    ],
+  };
+  let { slots, loose } = R.equipLayout(c);
+  assert.equal(slots.armor[0].id, 'a');
+  assert.equal(slots.main[0].id, 'b');
+  assert.equal(slots.off[0].id, 'b');
+  assert.equal(slots.ring1[0].id, 'd');
+  assert.equal(slots.cloak.length, 0);
+  assert.deepEqual(loose.map((i) => i.id), ['c']);
+  c.inventory[2].slot = 'off';
+  ({ slots, loose } = R.equipLayout(c));
+  assert.equal(slots.off[0].id, 'c');
+  assert.equal(slots.main[0].id, 'b');
+  assert.equal(loose.length, 0);
+});

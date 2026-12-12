@@ -340,3 +340,55 @@ export function preparedMax(c) {
 
 export const hitDieOf = (c) => Number(c.hitDice?.die) || classDef(c.classes?.[0]?.id)?.hitDie || 8;
 export const hitDiceTotal = (c) => totalLevel(c);
+
+// ---------- Ausrüstungsplätze ----------
+export const EQUIP_SLOTS = [
+  ['head', 'Kopf'], ['neck', 'Hals'], ['cloak', 'Umhang'], ['armor', 'Rüstung'], ['main', 'Haupthand'], ['off', 'Nebenhand'],
+  ['hands', 'Hände'], ['belt', 'Gürtel'], ['feet', 'Füße'], ['ring1', 'Ring links'], ['ring2', 'Ring rechts'],
+];
+const SLOT_GUESS = [
+  ['armor', /rüstung|kettenhemd|panzer|brustplatte|halbplatte|wams/i],
+  ['off', /schild/i],
+  ['ring', /^ring\b|\bring des|\bring der|siegelring/i],
+  ['neck', /amulett|halskette|kette des|medaillon|anhänger|talisman/i],
+  ['cloak', /umhang|mantel|cape\b/i],
+  ['hands', /handschuh|armschiene/i],
+  ['feet', /stiefel|schuhe|sandalen/i],
+  ['head', /helm|\bhut\b|kappe|stirnreif|diadem|krone|kapuze|brille/i],
+  ['belt', /gürtel/i],
+];
+// Platz, den ein Gegenstand ohne ausdrückliche Wahl bekommt ('' = keiner)
+export function guessSlot(c, item) {
+  const name = item.name || '';
+  for (const [slot, re] of SLOT_GUESS) if (re.test(name)) return slot;
+  const low = name.trim().toLowerCase();
+  if (low && (c.attacks || []).some((a) => (a.name || '').toLowerCase().startsWith(low))) return 'hand';
+  return '';
+}
+// Verteilt angelegte Gegenstände auf die Plätze; was keinen Platz hat, landet in "loose"
+export function equipLayout(c) {
+  const slots = Object.fromEntries(EQUIP_SLOTS.map(([k]) => [k, []]));
+  const loose = [];
+  const worn = (c.inventory || []).filter((i) => i.equipped && (Number(i.qty) || 0) > 0);
+  const free = (k) => !slots[k].length;
+  const pending = [];
+  for (const item of worn) {
+    if (item.slot === 'none') loose.push(item);
+    else if (slots[item.slot]) slots[item.slot].push(item);
+    else pending.push([item, guessSlot(c, item)]);
+  }
+  const order = (g) => (g === 'hand' ? 1 : 0);
+  pending.sort((a, b) => order(a[1]) - order(b[1]));
+  for (const [item, g] of pending) {
+    if (g === 'ring') slots[free('ring1') || !free('ring2') ? 'ring1' : 'ring2'].push(item);
+    else if (g === 'hand') {
+      if (free('main')) {
+        slots.main.push(item);
+        if ((Number(item.qty) || 0) >= 2 && free('off')) slots.off.push(item);
+      } else if (free('off')) slots.off.push(item);
+      else loose.push(item);
+    } else if (g) slots[g].push(item);
+    else loose.push(item);
+  }
+  return { slots, loose };
+}

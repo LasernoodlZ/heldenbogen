@@ -202,3 +202,41 @@ details > summary::-webkit-details-marker { display: none; }
 .feature .body { padding: 0 2px 12px; color: #d9d4c9; }
 .feature + .feature { border-top: 1px solid var(--line); }
 .portrait { width: 100%; max-width: 260px; border-radius: 14px; border: 1px solid var(--line); display: block; }
+
+/* ---------- Ausrüstungspuppe ---------- */
+.doll {
+  display: grid; gap: 8px; max-width: 440px; margin: 0 auto;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 78px 62px 62px 74px 78px;
+  grid-template-areas:
+    "cloak head  neck"
+    "main  armor off"
+    "main  armor off"
+    "ring1 armor ring2"
+    "hands belt  feet";
+  padding: 12px; border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 40%, #2b2d36, #18191f 75%);
+  border: 1px solid #3d3a33; box-shadow: inset 0 0 24px rgba(0, 0, 0, .6);
+}
+.eq-slot {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; padding: 6px 4px; border-radius: 6px;
+  background: linear-gradient(#15161b, #1d1e25); border: 1px solid #3a3d48;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .5), inset 0 2px 8px rgba(0, 0, 0, .55);
+}
+.eq-slot .eq-ico { font-size: 22px; line-height: 1; filter: grayscale(1); opacity: .28; }
+.eq-slot .eq-lbl { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #6e6b64; }
+.eq-slot.full { border-color: rgba(216, 174, 94, .65); background: linear-gradient(#23222a, #1a1a20); box-shadow: inset 0 0 14px rgba(216, 174, 94, .12), 0 0 0 1px rgba(0, 0, 0, .6); }
+.eq-slot.full .eq-ico { filter: none; opacity: 1; }
+.eq-slot .eq-name {
+  font: 600 12px/1.15 var(--serif); color: var(--text); text-align: center; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.eq-slot[style*="main"] .eq-ico, .eq-slot[style*="off"] .eq-ico, .eq-slot[style*="armor"] .eq-ico { font-size: 30px; }
+.eq-badges { position: absolute; top: 3px; right: 4px; display: flex; gap: 3px; }
+.eq-b { font-size: 10px; line-height: 1; padding: 2px 4px; border-radius: 6px; background: rgba(0, 0, 0, .55); color: var(--muted); }
+.eq-b.gold { color: var(--gold); }
+.eq-b.red { color: var(--red); }
+.eq-loose { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; }
+.eq-loose .tag { font-size: 13px; padding: 4px 10px; background: none; }
+.eq-pick { width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; }
