@@ -88,8 +88,8 @@ const note = (what, how = '') => toast({ what, how, info: true });
 
 // ---------- Rahmen ----------
 const TABS = [
-  ['uebersicht', '◈', 'Übersicht'], ['kampf', '⚔', 'Kampf'], ['zauber', '✦', 'Zauber'],
-  ['merkmale', '❖', 'Merkmale'], ['inventar', '⚱', 'Inventar'], ['notizen', '✎', 'Notizen'],
+  ['uebersicht', 'overview', 'Übersicht'], ['kampf', 'combat', 'Kampf'], ['zauber', 'spell', 'Zauber'],
+  ['merkmale', 'features', 'Merkmale'], ['inventar', 'inventory', 'Inventar'], ['notizen', 'notes', 'Notizen'],
 ];
 
 function render() {
@@ -104,7 +104,7 @@ function render() {
     <div class="shell">
       ${renderTop(c)}
       <main class="content">${body}</main>
-      ${ui.view === 'edit' ? '' : `<nav class="tabbar">${TABS.map(([id, ico, name]) => `<button class="${ui.tab === id ? 'on' : ''}" data-act="tab" data-id="${id}"><span class="ico">${ico}</span>${name}</button>`).join('')}</nav>`}
+      ${ui.view === 'edit' ? '' : `<nav class="tabbar">${TABS.map(([id, ico, name]) => `<button class="${ui.tab === id ? 'on' : ''}" data-act="tab" data-id="${id}"><span class="ico hb-icon hb-icon--${ico}" aria-hidden="true"></span>${name}</button>`).join('')}</nav>`}
     </div>`;
   window.scrollTo(0, scroll);
   renderSyncDot();
@@ -118,7 +118,7 @@ function classLine(c) {
 function renderTop(c) {
   return `<header class="topbar">
     <button class="who" ${ui.view === 'edit' ? 'disabled' : 'data-act="to-list" title="Charakter wechseln"'}>
-      ${ui.view === 'edit' ? '' : '<span class="back">‹</span>'}
+      ${ui.view === 'edit' ? '' : '<span class="back hb-icon hb-icon--back" aria-hidden="true"></span>'}
       ${c.portrait ? `<img class="avatar" src="${esc(c.portrait)}" alt="">` : ''}
       <div style="min-width:0;text-align:left">
         <h1>${esc(c.name || 'Unbenannt')}</h1>
@@ -127,8 +127,8 @@ function renderTop(c) {
     </button>
     ${ui.view === 'edit' ? `<button class="btn gold" data-act="edit-done">Fertig</button>` : `
     <div class="seg" id="rollmode">${rollModeButtons()}</div>
-    <button class="btn icon" data-act="free-roll" title="Würfeln">🎲</button>
-    <button class="btn icon menubtn" data-act="menu" title="Menü">☰<span class="syncdot" id="syncdot"></span></button>`}
+    <button class="btn icon" data-act="free-roll" title="Würfeln" aria-label="Würfeln"><span class="hb-icon hb-icon--dice" aria-hidden="true"></span></button>
+    <button class="btn icon menubtn" data-act="menu" title="Menü" aria-label="Menü"><span class="hb-icon hb-icon--menu" aria-hidden="true"></span><span class="syncdot" id="syncdot"></span></button>`}
   </header>`;
 }
 const rollModeButtons = () => [['dis', 'Nachteil'], ['normal', 'Normal'], ['adv', 'Vorteil']]
@@ -147,7 +147,7 @@ function renderList() {
   const list = store.characters();
   return `<div class="shell">
     <header class="topbar"><div class="who"><h1>Heldenbogen</h1></div>
-      <button class="btn icon menubtn" data-act="menu" title="Menü">☰<span class="syncdot" id="syncdot"></span></button></header>
+      <button class="btn icon menubtn" data-act="menu" title="Menü" aria-label="Menü"><span class="hb-icon hb-icon--menu" aria-hidden="true"></span><span class="syncdot" id="syncdot"></span></button></header>
     <main class="content">
       <div class="charlist">
         ${list.map((c) => `<button class="card charcard" data-act="open-char" data-id="${c.id}">
@@ -183,7 +183,7 @@ function renderOverview(c) {
       <div class="hp">
         <div>
           <div class="big">${c.hp.current}<small> / ${c.hp.max}</small> ${c.hp.temp ? `<span class="temp" style="font-size:22px">+${c.hp.temp} temp.</span>` : ''}</div>
-          <div class="bar"><i style="width:${hpPct}%"></i></div>
+          <div class="bar"><i class="${hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : ''}" style="width:${hpPct}%"></i></div>
         </div>
         <div class="row" style="flex-direction:column;align-items:stretch">
           <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
@@ -346,7 +346,7 @@ function renderCombat(c) {
         <div style="flex:1;min-width:180px">
           <div style="font:600 34px var(--serif)">${c.hp.current}<small class="muted" style="font-size:18px"> / ${c.hp.max} TP</small>
             ${c.hp.temp ? `<span class="temp" style="font-size:18px">+${c.hp.temp} temp.</span>` : ''}</div>
-          <div class="bar"><i style="width:${hpPct}%"></i></div>
+          <div class="bar"><i class="${hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : ''}" style="width:${hpPct}%"></i></div>
         </div>
         <div class="row">
           <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
@@ -591,14 +591,15 @@ function renderFeatures(c) {
 
 // ---------- Inventar ----------
 const COINS = [['cp', 'KM'], ['sp', 'SM'], ['ep', 'EM'], ['gp', 'GM'], ['pp', 'PM']];
-const SLOT_ICON = { head: '🪖', neck: '📿', cloak: '🧥', armor: '🥋', main: '🗡️', off: '🛡️', hands: '🧤', belt: '➰', feet: '🥾', ring1: '💍', ring2: '💍', extra1: '✚', extra2: '✚', extra3: '✚', extra4: '✚', extra5: '✚' };
+const SLOT_ICON = { head: 'head', neck: 'neck', cloak: 'cloak', armor: 'armor', main: 'weapon', off: 'shield', hands: 'hands', belt: 'belt', feet: 'feet', ring1: 'ring', ring2: 'ring', extra1: 'plus', extra2: 'plus', extra3: 'plus', extra4: 'plus', extra5: 'plus' };
 const SLOT_NAME = Object.fromEntries(R.ALL_SLOTS);
 const itemIcon = (c, it, k) => {
-  if (/laute|flöte|harfe|leier|horn|trommel|fiedel|dudelsack|schalmei|instrument/i.test(it.name)) return '🪕';
+  if (/laute|flöte|harfe|leier|horn|trommel|fiedel|dudelsack|schalmei|instrument/i.test(it.name)) return 'lute';
+  if (isPotion(it)) return 'potion';
   const g = R.guessSlot(c, it);
-  if (g === 'hand') return '🗡️';
-  if (g === 'off') return '🛡️';
-  return k.startsWith('extra') ? '🎒' : SLOT_ICON[k];
+  if (g === 'hand') return 'weapon';
+  if (g === 'off') return /schild/i.test(it.name) ? 'shield' : 'weapon';
+  return k.startsWith('extra') ? 'inventory' : SLOT_ICON[k];
 };
 function renderDoll(c) {
   const { slots, loose } = R.equipLayout(c);
@@ -613,7 +614,7 @@ function renderDoll(c) {
     const label = it ? `<span class="eq-name">${esc(it.name)}</span>` : `<span class="eq-lbl">${SLOT_NAME[k]}</span>`;
     const area = k.startsWith('extra') ? '' : `grid-area:${k}`;
     return `<button class="eq-slot ${it ? 'full' : ''} ${k.startsWith('extra') ? 'extra' : ''}" style="${area}" data-act="eq-slot" data-slot="${k}" aria-label="${SLOT_NAME[k]}">
-      <span class="eq-ico">${it ? itemIcon(c, it, k) : SLOT_ICON[k]}</span>${label}${badges ? `<span class="eq-badges">${badges}</span>` : ''}</button>`;
+      <span class="eq-ico hb-icon hb-icon--${it ? itemIcon(c, it, k) : SLOT_ICON[k]}" aria-hidden="true"></span>${label}${badges ? `<span class="eq-badges">${badges}</span>` : ''}</button>`;
   };
   const extra = loose.map((i) => `<button class="tag" data-act="item-edit" data-id="${i.id}">${esc(i.name)}</button>`).join(' ');
   return `<section class="card">
@@ -749,7 +750,7 @@ function renderModal() {
   if (s) s.scrollTop = top;
 }
 function closeModal() { modalState = null; renderModal(); }
-const modalHead = (title, sub = '') => `<div class="head"><div><h3>${esc(title)}</h3>${sub ? `<div class="muted small">${sub}</div>` : ''}</div><button class="btn icon ghost" data-act="close">✕</button></div>`;
+const modalHead = (title, sub = '') => `<div class="head"><div><h3>${esc(title)}</h3>${sub ? `<div class="muted small">${sub}</div>` : ''}</div><button class="btn icon ghost" data-act="close" aria-label="Schließen"><span class="hb-icon hb-icon--close" aria-hidden="true"></span></button></div>`;
 
 // Zahleneingabe mit großem Tastenfeld (Schaden, Heilung, EP …)
 function numberPad(title, sub, onOk, { okLabel = 'Übernehmen', initial = '' } = {}) {
