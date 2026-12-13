@@ -278,3 +278,10 @@ details.card.ref h2 { margin: 0; }
 .list.quick .li { flex-wrap: wrap; }
 .list.quick .li > .name { flex: 1 1 200px; }
 .list.quick .li > .row { flex: 0 1 auto; margin-left: auto; }
+
+/* Kopfzeile: Name antippen führt zur Charakterauswahl, Menü mit Statuspunkt */
+button.who { background: none; border: 0; padding: 4px 6px 4px 0; border-radius: 12px; color: inherit; text-align: left; }
+button.who:not([disabled]):active { background: var(--panel-2); }
+button.who .back { font: 400 30px/1 var(--serif); color: var(--gold); margin-right: -4px; }
+.menubtn { position: relative; font-size: 20px; }
+.menubtn .syncdot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--panel-2); }

@@ -117,17 +117,18 @@ function classLine(c) {
 
 function renderTop(c) {
   return `<header class="topbar">
-    <div class="who">
+    <button class="who" ${ui.view === 'edit' ? 'disabled' : 'data-act="to-list" title="Charakter wechseln"'}>
+      ${ui.view === 'edit' ? '' : '<span class="back">‹</span>'}
       ${c.portrait ? `<img class="avatar" src="${esc(c.portrait)}" alt="">` : ''}
-      <div style="min-width:0">
+      <div style="min-width:0;text-align:left">
         <h1>${esc(c.name || 'Unbenannt')}</h1>
         <div class="sub">${esc([c.species?.name, classLine(c)].filter(Boolean).join(' · '))}</div>
       </div>
-    </div>
+    </button>
     ${ui.view === 'edit' ? `<button class="btn gold" data-act="edit-done">Fertig</button>` : `
     <div class="seg" id="rollmode">${rollModeButtons()}</div>
     <button class="btn icon" data-act="free-roll" title="Würfeln">🎲</button>
-    <button class="btn icon" data-act="menu" title="Menü"><span class="syncdot" id="syncdot"></span></button>`}
+    <button class="btn icon menubtn" data-act="menu" title="Menü">☰<span class="syncdot" id="syncdot"></span></button>`}
   </header>`;
 }
 const rollModeButtons = () => [['dis', 'Nachteil'], ['normal', 'Normal'], ['adv', 'Vorteil']]
@@ -146,7 +147,7 @@ function renderList() {
   const list = store.characters();
   return `<div class="shell">
     <header class="topbar"><div class="who"><h1>Heldenbogen</h1></div>
-      <button class="btn icon" data-act="menu"><span class="syncdot" id="syncdot"></span></button></header>
+      <button class="btn icon menubtn" data-act="menu" title="Menü">☰<span class="syncdot" id="syncdot"></span></button></header>
     <main class="content">
       <div class="charlist">
         ${list.map((c) => `<button class="card charcard" data-act="open-char" data-id="${c.id}">
@@ -775,6 +776,7 @@ const A = {
   close: () => closeModal(),
   'open-char': (d) => { store.setActive(d.id); ui.view = 'sheet'; ui.tab = 'uebersicht'; render(); },
   'edit-done': () => { ui.view = 'sheet'; render(); },
+  'to-list': () => { ui.view = 'list'; window.scrollTo(0, 0); render(); },
 
   'roll-ability': (d) => rollD20(`${R.ABILITY_NAME[d.id]}-Wurf`, R.abilityMod(cur(), d.id)),
   'roll-save': (d) => rollD20(`${R.ABILITY_NAME[d.id]}-Rettungswurf`, R.saveBonus(cur(), d.id)),
