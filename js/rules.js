@@ -346,6 +346,9 @@ export const EQUIP_SLOTS = [
   ['head', 'Kopf'], ['neck', 'Hals'], ['cloak', 'Umhang'], ['armor', 'Rüstung'], ['main', 'Haupthand'], ['off', 'Nebenhand'],
   ['hands', 'Hände'], ['belt', 'Gürtel'], ['feet', 'Füße'], ['ring1', 'Ring links'], ['ring2', 'Ring rechts'],
 ];
+// Freie Zusatzplätze neben der Puppe (Instrument, Fokus, Werkzeug …)
+export const EXTRA_SLOTS = [1, 2, 3, 4, 5].map((n) => [`extra${n}`, `Zusatz ${n}`]);
+export const ALL_SLOTS = [...EQUIP_SLOTS, ...EXTRA_SLOTS];
 const SLOT_GUESS = [
   ['armor', /rüstung|kettenhemd|panzer|brustplatte|halbplatte|wams/i],
   ['off', /schild/i],
@@ -367,7 +370,7 @@ export function guessSlot(c, item) {
 }
 // Verteilt angelegte Gegenstände auf die Plätze; was keinen Platz hat, landet in "loose"
 export function equipLayout(c) {
-  const slots = Object.fromEntries(EQUIP_SLOTS.map(([k]) => [k, []]));
+  const slots = Object.fromEntries(ALL_SLOTS.map(([k]) => [k, []]));
   const loose = [];
   const worn = (c.inventory || []).filter((i) => i.equipped && (Number(i.qty) || 0) > 0);
   const free = (k) => !slots[k].length;
@@ -390,5 +393,39 @@ export function equipLayout(c) {
     } else if (g) slots[g].push(item);
     else loose.push(item);
   }
-  return { slots, loose };
+  // Was keinen Körperplatz hat, füllt die Zusatzplätze; erst danach bleibt etwas übrig
+  const rest = [];
+  for (const item of loose) {
+    const k = EXTRA_SLOTS.map(([x]) => x).find((x) => !slots[x].length);
+    if (k && item.slot !== 'none') slots[k].push(item); else rest.push(item);
+  }
+  return { slots, loose: rest };
+}
+
+// ---------- Kampf ----------
+const SAVE_RE = /(Stärke|Geschicklichkeits?|Konstitutions?|Intelligenz|Weisheits?|Charisma)rettungswurf/i;
+// Was ein Zauber im Kampf tut: Angriffswurf, Rettungswurf, Schaden, Heilung, Zeitpunkt
+export function spellCombat(s) {
+  const t = String(s?.text || '').replace(/\s+/g, ' ');
+  const ct = String(s?.castingTime || '');
+  const sv = t.match(SAVE_RE);
+  const timing = /Reaktion/i.test(ct) ? 'Reaktion' : /Bonusaktion/i.test(ct) ? 'Bonusaktion' : /^Aktion/i.test(ct) ? 'Aktion' : '';
+  const info = {
+    attack: /Zauberangriff|Angriffswurf mit (einem|dem) Zauber/i.test(t),
+    save: sv ? sv[1].replace(/s$/, '') : null,
+    damage: /\d+W\d+[^.]{0,60}Schaden/i.test(t),
+    heal: /Trefferpunkte?n?[^.]{0,80}zurück|erhält Trefferpunkte/i.test(t),
+    timing,
+  };
+  info.auto = !!timing && (info.damage || info.attack || info.heal || !!info.save || timing !== 'Aktion');
+  return info;
+}
+export const SAVE_ABBR = { Stärke: 'ST', Geschicklichkeit: 'GE', Konstitution: 'KO', Intelligenz: 'IN', Weisheit: 'WE', Charisma: 'CH' };
+
+// Merkmal im Kampf-Tab zeigen? Eigene Wahl (f.combat) geht vor, sonst nach Aktion oder Stichworten
+const COMBAT_WORDS = /Rettungsw|Vorteil|Nachteil|Resistenz|Immunität|Dunkelsicht|Reaktion|Bonusaktion|Angriffsw|Schaden/i;
+export function featureInCombat(f, def) {
+  if (typeof f?.combat === 'boolean') return f.combat;
+  if (def) return !!(def.action || def.uses);
+  return COMBAT_WORDS.test(`${f?.name || ''} ${f?.text || ''}`);
 }

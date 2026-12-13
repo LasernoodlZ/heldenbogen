@@ -180,10 +180,27 @@ test('Ausrüstungsplätze: Vorschlag und ausdrückliche Wahl', () => {
   assert.equal(slots.off[0].id, 'b');
   assert.equal(slots.ring1[0].id, 'd');
   assert.equal(slots.cloak.length, 0);
-  assert.deepEqual(loose.map((i) => i.id), ['c']);
+  assert.equal(slots.extra1[0].id, 'c');
+  assert.equal(loose.length, 0);
   c.inventory[2].slot = 'off';
   ({ slots, loose } = R.equipLayout(c));
   assert.equal(slots.off[0].id, 'c');
   assert.equal(slots.main[0].id, 'b');
   assert.equal(loose.length, 0);
+});
+
+test('Kampfzauber werden erkannt', () => {
+  const spells = new Map(JSON.parse(fs.readFileSync(new URL('../data/spells.json', import.meta.url), 'utf8')).map((x) => [x.id, x]));
+  const k = (id) => R.spellCombat(spells.get(id));
+  assert.equal(k('gehaessiger-spott').save, 'Weisheit');
+  assert.ok(k('gehaessiger-spott').damage && k('gehaessiger-spott').auto);
+  assert.equal(k('donnerwoge').save, 'Konstitution');
+  assert.equal(k('heilendes-wort').timing, 'Bonusaktion');
+  assert.ok(k('heilendes-wort').heal);
+  assert.equal(k('nebelschritt').timing, 'Bonusaktion');
+  assert.equal(k('botschaft').auto, false);
+  assert.equal(k('identifizieren').auto, false);
+  assert.ok(k('feuerpfeil').attack);
+  assert.equal(R.featureInCombat({ text: 'Vorteil bei Rettungswürfen gegen Bezaubert' }, null), true);
+  assert.equal(R.featureInCombat({ text: 'Vorteil', combat: false }, null), false);
 });

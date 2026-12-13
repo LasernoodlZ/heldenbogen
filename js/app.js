@@ -296,52 +296,158 @@ function renderResourcesCard(c, compact = false) {
 }
 
 // ---------- Kampf ----------
-function renderCombat(c) {
-  const ab = R.spellAbility(c);
-  return `<div class="grid">
-    <section class="card">
-      <h2><span class="grow">Angriffe</span><button class="btn sm" data-act="atk-edit" data-id="">+ Neu</button></h2>
-      <div class="list">
-      ${(c.attacks || []).map((a) => `<div class="li">
-        <div class="name"><div class="t">${esc(a.name)}</div><div class="d">${esc([a.type, a.range, a.notes].filter(Boolean).join(' · '))}</div></div>
-        <button class="btn" data-act="atk-roll" data-id="${a.id}">${R.fmt(R.attackBonus(c, a))}</button>
-        <button class="btn" data-act="atk-dmg" data-id="${a.id}">${esc(R.attackDamage(c, a) || '–')}</button>
-        <button class="btn sm ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" title="Kritischer Treffer">Krit</button>
-        <button class="btn sm ghost" data-act="atk-edit" data-id="${a.id}">✎</button>
-      </div>`).join('') || '<div class="muted small">Noch keine Angriffe</div>'}
-      </div>
-      ${ab ? `<div class="hr"></div><div class="row small"><span class="muted">Zauber:</span> Angriff <b>${R.fmt(R.spellAttack(c))}</b> · Rettungswurf-SG <b>${R.spellSaveDC(c)}</b>
-        <span class="grow"></span><button class="btn sm" data-act="roll-spellatk">Zauberangriff würfeln</button></div>` : ''}
-    </section>
-    ${renderQuickFeatures(c)}
-    <div class="grid cols-2">
-      ${renderResourcesCard(c, true) || ''}
-      <section class="card">
-        <h2>Im Kampf</h2>
-        <div class="stats">
-          <div class="stat"><div class="lbl">RK</div><div class="val">${R.armorClass(c)}</div></div>
-          <button class="stat" data-act="roll-init"><div class="lbl">Initiative</div><div class="val">${R.fmt(R.initiative(c))}</div></button>
-          <div class="stat"><div class="lbl">TP</div><div class="val">${c.hp.current}${c.hp.temp ? `<span class="temp">+${c.hp.temp}</span>` : ''}</div></div>
-        </div>
-        <div class="row" style="margin-top:10px">
-          <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
-          <button class="btn green" data-act="hp" data-mode="heal">Heilung</button>
-          <button class="btn" data-act="conditions">Zustände</button>
-        </div>
-        ${c.concentration ? `<div class="spread" style="margin-top:10px"><span>Konzentration: <b>${esc(c.concentration)}</b></span><button class="btn sm" data-act="roll-conc">Rettungswurf</button><button class="btn sm" data-act="end-conc">Beenden</button></div>` : ''}
-      </section>
-    </div>
+// Zauber, die im Kampf-Tab erscheinen: vorbereitet (oder Zaubertrick) und kampftauglich bzw. von Hand markiert
+function combatSpells(c) {
+  return (c.spells || []).map((e) => ({ e, s: spellOf(e) })).filter(({ e, s }) => s && (s.level === 0 || e.prepared || e.always))
+    .map((x) => ({ ...x, k: R.spellCombat(x.s) }))
+    .filter(({ e, k }) => (typeof e.combat === 'boolean' ? e.combat : k.auto))
+    .sort((a, b) => a.s.level - b.s.level || a.s.name.localeCompare(b.s.name, 'de'));
+}
+const isPotion = (i) => /trank|elixier/i.test(i.name || '') && (Number(i.qty) || 0) > 0;
+const potionDice = (i) => (`${i.notes || ''} ${i.text || ''}`.match(/\d+W\d+(?:\s*[+−-]\s*\d+)?/) || [''])[0].replace(/\s+/g, '').replace('−', '-');
+
+// Eine Zauberzeile: Antippen öffnet den Zauber, der Würfelknopf würfelt direkt
+function combatSpellRow(c, { e, s, k }, prefix = '') {
+  const dice = spellDice(c, s, s.level);
+  const hit = k.attack ? `<span class="tag gold">${R.fmt(R.spellAttack(c) ?? 0)}</span>`
+    : k.save ? `<span class="tag gold">${R.SAVE_ABBR[k.save] || k.save}-Rettung SG ${R.spellSaveDC(c)}</span>` : '';
+  const meta = [prefix, s.level === 0 ? 'Zaubertrick' : `${s.level}. Grad`, s.range, s.concentration ? 'Konz.' : ''].filter(Boolean).join(' · ');
+  const free = e.free ? `<span class="tag ${e.free.used < e.free.max ? 'gold' : ''}">frei ${e.free.max - e.free.used}/${e.free.max}</span>` : '';
+  return `<div class="li">
+    <button class="name" style="background:none;border:0;text-align:left;padding:0" data-act="spell-open" data-id="${e.id}">
+      <div class="t">✦ ${esc(s.name)} ${hit} ${free}</div><div class="d">${esc(meta)}</div></button>
+    ${dice ? `<button class="btn ${k.heal ? 'green' : ''}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}">${esc(dice)}</button>` : ''}
+    <button class="btn sm ghost" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>
   </div>`;
 }
 
-// Freigeschaltete Merkmale mit Einsatz (Bonusaktion, Reaktion …) für den schnellen Zugriff im Kampf
-function renderQuickFeatures(c) {
+const pipsHtml = (max, left, attrs) => Array.from({ length: max }, (_, i) => `<button class="pip ${attrs.sq ? 'sq' : ''} ${i < left ? '' : 'used'}" ${attrs.data(i)}></button>`).join('');
+
+function renderCombat(c) {
+  const ab = R.spellAbility(c);
+  const hpPct = c.hp.max ? Math.max(0, Math.min(100, (c.hp.current / c.hp.max) * 100)) : 0;
+  const spells = combatSpells(c);
+  const quick = (x) => x.k.timing === 'Bonusaktion' || x.k.timing === 'Reaktion';
+  const actionSpells = spells.filter((x) => !quick(x));
+  const attackSpells = actionSpells.filter((x) => x.k.damage || x.k.attack);
+  const otherSpells = actionSpells.filter((x) => !(x.k.damage || x.k.attack));
+  const quickSpells = spells.filter(quick);
+  const slots = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => R.slotMax(c, g) > 0);
+  const pact = R.pactSlots(c);
+  const charged = (c.inventory || []).filter((i) => i.charges && (Number(i.qty) || 0) > 0);
+  const feats = (c.features || []).map((f) => featureView(c, f))
+    .filter((v) => (v.def ? v.active : true) && !v.def?.uses && R.featureInCombat(v.f, v.def));
+  const attacks = c.attacks || [];
+
+  return `<div class="grid">
+    <section class="card">
+      <div class="spread">
+        <div style="flex:1;min-width:180px">
+          <div style="font:600 34px var(--serif)">${c.hp.current}<small class="muted" style="font-size:18px"> / ${c.hp.max} TP</small>
+            ${c.hp.temp ? `<span class="temp" style="font-size:18px">+${c.hp.temp} temp.</span>` : ''}</div>
+          <div class="bar"><i style="width:${hpPct}%"></i></div>
+        </div>
+        <div class="row">
+          <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
+          <button class="btn green" data-act="hp" data-mode="heal">Heilung</button>
+          <button class="btn sm" data-act="hp" data-mode="temp">Temp.</button>
+        </div>
+      </div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><div class="lbl">RK</div><div class="val">${R.armorClass(c)}</div></div>
+        <button class="stat" data-act="roll-init"><div class="lbl">Initiative</div><div class="val">${R.fmt(R.initiative(c))}</div></button>
+        <div class="stat"><div class="lbl">Bewegung</div><div class="val" style="font-size:20px">${esc(c.speed || '9 m')}</div></div>
+        ${ab ? `<div class="stat"><div class="lbl">Zauber-SG</div><div class="val">${R.spellSaveDC(c)}</div></div>
+        <button class="stat" data-act="roll-spellatk"><div class="lbl">Zauberangriff</div><div class="val">${R.fmt(R.spellAttack(c))}</div></button>` : ''}
+        <button class="stat ${c.heroicInspiration ? 'on' : ''}" data-act="toggle-heroic"><div class="lbl">Held. Inspiration</div><div class="val">${c.heroicInspiration ? '★' : '☆'}</div></button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" data-act="conditions">Zustände</button>
+        ${(c.conditions || []).map((x) => `<span class="tag red">${esc(x)}</span>`).join('')}
+        ${c.exhaustion ? `<span class="tag red">Erschöpfung ${c.exhaustion}</span>` : ''}
+        ${c.concentration ? `<span class="grow"></span><span>Konzentration: <b>${esc(c.concentration)}</b></span>
+          <button class="btn sm" data-act="roll-conc">Rettungswurf</button><button class="btn sm ghost" data-act="end-conc">Beenden</button>` : ''}
+      </div>
+      ${c.hp.current === 0 ? renderDeathSaves(c) : ''}
+    </section>
+
+    <div class="grid combat-grid">
+      <section class="card">
+        <h2><span class="grow">Aktion: Angriffe</span><button class="btn sm" data-act="atk-edit" data-id="">+ Neu</button></h2>
+        <div class="list">
+        ${attacks.map((a) => `<div class="li">
+          <div class="name"><div class="t">${esc(a.name)}</div><div class="d">${esc([a.type, a.range, a.notes].filter(Boolean).join(' · '))}</div></div>
+          <button class="btn" data-act="atk-roll" data-id="${a.id}">${R.fmt(R.attackBonus(c, a))}</button>
+          <button class="btn" data-act="atk-dmg" data-id="${a.id}">${esc(R.attackDamage(c, a) || '–')}</button>
+          <button class="btn sm ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" title="Kritischer Treffer">Krit</button>
+          <button class="btn sm ghost" data-act="atk-edit" data-id="${a.id}">✎</button>
+        </div>`).join('')}
+        ${attackSpells.map((x) => combatSpellRow(c, x)).join('')}
+        ${!attacks.length && !attackSpells.length ? '<div class="muted small">Noch keine Angriffe</div>' : ''}
+        </div>
+        ${otherSpells.length ? `<div class="muted small" style="margin:12px 0 2px">Weitere Zauber als Aktion</div>
+          <div class="list">${otherSpells.map((x) => combatSpellRow(c, x)).join('')}</div>` : ''}
+      </section>
+
+      ${renderQuickFeatures(c, quickSpells)}
+
+      <section class="card">
+        <h2>Rettungswürfe</h2>
+        <div class="saves">${R.ABILITIES.map((a) => {
+          const prof = (c.saves || []).includes(a.id);
+          return `<button class="save-btn ${prof ? 'prof' : ''}" data-act="roll-save" data-id="${a.id}"><span>${a.short}</span><b>${R.fmt(R.saveBonus(c, a.id))}</b></button>`;
+        }).join('')}</div>
+        ${feats.length ? `<div class="hr"></div><h2>Merkmale im Kampf</h2>${feats.map((v) => `<details class="feature"><summary><span class="t">${esc(v.name)}</span>${v.def?.action ? `<span class="tag gold">${esc(v.def.action)}</span>` : ''}<span class="muted">▾</span></summary>
+          <div class="body"><div class="pre">${esc(v.text)}</div>${v.f.note ? `<div class="pre muted small" style="margin-top:8px">${esc(v.f.note)}</div>` : ''}</div></details>`).join('')}` : ''}
+        <div class="muted small" style="margin-top:8px">Was hier steht, legst du im Merkmale-Tab fest (Notiz bzw. Bearbeiten → „Im Kampf-Tab zeigen“).</div>
+      </section>
+
+      <section class="card">
+        <h2>Vorräte</h2>
+        <div class="list">
+        ${slots.map((g) => {
+          const max = R.slotMax(c, g);
+          const used = Math.min(max, c.spellcasting?.used?.[g] || 0);
+          return `<div class="li"><div class="name"><span class="t">Zauberplätze ${g}. Grad</span> <span class="muted small">${max - used}/${max}</span></div>
+            <div class="pips">${pipsHtml(max, max - used, { sq: true, data: (i) => `data-act="slot" data-g="${g}" data-i="${i}"` })}</div></div>`;
+        }).join('')}
+        ${pact ? `<div class="li"><div class="name"><span class="t">Paktmagie (${pact.slotLevel}. Grad)</span></div>
+          <div class="pips">${pipsHtml(pact.slots, pact.slots - (c.spellcasting?.pactUsed || 0), { sq: true, data: (i) => `data-act="pact" data-i="${i}"` })}</div></div>` : ''}
+        ${(c.resources || []).map((r) => R.resourceInfo(c, r)).map((r) => `<div class="li">
+          <div class="name"><div class="t">${esc(r.name)} ${r.die ? `<span class="tag gold">${esc(r.die)}</span>` : ''}</div><div class="d">${R.RESETS[r.reset] || ''}</div></div>
+          <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip" data-act="res-pip" data-id="${r.id}" data-i="${i}" ${i < r.max - r.used ? '' : 'data-used="1"'} style="${i < r.max - r.used ? '' : 'background:transparent;border-color:var(--line)'}"></button>`).join('')}</div></div>`).join('')}
+        ${charged.map((i) => `<div class="li"><div class="name"><div class="t">${esc(i.name)}</div><div class="d">${esc(i.notes || '')}</div></div>
+          <div class="pips">${pipsHtml(i.charges.max, i.charges.max - i.charges.used, { data: (k) => `data-act="item-charge" data-id="${i.id}" data-i="${k}"` })}</div></div>`).join('')}
+        </div>
+      </section>
+    </div>
+
+    <details class="card ref"><summary><h2 style="display:inline">Was kann ich in meinem Zug tun?</h2></summary>
+      <div class="refgrid small">
+        <div><b>Bewegung</b> bis ${esc(c.speed || '9 m')}, aufteilbar vor und nach der Aktion.</div>
+        <div><b>Aktion</b>: Angriff, Zaubern, Spurt, Rückzug, Ausweichen, Helfen, Verstecken, Beeinflussen, Studieren, Suchen, Gegenstand verwenden, Bereitmachen.</div>
+        <div><b>Bonusaktion</b>: nur wenn ein Merkmal, Zauber oder Gegenstand sie erlaubt (z. B. Bardische Inspiration, Heilendes Wort, Trank trinken).</div>
+        <div><b>Reaktion</b>: eine pro Runde, z. B. Gelegenheitsangriff oder Schneidende Worte.</div>
+        <div><b>Nebenbei</b>: einen Gegenstand ziehen, aufheben oder eine Tür öffnen.</div>
+        <div><b>Zauber</b>: pro Zug nur ein Zauber mit Zauberplatz.</div>
+      </div>
+    </details>
+  </div>`;
+}
+
+// Bonusaktionen und Reaktionen: Merkmale mit Einsatz, passende Zauber und Tränke
+function renderQuickFeatures(c, quickSpells = []) {
   const list = (c.features || []).map((f) => featureView(c, f)).filter((v) => v.def?.uses && v.active);
-  if (!list.length) return '';
-  return `<section class="card"><h2>Bonusaktionen &amp; Reaktionen</h2><div class="list">
+  const potions = (c.inventory || []).filter(isPotion);
+  if (!list.length && !quickSpells.length && !potions.length) return '';
+  return `<section class="card"><h2>Bonusaktionen &amp; Reaktionen</h2><div class="list quick">
     ${list.map((v) => `<div class="li"><div class="name"><div class="t">${esc(v.name)}</div>
       <div class="d">${esc([v.def.action, v.def.range].filter(Boolean).join(' · '))}</div></div>
       <div class="row">${featureUseButton(c, v.def, v.f.id)}</div></div>`).join('')}
+    ${quickSpells.map((x) => combatSpellRow(c, x, x.k.timing)).join('')}
+    ${potions.map((i) => `<div class="li"><div class="name"><div class="t">🧪 ${esc(i.name)} <span class="muted">×${i.qty}</span></div>
+      <div class="d">Bonusaktion${potionDice(i) ? ` · ${esc(potionDice(i))} TP` : ''}</div></div>
+      <button class="btn sm green" data-act="potion" data-id="${i.id}">Trinken</button></div>`).join('')}
   </div></section>`;
 }
 
@@ -484,12 +590,14 @@ function renderFeatures(c) {
 
 // ---------- Inventar ----------
 const COINS = [['cp', 'KM'], ['sp', 'SM'], ['ep', 'EM'], ['gp', 'GM'], ['pp', 'PM']];
-const SLOT_ICON = { head: '🪖', neck: '📿', cloak: '🧥', armor: '🥋', main: '🗡️', off: '🛡️', hands: '🧤', belt: '➰', feet: '🥾', ring1: '💍', ring2: '💍' };
-const SLOT_NAME = Object.fromEntries(R.EQUIP_SLOTS);
+const SLOT_ICON = { head: '🪖', neck: '📿', cloak: '🧥', armor: '🥋', main: '🗡️', off: '🛡️', hands: '🧤', belt: '➰', feet: '🥾', ring1: '💍', ring2: '💍', extra1: '✚', extra2: '✚', extra3: '✚', extra4: '✚', extra5: '✚' };
+const SLOT_NAME = Object.fromEntries(R.ALL_SLOTS);
 const itemIcon = (c, it, k) => {
   if (/laute|flöte|harfe|leier|horn|trommel|fiedel|dudelsack|schalmei|instrument/i.test(it.name)) return '🪕';
   const g = R.guessSlot(c, it);
-  return g === 'hand' ? '🗡️' : g === 'off' ? '🛡️' : SLOT_ICON[k];
+  if (g === 'hand') return '🗡️';
+  if (g === 'off') return '🛡️';
+  return k.startsWith('extra') ? '🎒' : SLOT_ICON[k];
 };
 function renderDoll(c) {
   const { slots, loose } = R.equipLayout(c);
@@ -502,13 +610,17 @@ function renderDoll(c) {
       items.length > 1 ? `<span class="eq-b red">+${items.length - 1}</span>` : '',
     ].join('') : '';
     const label = it ? `<span class="eq-name">${esc(it.name)}</span>` : `<span class="eq-lbl">${SLOT_NAME[k]}</span>`;
-    return `<button class="eq-slot ${it ? 'full' : ''}" style="grid-area:${k}" data-act="eq-slot" data-slot="${k}" aria-label="${SLOT_NAME[k]}">
+    const area = k.startsWith('extra') ? '' : `grid-area:${k}`;
+    return `<button class="eq-slot ${it ? 'full' : ''} ${k.startsWith('extra') ? 'extra' : ''}" style="${area}" data-act="eq-slot" data-slot="${k}" aria-label="${SLOT_NAME[k]}">
       <span class="eq-ico">${it ? itemIcon(c, it, k) : SLOT_ICON[k]}</span>${label}${badges ? `<span class="eq-badges">${badges}</span>` : ''}</button>`;
   };
   const extra = loose.map((i) => `<button class="tag" data-act="item-edit" data-id="${i.id}">${esc(i.name)}</button>`).join(' ');
   return `<section class="card">
       <h2><span class="grow">Angelegt</span><span class="tag gold">RK ${R.armorClass(c)}</span></h2>
-      <div class="doll">${R.EQUIP_SLOTS.map(([k]) => cell(k)).join('')}</div>
+      <div class="doll-wrap">
+        <div class="doll">${R.EQUIP_SLOTS.map(([k]) => cell(k)).join('')}</div>
+        <div class="doll-extra"><div class="eq-head">Zusätzlich</div>${R.EXTRA_SLOTS.map(([k]) => cell(k)).join('')}</div>
+      </div>
       ${loose.length ? `<div class="eq-loose"><span class="muted small">Außerdem angelegt:</span> ${extra}</div>` : ''}
     </section>`;
 }
@@ -878,16 +990,31 @@ const A = {
     const f = d.id && cur().features.find((x) => x.id === d.id);
     if (f?.key) {
       return editEntry('features', d.id, 'Notiz', () => f, (e) => `<div class="muted small" style="margin-bottom:8px">${esc(e.name)} kommt aus den Regeldaten (SRD 5.2.1). Hier kannst du eine eigene Notiz ergänzen.</div>
-        <label class="f">Notiz<textarea name="note">${esc(e.note || '')}</textarea></label>`);
+        <label class="f">Notiz<textarea name="note">${esc(e.note || '')}</textarea></label>
+        <label class="check" style="margin-top:8px"><input type="checkbox" name="combat" ${R.featureInCombat(e, R.featureDef(e.key)) ? 'checked' : ''}> Im Kampf-Tab zeigen</label>`);
     }
     return A['feat-edit-custom'](d);
   },
   'feat-edit-custom': (d) => editEntry('features', d.id, 'Merkmal', () => ({ id: store.uid(), name: '', source: '', text: '' }), (f) => `
     <div class="form">${field('name', 'Name', f.name)}${field('source', 'Herkunft (Klasse, Spezies, Talent …)', f.source || '')}
-    <label class="f wide">Beschreibung<textarea name="text" class="tall">${esc(f.text || '')}</textarea></label></div>`),
+    <label class="f wide">Beschreibung<textarea name="text" class="tall">${esc(f.text || '')}</textarea></label>
+    <label class="check"><input type="checkbox" name="combat" ${R.featureInCombat(f, null) ? 'checked' : ''}> Im Kampf-Tab zeigen</label></div>`),
 
   // Inventar
   'eq-slot': (d) => openSlot(d.slot),
+  'cs-dice': (d) => rollAndShow(spellOf(cur().spells.find((x) => x.id === d.id))?.name || 'Zauber', d.x),
+  potion: (d) => {
+    const i = cur().inventory.find((x) => x.id === d.id);
+    if (!i) return;
+    const dice = potionDice(i);
+    const res = dice ? rollAndShow(`${i.name} getrunken`, dice) : null;
+    edit((c) => {
+      const it = c.inventory.find((x) => x.id === d.id);
+      it.qty = Math.max(0, (Number(it.qty) || 0) - 1);
+      if (res) R.applyHealing(c, res.total);
+    });
+    if (!dice) note(`${i.name} getrunken`, 'Wirkung bitte von Hand eintragen');
+  },
   'item-qty': (d) => edit((c) => {
     const i = c.inventory.find((x) => x.id === d.id);
     i.qty = Math.max(0, (Number(i.qty) || 0) + Number(d.d));
@@ -904,7 +1031,7 @@ const A = {
       <label class="check"><input type="checkbox" name="equipped" ${i.equipped ? 'checked' : ''}> Angelegt / in der Hand</label>
       <label class="f">Platz<select name="slot">
         <option value="" ${!i.slot ? 'selected' : ''}>Automatisch (${guessLabel(i)})</option>
-        ${R.EQUIP_SLOTS.map(([k, n]) => `<option value="${k}" ${i.slot === k ? 'selected' : ''}>${n}</option>`).join('')}
+        ${R.ALL_SLOTS.map(([k, n]) => `<option value="${k}" ${i.slot === k ? 'selected' : ''}>${n}</option>`).join('')}
         <option value="none" ${i.slot === 'none' ? 'selected' : ''}>Kein fester Platz</option>
       </select></label>
       <label class="check"><input type="checkbox" name="attune" ${i.attune ? 'checked' : ''}> Erfordert Einstimmung</label>
@@ -993,7 +1120,7 @@ function editEntry(listKey, id, title, create, formHtml, after) {
 // ---------- Ausrüstungsplatz ----------
 function guessLabel(i) {
   const g = R.guessSlot(cur(), i);
-  return g === 'hand' ? 'Hand' : g === 'ring' ? 'Ring' : SLOT_NAME[g] || 'keiner';
+  return g === 'hand' ? 'Hand' : g === 'ring' ? 'Ring' : SLOT_NAME[g] || 'Zusatzplatz';
 }
 // Nimmt die Gegenstände von Platz k herunter. Wer zugleich auf einem anderen Platz liegt
 // (z. B. zwei Dolche in beiden Händen), behält nur diesen anderen Platz.
@@ -1010,6 +1137,7 @@ function vacate(ch, k, keepId) {
 function openSlot(k) {
   const fits = (c, i) => {
     const g = R.guessSlot(c, i);
+    if (k.startsWith('extra')) return !!i.equipped && !g && !R.EXTRA_SLOTS.some(([x]) => x === i.slot);
     return g === k || (g === 'ring' && k.startsWith('ring')) || (g === 'hand' && (k === 'main' || k === 'off'));
   };
   const view = () => {
@@ -1101,6 +1229,7 @@ function openSpell(entryId) {
       <div class="form">
         ${s.level > 0 ? `<label class="check"><input type="checkbox" data-act-change="sp-prep" ${e.prepared ? 'checked' : ''}> Vorbereitet</label>
         <label class="check"><input type="checkbox" data-act-change="sp-always" ${e.always ? 'checked' : ''}> Immer vorbereitet</label>` : ''}
+        <label class="check"><input type="checkbox" data-act-change="sp-combat" ${(typeof e.combat === 'boolean' ? e.combat : R.spellCombat(s).auto) ? 'checked' : ''}> Im Kampf-Tab zeigen</label>
         <label class="f">Herkunft (z. B. Barde, Feenberührt)<input data-act-change="sp-source" value="${esc(e.source || '')}"></label>
         <label class="f">Kostenlos pro langer Rast (leer = nie)<input type="number" inputmode="numeric" data-act-change="sp-freemax" value="${e.free?.max ?? ''}"></label>
         <label class="f wide">Eigene Notiz<textarea data-act-change="sp-note">${esc(e.note || '')}</textarea></label>
@@ -1128,6 +1257,7 @@ function openSpell(entryId) {
     'sp-dice': (d) => rollAndShow(spellOf(cur().spells.find((x) => x.id === entryId)).name, d.x),
     'sp-prep': (d, el) => withEntry((e) => { e.prepared = el.checked; }),
     'sp-always': (d, el) => withEntry((e) => { e.always = el.checked; }),
+    'sp-combat': (d, el) => withEntry((e) => { e.combat = el.checked; }),
     'sp-source': (d, el) => withEntry((e) => { e.source = el.value.trim(); }),
     'sp-freemax': (d, el) => withEntry((e) => { const n = Number(el.value); e.free = n > 0 ? { max: n, used: Math.min(n, e.free?.used || 0), reset: 'long' } : null; }),
     'sp-note': (d, el) => withEntry((e) => { e.note = el.value; }),
