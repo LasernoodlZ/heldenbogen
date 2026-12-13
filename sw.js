@@ -1,8 +1,9 @@
 // Offline-Betrieb: App-Dateien und Regeldaten werden zwischengespeichert.
 // Bei jeder Veröffentlichung VERSION erhöhen, damit Geräte die neue Fassung laden.
-const VERSION = 'heldenbogen-7';
+const VERSION = 'heldenbogen-8';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'manifest.webmanifest',
+  'fonts/cormorant-garamond-latin-wght-normal.woff2', 'fonts/source-sans-3-latin-wght-normal.woff2',
   'js/app.js', 'js/rules.js', 'js/store.js', 'js/sync.js', 'js/character.js', 'js/firebase-config.js',
   'data/rules.json', 'data/spells.json', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];

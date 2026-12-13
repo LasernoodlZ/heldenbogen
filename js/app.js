@@ -274,7 +274,7 @@ function renderOverview(c) {
 
 function renderDeathSaves(c) {
   const d = c.deathSaves || { success: 0, failure: 0 };
-  const pips = (n, kind) => Array.from({ length: 3 }, (_, i) => `<button class="pip ${i < n ? '' : 'used'}" style="${kind === 'failure' ? 'border-color:var(--red);' + (i < n ? 'background:var(--red)' : '') : 'border-color:var(--green);' + (i < n ? 'background:var(--green)' : '')}" data-act="death" data-kind="${kind}" data-n="${i + 1}"></button>`).join('');
+  const pips = (n, kind) => Array.from({ length: 3 }, (_, i) => `<button class="pip ${kind === 'failure' ? 'fail' : 'ok'} ${i < n ? '' : 'used'}" data-act="death" data-kind="${kind}" data-n="${i + 1}"></button>`).join('');
   return `<div class="hr"></div><div class="spread"><b>Todesrettungswürfe</b><button class="btn sm" data-act="roll-death">Würfeln</button></div>
     <div class="row" style="margin-top:8px"><span class="small muted" style="width:90px">Erfolge</span>${pips(d.success, 'success')}</div>
     <div class="row" style="margin-top:6px"><span class="small muted" style="width:90px">Fehlschläge</span>${pips(d.failure, 'failure')}</div>`;
@@ -289,7 +289,7 @@ function renderResourcesCard(c, compact = false) {
     ${list.map((r) => `<div class="li">
       <div class="name"><div class="t">${esc(r.name)} ${r.die ? `<span class="tag gold">${esc(r.die)}</span>` : ''}</div>
         <div class="d">${R.RESETS[r.reset] || ''}${r.note ? ` · ${esc(r.note)}` : ''}</div></div>
-      <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip" data-act="res-pip" data-id="${r.id}" data-i="${i}" ${i < r.max - r.used ? '' : 'data-used="1"'} style="${i < r.max - r.used ? '' : 'background:transparent;border-color:var(--line)'}"></button>`).join('')}</div>
+      <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip ${i < r.max - r.used ? '' : 'used'}" data-act="res-pip" data-id="${r.id}" data-i="${i}" ${i < r.max - r.used ? '' : 'data-used="1"'}></button>`).join('')}</div>
       ${r.die ? `<button class="btn sm" data-act="res-roll" data-id="${r.id}">${esc(r.die)}</button>` : ''}
       ${compact ? '' : `<button class="btn sm ghost" data-act="res-edit" data-id="${r.id}">✎</button>`}
     </div>`).join('') || '<div class="muted small">Keine Ressourcen</div>'}
@@ -317,8 +317,8 @@ function combatSpellRow(c, { e, s, k }, prefix = '') {
   return `<div class="li">
     <button class="name" style="background:none;border:0;text-align:left;padding:0" data-act="spell-open" data-id="${e.id}">
       <div class="t">✦ ${esc(s.name)} ${hit} ${free}</div><div class="d">${esc(meta)}</div></button>
-    ${dice ? `<button class="btn ${k.heal ? 'green' : ''}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}">${esc(dice)}</button>` : ''}
-    <button class="btn sm ghost" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>
+    <div class="acts">${dice ? `<button class="btn ${k.heal ? 'green' : ''}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}">${esc(dice)}</button>` : ''}
+    <button class="btn sm ghost" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button></div>
   </div>`;
 }
 
@@ -344,8 +344,8 @@ function renderCombat(c) {
     <section class="card">
       <div class="spread">
         <div style="flex:1;min-width:180px">
-          <div style="font:600 34px var(--serif)">${c.hp.current}<small class="muted" style="font-size:18px"> / ${c.hp.max} TP</small>
-            ${c.hp.temp ? `<span class="temp" style="font-size:18px">+${c.hp.temp} temp.</span>` : ''}</div>
+          <div class="hpnum">${c.hp.current}<small> / ${c.hp.max} TP</small>
+            ${c.hp.temp ? `<span class="temp">+${c.hp.temp} temp.</span>` : ''}</div>
           <div class="bar"><i class="${hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : ''}" style="width:${hpPct}%"></i></div>
         </div>
         <div class="row">
@@ -357,7 +357,7 @@ function renderCombat(c) {
       <div class="stats" style="margin-top:12px">
         <div class="stat"><div class="lbl">RK</div><div class="val">${R.armorClass(c)}</div></div>
         <button class="stat" data-act="roll-init"><div class="lbl">Initiative</div><div class="val">${R.fmt(R.initiative(c))}</div></button>
-        <div class="stat"><div class="lbl">Bewegung</div><div class="val" style="font-size:20px">${esc(c.speed || '9 m')}</div></div>
+        <div class="stat"><div class="lbl">Bewegung</div><div class="val">${esc(c.speed || '9 m')}</div></div>
         ${ab ? `<div class="stat"><div class="lbl">Zauber-SG</div><div class="val">${R.spellSaveDC(c)}</div></div>
         <button class="stat" data-act="roll-spellatk"><div class="lbl">Zauberangriff</div><div class="val">${R.fmt(R.spellAttack(c))}</div></button>` : ''}
         <button class="stat ${c.heroicInspiration ? 'on' : ''}" data-act="toggle-heroic"><div class="lbl">Held. Inspiration</div><div class="val">${c.heroicInspiration ? '★' : '☆'}</div></button>
@@ -378,10 +378,10 @@ function renderCombat(c) {
         <div class="list">
         ${attacks.map((a) => `<div class="li">
           <div class="name"><div class="t">${esc(a.name)}</div><div class="d">${esc([a.type, a.range, a.notes].filter(Boolean).join(' · '))}</div></div>
-          <button class="btn" data-act="atk-roll" data-id="${a.id}">${R.fmt(R.attackBonus(c, a))}</button>
+          <div class="acts"><button class="btn" data-act="atk-roll" data-id="${a.id}">${R.fmt(R.attackBonus(c, a))}</button>
           <button class="btn" data-act="atk-dmg" data-id="${a.id}">${esc(R.attackDamage(c, a) || '–')}</button>
           <button class="btn sm ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" title="Kritischer Treffer">Krit</button>
-          <button class="btn sm ghost" data-act="atk-edit" data-id="${a.id}">✎</button>
+          <button class="btn sm ghost" data-act="atk-edit" data-id="${a.id}" aria-label="Bearbeiten"><span class="hb-icon hb-icon--edit" aria-hidden="true"></span></button></div>
         </div>`).join('')}
         ${attackSpells.map((x) => combatSpellRow(c, x)).join('')}
         ${!attacks.length && !attackSpells.length ? '<div class="muted small">Noch keine Angriffe</div>' : ''}
@@ -392,6 +392,7 @@ function renderCombat(c) {
 
       ${renderQuickFeatures(c, quickSpells)}
 
+      <div class="combat-side">
       <section class="card">
         <h2>Rettungswürfe</h2>
         <div class="saves">${R.ABILITIES.map((a) => {
@@ -416,11 +417,12 @@ function renderCombat(c) {
           <div class="pips">${pipsHtml(pact.slots, pact.slots - (c.spellcasting?.pactUsed || 0), { sq: true, data: (i) => `data-act="pact" data-i="${i}"` })}</div></div>` : ''}
         ${(c.resources || []).map((r) => R.resourceInfo(c, r)).map((r) => `<div class="li">
           <div class="name"><div class="t">${esc(r.name)} ${r.die ? `<span class="tag gold">${esc(r.die)}</span>` : ''}</div><div class="d">${R.RESETS[r.reset] || ''}</div></div>
-          <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip" data-act="res-pip" data-id="${r.id}" data-i="${i}" ${i < r.max - r.used ? '' : 'data-used="1"'} style="${i < r.max - r.used ? '' : 'background:transparent;border-color:var(--line)'}"></button>`).join('')}</div></div>`).join('')}
+          <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip ${i < r.max - r.used ? '' : 'used'}" data-act="res-pip" data-id="${r.id}" data-i="${i}"></button>`).join('')}</div></div>`).join('')}
         ${charged.map((i) => `<div class="li"><div class="name"><div class="t">${esc(i.name)}</div><div class="d">${esc(i.notes || '')}</div></div>
           <div class="pips">${pipsHtml(i.charges.max, i.charges.max - i.charges.used, { data: (k) => `data-act="item-charge" data-id="${i.id}" data-i="${k}"` })}</div></div>`).join('')}
         </div>
       </section>
+      </div>
     </div>
 
     <details class="card ref"><summary><h2 style="display:inline">Was kann ich in meinem Zug tun?</h2></summary>

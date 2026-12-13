@@ -3,6 +3,9 @@
  * Optionale lokale Fonts: Cormorant Garamond + Source Sans 3 (SIL OFL 1.1).
  * System-Fallbacks funktionieren sofort. Siehe Übergabe.md für @font-face.
  */
+/* Lokale Schriften (SIL OFL 1.1, Lizenztexte in fonts/) */
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --bg: #151210;
   --ambient: #211b17;
@@ -579,3 +582,43 @@ input[type=checkbox] { flex: 0 0 auto; }
 .hb-icon--heart { --hb-glyph: var(--icon-heart); --hb-explicit: var(--icon-heart); }
 .hb-icon--coin { --hb-glyph: var(--icon-coin); --hb-explicit: var(--icon-coin); }
 .tabbar button .ico.hb-icon { --hb-glyph: var(--hb-explicit); }
+
+/* ---------- Feinschliff: Proportionen ---------- */
+/* Kopfzeile und Inhalt auf dieselbe Breite ausrichten */
+@media (min-width: 1212px) {
+  .topbar { padding-left: calc((100% - 1180px) / 2 + var(--s-16)); padding-right: calc((100% - 1180px) / 2 + var(--s-16)); }
+}
+/* Cormorant hat kleine Mittellängen: Überschriften etwas größer, Ziffern bleiben in der Sans */
+.topbar h1 { font-size: 27px; font-weight: 700; letter-spacing: .005em; }
+.card h2 { font-size: 22px; font-weight: 700; }
+.sheet h3 { font-size: 30px; font-weight: 700; }
+.menu-group, .doll-extra .eq-head { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.hpnum { font: 700 46px/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.hpnum small { font-size: 20px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.hpnum .temp { font-size: 20px; font-weight: 600; margin-left: var(--s-6); }
+.stat .val { line-height: 1.1; }
+/* Kampfzeilen: Knöpfe bleiben als Gruppe zusammen und rutschen gemeinsam unter den Namen */
+.li > .acts { display: flex; align-items: center; gap: var(--s-6); flex: none; margin-left: auto; }
+.combat-grid .li { flex-wrap: wrap; row-gap: var(--s-6); }
+.combat-grid .li > .name { flex: 1 1 180px; }
+.combat-grid .li .d { -webkit-line-clamp: 2; }
+.acts .btn.sm.ghost { padding-left: var(--s-8); padding-right: var(--s-8); }
+/* Rettungswürfe + Vorräte bilden auf breiten Bildschirmen eine schmale Seitenspalte */
+.combat-side { display: contents; }
+@media (min-width: 1100px) {
+  .combat-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); }
+  .combat-side { display: grid; gap: var(--s-14); align-content: start; min-width: 0; }
+  .combat-side .saves { grid-template-columns: repeat(2, 1fr); }
+}
+/* Todesrettungswürfe */
+.pip.ok::before { border-color: var(--green-line); background: var(--green); }
+.pip.fail::before { border-color: var(--red-line); background: var(--red); }
+.pip.ok.used::before, .pip.fail.used::before { background: var(--recess); }
+/* Tab-Fokus nur bei Tastatur, nicht nach dem Antippen sichtbar */
+.tabbar button:focus:not(:focus-visible) { outline: none; }
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 22px; }
+  .hpnum { font-size: 40px; }
+}
+.stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-2); }
+.card h2 .muted, .card h2 .small, .card h2 small { font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: 0; }
