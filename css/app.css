@@ -285,3 +285,21 @@ button.who:not([disabled]):active { background: var(--panel-2); }
 button.who .back { font: 400 30px/1 var(--serif); color: var(--gold); margin-right: -4px; }
 .menubtn { position: relative; font-size: 20px; }
 .menubtn .syncdot { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; box-shadow: 0 0 0 2px var(--panel-2); }
+
+/* ---------- Menü ---------- */
+.menu-group { margin: 18px 4px 6px; font: 600 11px var(--serif); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.menu { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.menu-item {
+  width: 100%; display: flex; align-items: center; gap: 14px; padding: 12px 14px; min-height: 60px;
+  background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; color: inherit;
+}
+.menu-item:last-child { border-bottom: 0; }
+.menu-item:active { background: var(--gold-soft); }
+.mi-ico {
+  flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+  background: var(--gold-soft); color: var(--gold); font-size: 17px;
+}
+.mi-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mi-t { font-weight: 600; }
+.mi-d { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.mi-go { flex: none; color: var(--muted); font-size: 22px; line-height: 1; }

@@ -1476,6 +1476,8 @@ function newCharWizard() {
 }
 
 // ---------- Menü ----------
+const menuItem = (act, ico, title, desc) => `<button class="menu-item" data-act="${act}"><span class="mi-ico">${ico}</span>
+  <span class="mi-txt"><span class="mi-t">${title}</span>${desc ? `<span class="mi-d">${esc(desc)}</span>` : ''}</span><span class="mi-go">›</span></button>`;
 function openMenu() {
   openModal(() => {
     const u = sync.currentUser();
@@ -1488,15 +1490,20 @@ function openMenu() {
         ${ui.syncDetail ? `<div class="muted small" style="margin-top:6px">${esc(ui.syncDetail)}</div>` : ''}
         <div class="row" style="margin-top:10px">${u ? '<button class="btn" data-act="m-signout">Abmelden</button>' : '<button class="btn gold" data-act="m-signin">Mit Google anmelden</button>'}</div>
       </section>
-      <div class="list" style="margin-top:12px">
-        ${c && ui.view !== 'list' ? `<button class="li" data-act="m-edit"><span class="name"><span class="t">Grundwerte bearbeiten</span><span class="d">Attribute, Fertigkeiten, Klassen, RK, TP …</span></span></button>
-        <button class="li" data-act="m-levelup"><span class="name"><span class="t">Stufenaufstieg</span></span></button>` : ''}
-        <button class="li" data-act="m-chars"><span class="name"><span class="t">Charaktere wechseln</span></span></button>
-        <button class="li" data-act="m-export"><span class="name"><span class="t">Sicherung herunterladen</span><span class="d">Alle Charaktere und eigenen Einträge als Datei</span></span></button>
-        <button class="li" data-act="m-import"><span class="name"><span class="t">Datei laden</span><span class="d">Sicherung oder Charakterdatei</span></span></button>
-        <button class="li" data-act="m-library"><span class="name"><span class="t">Eigene Zauber</span><span class="d">${store.libraryEntries('spell').length} Einträge, nur in deinem Konto</span></span></button>
-        <button class="li" data-act="m-about"><span class="name"><span class="t">Über Heldenbogen</span><span class="d">Regeln und Lizenz</span></span></button>
-      </div>`;
+      ${c && ui.view !== 'list' ? `<div class="menu-group">Charakter</div>
+      <div class="menu">
+        ${menuItem('m-edit', '✎', 'Grundwerte bearbeiten', 'Attribute, Fertigkeiten, Klassen, RK, TP …')}
+        ${menuItem('m-levelup', '⬆', 'Stufenaufstieg', R.totalLevel(c) < 20 && c.xp >= R.xpForLevel(R.totalLevel(c) + 1) ? `Bereit für Stufe ${R.totalLevel(c) + 1}` : 'TP, Zauberplätze und neue Merkmale')}
+        ${menuItem('m-chars', '⇄', 'Charaktere wechseln', 'Zur Auswahl aller Charaktere')}
+      </div>` : `<div class="menu" style="margin-top:12px">${menuItem('m-chars', '⇄', 'Charakterauswahl', 'Alle Charaktere')}</div>`}
+      <div class="menu-group">Daten</div>
+      <div class="menu">
+        ${menuItem('m-export', '⤓', 'Sicherung herunterladen', 'Alle Charaktere und eigenen Einträge als Datei')}
+        ${menuItem('m-import', '⤒', 'Datei laden', 'Sicherung oder Charakterdatei')}
+        ${menuItem('m-library', '✦', 'Eigene Zauber', `${store.libraryEntries('spell').length} Einträge, nur in deinem Konto`)}
+      </div>
+      <div class="menu-group">Info</div>
+      <div class="menu">${menuItem('m-about', 'ℹ', 'Über Heldenbogen', 'Regeln und Lizenz')}</div>`;
   }, {
     'm-signin': async () => { try { await sync.signIn(); closeModal(); } catch (e) { note('Anmeldung fehlgeschlagen', e.message); } },
     'm-signout': async () => { await sync.signOut(); renderModal(); },
