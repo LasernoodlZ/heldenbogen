@@ -444,13 +444,20 @@ function renderQuickFeatures(c, quickSpells = []) {
   const potions = (c.inventory || []).filter(isPotion);
   if (!list.length && !quickSpells.length && !potions.length) return '';
   return `<section class="card"><h2>Bonusaktionen &amp; Reaktionen</h2><div class="list quick">
-    ${list.map((v) => `<div class="li"><div class="name"><div class="t">${esc(v.name)}</div>
-      <div class="d">${esc([v.def.action, v.def.range].filter(Boolean).join(' · '))}</div></div>
-      <div class="row">${featureUseButton(c, v.def, v.f.id)}</div></div>`).join('')}
+    ${list.map((v) => {
+      const res = R.linkedResource(c, v.def.uses);
+      const left = res ? res.info.max - res.info.used : 0;
+      const verb = { grant: 'Vergeben', subtract: 'Einsetzen', 'add-refund': 'Einsetzen' }[v.def.mode] || 'Einsetzen';
+      const sign = { subtract: '−', 'add-refund': '+' }[v.def.mode] || '';
+      return `<div class="li"><div class="name"><div class="t">${esc(v.name)}
+        ${res ? `<span class="tag ${left ? 'gold' : ''}" title="${esc(res.info.name)}">${left}/${res.info.max}</span>` : ''}</div>
+        <div class="d">${esc([v.def.action, v.def.range, res?.info.die ? `${sign}${res.info.die}` : ''].filter(Boolean).join(' · '))}</div></div>
+        <div class="acts">${res ? `<button class="btn" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small">Ressource fehlt</span>'}</div></div>`;
+    }).join('')}
     ${quickSpells.map((x) => combatSpellRow(c, x, x.k.timing)).join('')}
     ${potions.map((i) => `<div class="li"><div class="name"><div class="t">🧪 ${esc(i.name)} <span class="muted">×${i.qty}</span></div>
       <div class="d">Bonusaktion${potionDice(i) ? ` · ${esc(potionDice(i))} TP` : ''}</div></div>
-      <button class="btn sm green" data-act="potion" data-id="${i.id}">Trinken</button></div>`).join('')}
+      <div class="acts"><button class="btn green" data-act="potion" data-id="${i.id}">Trinken</button></div></div>`).join('')}
   </div></section>`;
 }
 
