@@ -100,13 +100,16 @@ function render() {
     uebersicht: renderOverview, kampf: renderCombat, zauber: renderSpells,
     merkmale: renderFeatures, inventar: renderInventory, notizen: renderNotes,
   }[ui.tab] || renderOverview)(c);
+  const combat = ui.view !== 'edit' && ui.tab === 'kampf';
+  const focusKey = combat ? mwFocusKey(document.activeElement) : null;
   $app.innerHTML = `
-    <div class="shell">
-      ${renderTop(c)}
-      <main class="content">${body}</main>
+    <div class="shell ${combat ? `mw-shell ${ui.mwCompact && phoneMQ.matches ? 'compact' : ''} ${ui.mwKw ? 'kw-open' : ''}` : ''}">
+      ${combat ? body : `${renderTop(c)}
+      <main class="content">${body}</main>`}
       ${ui.view === 'edit' ? '' : `<nav class="tabbar">${TABS.map(([id, ico, name]) => `<button class="${ui.tab === id ? 'on' : ''}" data-act="tab" data-id="${id}"><span class="ico hb-icon hb-icon--${ico}" aria-hidden="true"></span>${name}</button>`).join('')}</nav>`}
     </div>`;
   window.scrollTo(0, scroll);
+  if (combat) { mwLayout(); mwRestoreFocus(focusKey); }
   renderSyncDot();
   if (modalState) renderModal();
 }
@@ -307,159 +310,281 @@ function combatSpells(c) {
 const isPotion = (i) => /trank|elixier/i.test(i.name || '') && (Number(i.qty) || 0) > 0;
 const potionDice = (i) => (`${i.notes || ''} ${i.text || ''}`.match(/\d+W\d+(?:\s*[+−-]\s*\d+)?/) || [''])[0].replace(/\s+/g, '').replace('−', '-');
 
-// Eine Zauberzeile: Antippen öffnet den Zauber, der Würfelknopf würfelt direkt
-function combatSpellRow(c, { e, s, k }, prefix = '') {
+// ---------- Kampf-Tab „Wächterleiste“ ----------
+// Aufbau: feste Charakterleiste (Querformat) bzw. Kopfband (Hochformat/Handy) + ein Scrollbereich mit Sprungleiste.
+const ico = (k, cls = '') => `<span class="hb-icon hb-icon--${k} ${cls}" aria-hidden="true"></span>`;
+// Zeilensymbol nach Art der Aktion (aus Regeldaten bzw. Rechenergebnis, nicht aus Namen)
+const spellIcon = (k) => (k.heal ? 'heal' : k.attack ? 'spell' : k.save ? 'wave' : 'arcane');
+const FEATURE_ICON = { 'barde:bardische-inspiration': 'lute', 'schule-des-wissens:schneidende-worte': 'quill' };
+
+const mwRow = (icon, title, desc, ops, opts = {}) => `<div class="mw-row">
+  <span class="mw-glyph">${ico(icon)}</span>
+  ${opts.open ? `<button class="mw-nm" data-act="${opts.open.act}" data-id="${opts.open.id}">` : '<div class="mw-nm">'}<span class="t">${title}</span><span class="d">${esc(desc)}</span>${opts.open ? '</button>' : '</div>'}
+  <div class="mw-ops">${ops}</div></div>`;
+
+function mwSpellRow(c, { e, s, k }, prefix = '') {
   const dice = spellDice(c, s, s.level);
-  const hit = k.attack ? `<span class="tag gold">${R.fmt(R.spellAttack(c) ?? 0)}</span>`
-    : k.save ? `<span class="tag gold">${R.SAVE_ABBR[k.save] || k.save}-Rettung SG ${R.spellSaveDC(c)}</span>` : '';
-  const meta = [prefix, s.level === 0 ? 'Zaubertrick' : `${s.level}. Grad`, s.range, s.concentration ? 'Konz.' : ''].filter(Boolean).join(' · ');
-  const free = e.free ? `<span class="tag ${e.free.used < e.free.max ? 'gold' : ''}">frei ${e.free.max - e.free.used}/${e.free.max}</span>` : '';
-  return `<div class="li">
-    <button class="name" style="background:none;border:0;text-align:left;padding:0" data-act="spell-open" data-id="${e.id}">
-      <div class="t">✦ ${esc(s.name)} ${hit} ${free}</div><div class="d">${esc(meta)}</div></button>
-    <div class="acts">${dice ? `<button class="btn ${k.heal ? 'green' : ''}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}">${esc(dice)}</button>` : ''}
-    <button class="btn sm ghost" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button></div>
-  </div>`;
+  const hit = k.attack ? `<span class="mw-sv">${R.fmt(R.spellAttack(c) ?? 0)}</span>`
+    : k.save ? `<span class="mw-sv">${R.SAVE_ABBR[k.save] || k.save}-Rettung SG ${R.spellSaveDC(c)}</span>` : '';
+  const free = e.free ? ` <span class="mw-res ${e.free.used < e.free.max ? '' : 'out'}">frei ${e.free.max - e.free.used}/${e.free.max}</span>` : '';
+  const meta = [prefix, s.level === 0 ? 'Zaubertrick' : `${s.level}. Grad`, s.range, s.concentration ? 'Konzentration' : ''].filter(Boolean).join(' · ');
+  const ops = `${dice ? `<button class="btn ${k.heal ? 'green' : 'red'}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}" aria-label="${k.heal ? 'Heilung' : 'Schaden'} ${esc(s.name)}: ${esc(dice)}">${esc(dice)}</button>` : ''}
+    <button class="btn mw-alt" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>`;
+  return mwRow(spellIcon(k), `${esc(s.name)}${free}${hit ? ` ${hit}` : ''}`, meta, ops, { open: { act: 'spell-open', id: e.id } });
+}
+// Zeitpunkt eines Angriffs (optionales Feld attacks[].timing; fehlt es oder ist es unbekannt, gilt „action“)
+const ATTACK_TIMING = { action: 'Aktion', bonus: 'Bonusaktion', reaction: 'Reaktion' };
+const attackTiming = (a) => (ATTACK_TIMING[a.timing] ? a.timing : 'action');
+function mwAttackRow(c, a) {
+  const dmg = R.attackDamage(c, a) || '–';
+  const t = attackTiming(a);
+  return mwRow('weapon', esc(a.name), [t !== 'action' ? ATTACK_TIMING[t] : '', a.range, a.notes].filter(Boolean).join(' · '), `
+    <button class="btn mw-roll" data-act="atk-roll" data-id="${a.id}" aria-label="Trefferwurf ${esc(a.name)}: ${R.fmt(R.attackBonus(c, a))}">${R.fmt(R.attackBonus(c, a))}</button>
+    <button class="btn red" data-act="atk-dmg" data-id="${a.id}" aria-label="Schaden ${esc(a.name)}: ${esc(dmg)}">${esc(dmg)}</button>
+    <button class="btn ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" aria-label="Kritischer Schaden ${esc(a.name)}">Krit</button>
+    <button class="btn icon ghost" data-act="atk-edit" data-id="${a.id}" aria-label="${esc(a.name)} bearbeiten">${ico('edit')}</button>`);
+}
+function mwFeatureRow(c, v) {
+  const res = R.linkedResource(c, v.def.uses);
+  const left = res ? res.info.max - res.info.used : 0;
+  const verb = { grant: 'Vergeben', subtract: 'Einsetzen', 'add-refund': 'Einsetzen' }[v.def.mode] || 'Einsetzen';
+  const sign = { subtract: '−', 'add-refund': '+' }[v.def.mode] || '';
+  const tag = res ? ` <span class="mw-res ${left ? '' : 'out'}" title="${esc(res.info.name)}">${left}/${res.info.max}${res.info.die ? ` · ${esc(res.info.die)}` : ''}</span>` : '';
+  return mwRow(FEATURE_ICON[v.def.key] || 'features', `${esc(v.name)}${tag}`,
+    [v.def.action, v.def.range, res?.info.die && sign ? `${sign}${res.info.die} auf einen Wurf` : ''].filter(Boolean).join(' · '),
+    res ? `<button class="btn mw-alt" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small">Ressource fehlt</span>');
+}
+const mwPotionRow = (i) => mwRow('potion', `${esc(i.name)} <span class="mw-res">×${i.qty}</span>`,
+  `Bonusaktion${potionDice(i) ? ` · ${potionDice(i)} TP` : ''}`, `<button class="btn mw-alt" data-act="potion" data-id="${i.id}">Trinken</button>`);
+
+const mwSection = (id, title, rows, extra = '') => `<section class="mw-sec" id="mw-${id}" data-jump="${id}">
+  <h3 class="mw-gt" tabindex="-1">${moonGlyph()}<span>${title}</span>${extra}</h3>${rows}</section>`;
+const moonGlyph = () => '<svg class="mw-mg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z" fill="currentColor"/></svg>';
+
+function mwSaves(c, cls) {
+  return `<div class="mw-saves ${cls}">
+    <div class="mw-conds"><button class="btn mw-alt" data-act="conditions">${ico('conditions')} Zustände</button>
+      ${(c.conditions || []).map((x) => `<span class="tag red">${esc(x)}</span>`).join('')}${c.exhaustion ? `<span class="tag red">Erschöpfung ${c.exhaustion}</span>` : ''}
+      ${!(c.conditions || []).length && !c.exhaustion ? '<span class="muted small">keine</span>' : ''}</div>
+    ${c.concentration ? `<div class="mw-conc"><span>Konzentration: <b>${esc(c.concentration)}</b></span><button class="btn mw-alt" data-act="roll-conc">Rettungswurf</button><button class="btn ghost" data-act="end-conc">Beenden</button></div>` : ''}
+    <div class="mw-svrow" role="group" aria-label="Rettungswürfe">${R.ABILITIES.map((a) => {
+      const prof = (c.saves || []).includes(a.id);
+      const v = R.fmt(R.saveBonus(c, a.id));
+      return `<button class="mw-svt ${prof ? 'prof' : ''}" data-act="roll-save" data-id="${a.id}" aria-label="Rettungswurf ${a.short} ${v}${prof ? ', geübt' : ''}"><span>${a.short}</span><b>${v}</b></button>`;
+    }).join('')}</div></div>`;
 }
 
-const pipsHtml = (max, left, attrs) => Array.from({ length: max }, (_, i) => `<button class="pip ${attrs.sq ? 'sq' : ''} ${i < left ? '' : 'used'}" ${attrs.data(i)}></button>`).join('');
+function mwStores(c) {
+  const cols = [];
+  const dots = (n, left, sq, attrs, label) => Array.from({ length: n }, (_, i) =>
+    `<button class="mw-dot ${sq ? 'sq' : ''} ${i < left ? '' : 'used'}" ${attrs(i)} aria-label="${label}: Punkt ${i + 1} von ${n}, ${i < left ? 'verfügbar' : 'verbraucht'}"></button>`).join('');
+  for (const g of [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => R.slotMax(c, g) > 0)) {
+    const max = R.slotMax(c, g); const used = Math.min(max, c.spellcasting?.used?.[g] || 0);
+    cols.push([`${g}. Grad`, `${max - used}/${max}`, dots(max, max - used, true, (i) => `data-act="slot" data-g="${g}" data-i="${i}"`, `Zauberplatz ${g}. Grad`)]);
+  }
+  const pact = R.pactSlots(c);
+  if (pact) { const left = pact.slots - (c.spellcasting?.pactUsed || 0); cols.push([`Pakt (${pact.slotLevel}.)`, `${left}/${pact.slots}`, dots(pact.slots, left, true, (i) => `data-act="pact" data-i="${i}"`, 'Paktmagie')]); }
+  for (const r of (c.resources || []).map((x) => R.resourceInfo(c, x))) {
+    cols.push([esc(r.name), `${r.max - r.used}/${r.max}`, dots(r.max, r.max - r.used, false, (i) => `data-act="res-pip" data-id="${r.id}" data-i="${i}"`, esc(r.name))]);
+  }
+  for (const i of (c.inventory || []).filter((x) => x.charges && (Number(x.qty) || 0) > 0)) {
+    const left = i.charges.max - i.charges.used;
+    cols.push([esc(i.name), `${left}/${i.charges.max}`, dots(i.charges.max, left, false, (k) => `data-act="item-charge" data-id="${i.id}" data-i="${k}"`, esc(i.name))]);
+  }
+  if (!cols.length) return '';
+  return `<div class="mw-stores" role="group" aria-label="Vorräte">${cols.map(([t, n, d]) => `<div class="mw-stc">
+    <div class="mw-sch"><span class="t">${t}</span><span class="n">${n}</span></div><div class="mw-dots">${d}</div></div>`).join('')}</div>`;
+}
 
 function renderCombat(c) {
   const ab = R.spellAbility(c);
   const hpPct = c.hp.max ? Math.max(0, Math.min(100, (c.hp.current / c.hp.max) * 100)) : 0;
+  const hpCls = hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : '';
   const spells = combatSpells(c);
-  const quick = (x) => x.k.timing === 'Bonusaktion' || x.k.timing === 'Reaktion';
-  const actionSpells = spells.filter((x) => !quick(x));
+  const actionSpells = spells.filter((x) => x.k.timing !== 'Bonusaktion' && x.k.timing !== 'Reaktion');
   const attackSpells = actionSpells.filter((x) => x.k.damage || x.k.attack);
   const otherSpells = actionSpells.filter((x) => !(x.k.damage || x.k.attack));
-  const quickSpells = spells.filter(quick);
-  const slots = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((g) => R.slotMax(c, g) > 0);
-  const pact = R.pactSlots(c);
-  const charged = (c.inventory || []).filter((i) => i.charges && (Number(i.qty) || 0) > 0);
+  const usable = (c.features || []).map((f) => featureView(c, f)).filter((v) => v.def?.uses && v.active);
+  const potions = (c.inventory || []).filter(isPotion);
   const feats = (c.features || []).map((f) => featureView(c, f))
     .filter((v) => (v.def ? v.active : true) && !v.def?.uses && R.featureInCombat(v.f, v.def));
-  const attacks = c.attacks || [];
+  const attacks = (c.attacks || []).filter((a) => attackTiming(a) === 'action');
+  const bonusAttacks = (c.attacks || []).filter((a) => attackTiming(a) === 'bonus');
+  const reaktAttacks = (c.attacks || []).filter((a) => attackTiming(a) === 'reaction');
 
-  return `<div class="grid">
-    <section class="card">
-      <div class="spread">
-        <div style="flex:1;min-width:180px">
-          <div class="hpnum">${c.hp.current}<small> / ${c.hp.max} TP</small>
-            ${c.hp.temp ? `<span class="temp">+${c.hp.temp} temp.</span>` : ''}</div>
-          <div class="bar"><i class="${hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : ''}" style="width:${hpPct}%"></i></div>
-        </div>
-        <div class="row">
-          <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
-          <button class="btn green" data-act="hp" data-mode="heal">Heilung</button>
-          <button class="btn sm" data-act="hp" data-mode="temp">Temp.</button>
-        </div>
-      </div>
-      <div class="stats" style="margin-top:12px">
-        <div class="stat"><div class="lbl">RK</div><div class="val">${R.armorClass(c)}</div></div>
-        <button class="stat" data-act="roll-init"><div class="lbl">Initiative</div><div class="val">${R.fmt(R.initiative(c))}</div></button>
-        <div class="stat"><div class="lbl">Bewegung</div><div class="val">${esc(c.speed || '9 m')}</div></div>
-        ${ab ? `<div class="stat"><div class="lbl">Zauber-SG</div><div class="val">${R.spellSaveDC(c)}</div></div>
-        <button class="stat" data-act="roll-spellatk"><div class="lbl">Zauberangriff</div><div class="val">${R.fmt(R.spellAttack(c))}</div></button>` : ''}
-        <button class="stat ${c.heroicInspiration ? 'on' : ''}" data-act="toggle-heroic"><div class="lbl">Held. Inspiration</div><div class="val">${c.heroicInspiration ? '★' : '☆'}</div></button>
-      </div>
-      <div class="row" style="margin-top:10px">
-        <button class="btn sm" data-act="conditions">Zustände</button>
-        ${(c.conditions || []).map((x) => `<span class="tag red">${esc(x)}</span>`).join('')}
-        ${c.exhaustion ? `<span class="tag red">Erschöpfung ${c.exhaustion}</span>` : ''}
-        ${c.concentration ? `<span class="grow"></span><span>Konzentration: <b>${esc(c.concentration)}</b></span>
-          <button class="btn sm" data-act="roll-conc">Rettungswurf</button><button class="btn sm ghost" data-act="end-conc">Beenden</button>` : ''}
-      </div>
-      ${c.hp.current === 0 ? renderDeathSaves(c) : ''}
-    </section>
+  const aktion = attacks.map((a) => mwAttackRow(c, a)).join('') + attackSpells.map((x) => mwSpellRow(c, x)).join('')
+    + (!attacks.length && !attackSpells.length ? '<div class="muted small mw-empty">Noch keine Angriffe</div>' : '')
+    + (otherSpells.length ? `<div class="mw-subh">Weitere Zauber als Aktion</div>${otherSpells.map((x) => mwSpellRow(c, x)).join('')}` : '');
+  const bonusRows = [...bonusAttacks.map((a) => mwAttackRow(c, a)), ...usable.filter((v) => v.def.action === 'Bonusaktion').map((v) => mwFeatureRow(c, v)),
+    ...spells.filter((x) => x.k.timing === 'Bonusaktion').map((x) => mwSpellRow(c, x, 'Bonusaktion')), ...potions.map(mwPotionRow)];
+  const reaktRows = [...reaktAttacks.map((a) => mwAttackRow(c, a)), ...usable.filter((v) => v.def.action === 'Reaktion').map((v) => mwFeatureRow(c, v)),
+    ...spells.filter((x) => x.k.timing === 'Reaktion').map((x) => mwSpellRow(c, x, 'Reaktion'))];
+  const otherUsable = usable.filter((v) => v.def.action !== 'Bonusaktion' && v.def.action !== 'Reaktion');
+  const nAktion = attacks.length + actionSpells.length;
+  const jump = (id, long, short, n) => `<button class="mw-jl" data-act="mw-jump" data-id="${id}"><span class="lb-long">${long}</span><span class="lb-short">${short}</span> <small>${n}</small></button>`;
 
-    <div class="grid combat-grid">
-      <section class="card">
-        <h2><span class="grow">Aktion: Angriffe</span><button class="btn sm" data-act="atk-edit" data-id="">+ Neu</button></h2>
-        <div class="list">
-        ${attacks.map((a) => `<div class="li">
-          <div class="name"><div class="t">${esc(a.name)}</div><div class="d">${esc([a.type, a.range, a.notes].filter(Boolean).join(' · '))}</div></div>
-          <div class="acts"><button class="btn" data-act="atk-roll" data-id="${a.id}">${R.fmt(R.attackBonus(c, a))}</button>
-          <button class="btn" data-act="atk-dmg" data-id="${a.id}">${esc(R.attackDamage(c, a) || '–')}</button>
-          <button class="btn sm ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" title="Kritischer Treffer">Krit</button>
-          <button class="btn sm ghost" data-act="atk-edit" data-id="${a.id}" aria-label="Bearbeiten"><span class="hb-icon hb-icon--edit" aria-hidden="true"></span></button></div>
-        </div>`).join('')}
-        ${attackSpells.map((x) => combatSpellRow(c, x)).join('')}
-        ${!attacks.length && !attackSpells.length ? '<div class="muted small">Noch keine Angriffe</div>' : ''}
-        </div>
-        ${otherSpells.length ? `<div class="muted small" style="margin:12px 0 2px">Weitere Zauber als Aktion</div>
-          <div class="list">${otherSpells.map((x) => combatSpellRow(c, x)).join('')}</div>` : ''}
-      </section>
+  const stat = (lbl, short, val) => `<div class="mw-kv"><span><span class="ll">${lbl}</span><span class="ls">${short}</span></span><b>${val}</b></div>`;
+  const tap = (act, lbl, short, val, aria, icon = 'dice', on = false) => `<button class="mw-kv tap ${on ? 'on' : ''}" data-act="${act}" aria-label="${aria}"><span>${ico(icon, 'xs')}<span class="ll">${lbl}</span><span class="ls">${short}</span></span><b>${val}</b></button>`;
+  const r = 52; const C = 2 * Math.PI * r;
 
-      ${renderQuickFeatures(c, quickSpells)}
-
-      <div class="combat-side">
-      <section class="card">
-        <h2>Rettungswürfe</h2>
-        <div class="saves">${R.ABILITIES.map((a) => {
-          const prof = (c.saves || []).includes(a.id);
-          return `<button class="save-btn ${prof ? 'prof' : ''}" data-act="roll-save" data-id="${a.id}"><span>${a.short}</span><b>${R.fmt(R.saveBonus(c, a.id))}</b></button>`;
-        }).join('')}</div>
-        ${feats.length ? `<div class="hr"></div><h2>Merkmale im Kampf</h2>${feats.map((v) => `<details class="feature"><summary><span class="t">${esc(v.name)}</span>${v.def?.action ? `<span class="tag gold">${esc(v.def.action)}</span>` : ''}<span class="muted">▾</span></summary>
-          <div class="body"><div class="pre">${esc(v.text)}</div>${v.f.note ? `<div class="pre muted small" style="margin-top:8px">${esc(v.f.note)}</div>` : ''}</div></details>`).join('')}` : ''}
-        <div class="muted small" style="margin-top:8px">Was hier steht, legst du im Merkmale-Tab fest (Notiz bzw. Bearbeiten → „Im Kampf-Tab zeigen“).</div>
-      </section>
-
-      <section class="card">
-        <h2>Vorräte</h2>
-        <div class="list">
-        ${slots.map((g) => {
-          const max = R.slotMax(c, g);
-          const used = Math.min(max, c.spellcasting?.used?.[g] || 0);
-          return `<div class="li"><div class="name"><span class="t">Zauberplätze ${g}. Grad</span> <span class="muted small">${max - used}/${max}</span></div>
-            <div class="pips">${pipsHtml(max, max - used, { sq: true, data: (i) => `data-act="slot" data-g="${g}" data-i="${i}"` })}</div></div>`;
-        }).join('')}
-        ${pact ? `<div class="li"><div class="name"><span class="t">Paktmagie (${pact.slotLevel}. Grad)</span></div>
-          <div class="pips">${pipsHtml(pact.slots, pact.slots - (c.spellcasting?.pactUsed || 0), { sq: true, data: (i) => `data-act="pact" data-i="${i}"` })}</div></div>` : ''}
-        ${(c.resources || []).map((r) => R.resourceInfo(c, r)).map((r) => `<div class="li">
-          <div class="name"><div class="t">${esc(r.name)} ${r.die ? `<span class="tag gold">${esc(r.die)}</span>` : ''}</div><div class="d">${R.RESETS[r.reset] || ''}</div></div>
-          <div class="pips">${Array.from({ length: r.max }, (_, i) => `<button class="pip ${i < r.max - r.used ? '' : 'used'}" data-act="res-pip" data-id="${r.id}" data-i="${i}"></button>`).join('')}</div></div>`).join('')}
-        ${charged.map((i) => `<div class="li"><div class="name"><div class="t">${esc(i.name)}</div><div class="d">${esc(i.notes || '')}</div></div>
-          <div class="pips">${pipsHtml(i.charges.max, i.charges.max - i.charges.used, { data: (k) => `data-act="item-charge" data-id="${i.id}" data-i="${k}"` })}</div></div>`).join('')}
-        </div>
-      </section>
-      </div>
+  const rail = `<aside class="mw-rail" aria-label="Charakter">
+    <div class="mw-art" aria-hidden="true"></div>
+    <button class="btn icon ghost mw-back" data-act="to-list" aria-label="Charakter wechseln">${ico('back')}</button>
+    <div class="mw-tools"><button class="btn icon ghost" data-act="free-roll" aria-label="Würfeln">${ico('dice')}</button>
+      <button class="btn icon ghost menubtn" data-act="menu" aria-label="Menü">${ico('menu')}<span class="syncdot" id="syncdot"></span></button></div>
+    <div class="mw-medal ${hpCls}" role="img" aria-label="Trefferpunkte ${c.hp.current} von ${c.hp.max}">
+      <svg viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="${r}" class="ring-bg"/><circle cx="58" cy="58" r="${r}" class="ring" stroke-dasharray="${(C * hpPct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 58 58)"/></svg>
+      ${c.portrait ? `<img src="${esc(c.portrait)}" alt="">` : '<img class="mw-noportrait" src="img/mw-sigil.svg" alt="">'}</div>
+    <div class="mw-who"><h1><img class="mw-sigil" src="img/mw-sigil.svg" alt=""><span>${esc((c.name || 'Unbenannt').split(' ')[0])}<span class="mw-nmrest">${esc((c.name || '').split(' ').slice(1).join(' ') ? ' ' + (c.name || '').split(' ').slice(1).join(' ') : '')}</span></span></h1>
+      <div class="sub">${esc([c.species?.name, classLine(c)].filter(Boolean).join(' · '))}</div></div>
+    <div class="mw-hp"><div class="num">${c.hp.current}<small> / ${c.hp.max} TP</small>${c.hp.temp ? ` <span class="temp">+${c.hp.temp}</span>` : ''}</div>
+      <div class="bar"><i class="${hpCls}" style="width:${hpPct}%"></i></div>
+      <div class="mw-hpctl"><button class="btn red" data-act="hp" data-mode="damage">− Schaden</button><button class="btn green" data-act="hp" data-mode="heal">+ Heilung</button><button class="btn mw-alt" data-act="hp" data-mode="temp">Temp.</button></div></div>
+    <div class="mw-panel" id="mw-kw-panel" role="group" aria-label="Kennwerte und Rettungswürfe">
+      <div class="mw-st">${stat('RK', 'RK', R.armorClass(c))}${tap('roll-init', 'Initiative', 'Ini', R.fmt(R.initiative(c)), `Initiative würfeln, ${R.fmt(R.initiative(c))}`)}${stat('Bewegung', 'Bew.', esc(c.speed || '9 m'))}
+        ${ab ? stat('Zauber-SG', 'SG', R.spellSaveDC(c)) + tap('roll-spellatk', 'Zauberangr.', 'Zaub.', R.fmt(R.spellAttack(c)), `Zauberangriff würfeln, ${R.fmt(R.spellAttack(c))}`) : ''}
+        ${tap('toggle-heroic', 'Inspiration', 'Insp.', c.heroicInspiration ? '★' : '☆', `Heldenhafte Inspiration ${c.heroicInspiration ? 'vorhanden' : 'nicht vorhanden'}, umschalten`, 'star', c.heroicInspiration)}</div>
+      ${mwSaves(c, 'in-rail')}
     </div>
+  </aside>`;
 
-    <details class="card ref"><summary><h2 style="display:inline">Was kann ich in meinem Zug tun?</h2></summary>
-      <div class="refgrid small">
-        <div><b>Bewegung</b> bis ${esc(c.speed || '9 m')}, aufteilbar vor und nach der Aktion.</div>
-        <div><b>Aktion</b>: Angriff, Zaubern, Spurt, Rückzug, Ausweichen, Helfen, Verstecken, Beeinflussen, Studieren, Suchen, Gegenstand verwenden, Bereitmachen.</div>
-        <div><b>Bonusaktion</b>: nur wenn ein Merkmal, Zauber oder Gegenstand sie erlaubt (z. B. Bardische Inspiration, Heilendes Wort, Trank trinken).</div>
-        <div><b>Reaktion</b>: eine pro Runde, z. B. Gelegenheitsangriff oder Schneidende Worte.</div>
-        <div><b>Nebenbei</b>: einen Gegenstand ziehen, aufheben oder eine Tür öffnen.</div>
-        <div><b>Zauber</b>: pro Zug nur ein Zauber mit Zauberplatz.</div>
-      </div>
-    </details>
-  </div>`;
+  const main = `<main class="mw-main">
+    <div class="mw-spacer" aria-hidden="true"></div>
+    <div class="mw-bar">
+      <h2>${moonGlyph()}Kampf</h2>
+      <nav class="mw-jump" aria-label="Springe zu">${jump('aktion', 'Aktion', 'Aktion', nAktion)}${jump('bonus', 'Bonusaktion', 'Bonus', bonusRows.length)}${jump('reaktion', 'Reaktion', 'Reaktion', reaktRows.length)}</nav>
+      <div class="seg" id="rollmode" role="group" aria-label="Würfelmodus">${rollModeButtons()}</div>
+      <button class="btn mw-alt mw-kwbtn" data-act="mw-kw" aria-expanded="${ui.mwKw ? 'true' : 'false'}" aria-controls="mw-kw-panel">Kennwerte <span class="chev" aria-hidden="true">▾</span></button>
+    </div>
+    ${c.hp.current === 0 ? `<section class="mw-death">${renderDeathSaves(c)}</section>` : ''}
+    ${mwSaves(c, 'in-main')}
+    ${mwStores(c)}
+    ${mwSection('aktion', 'Aktion', aktion, '<em>Angriffe &amp; Zauber</em><button class="btn ghost mw-new" data-act="atk-edit" data-id="" aria-label="Neuen Angriff anlegen">+ Neu</button>')}
+    ${mwSection('bonus', 'Bonusaktion', bonusRows.join('') || '<div class="muted small mw-empty">Keine Bonusaktionen</div>')}
+    ${mwSection('reaktion', 'Reaktion', reaktRows.join('') || '<div class="muted small mw-empty">Keine Reaktionen</div>')}
+    <section class="mw-sec mw-feats"><h3 class="mw-gt">${moonGlyph()}<span>Merkmale im Kampf</span></h3>
+      ${otherUsable.map((v) => mwFeatureRow(c, v)).join('')}
+      ${feats.map((v) => `<details class="feature"><summary>${ico('features')}<span class="t">${esc(v.name)}</span>${v.def?.action ? `<span class="tag gold">${esc(v.def.action)}</span>` : ''}<span class="muted">▾</span></summary>
+        <div class="body"><div class="pre">${esc(v.text)}</div>${v.f.note ? `<div class="pre muted small" style="margin-top:8px">${esc(v.f.note)}</div>` : ''}</div></details>`).join('')}
+      <div class="muted small" style="margin-top:8px">Was hier steht, legst du im Merkmale-Tab fest (Notiz bzw. Bearbeiten → „Im Kampf-Tab zeigen“).</div>
+      <details class="mw-ref"><summary>Was kann ich in meinem Zug tun?</summary>
+        <div class="refgrid small">
+          <div><b>Bewegung</b> bis ${esc(c.speed || '9 m')}, aufteilbar vor und nach der Aktion.</div>
+          <div><b>Aktion</b>: Angriff, Zaubern, Spurt, Rückzug, Ausweichen, Helfen, Verstecken, Beeinflussen, Studieren, Suchen, Gegenstand verwenden, Bereitmachen.</div>
+          <div><b>Bonusaktion</b>: nur wenn ein Merkmal, Zauber oder Gegenstand sie erlaubt (z. B. Bardische Inspiration, Heilendes Wort, Trank trinken).</div>
+          <div><b>Reaktion</b>: eine pro Runde, z. B. Gelegenheitsangriff oder Schneidende Worte.</div>
+          <div><b>Nebenbei</b>: einen Gegenstand ziehen, aufheben oder eine Tür öffnen.</div>
+          <div><b>Zauber</b>: pro Zug nur ein Zauber mit Zauberplatz.</div>
+        </div></details>
+    </section>
+    <div class="mw-tail" aria-hidden="true"></div>
+  </main>
+  <div class="mw-scrim" data-act="mw-kw-close" aria-hidden="true"></div>`;
+  return rail + main;
 }
 
-// Bonusaktionen und Reaktionen: Merkmale mit Einsatz, passende Zauber und Tränke
-function renderQuickFeatures(c, quickSpells = []) {
-  const list = (c.features || []).map((f) => featureView(c, f)).filter((v) => v.def?.uses && v.active);
-  const potions = (c.inventory || []).filter(isPotion);
-  if (!list.length && !quickSpells.length && !potions.length) return '';
-  return `<section class="card"><h2>Bonusaktionen &amp; Reaktionen</h2><div class="list quick">
-    ${list.map((v) => {
-      const res = R.linkedResource(c, v.def.uses);
-      const left = res ? res.info.max - res.info.used : 0;
-      const verb = { grant: 'Vergeben', subtract: 'Einsetzen', 'add-refund': 'Einsetzen' }[v.def.mode] || 'Einsetzen';
-      const sign = { subtract: '−', 'add-refund': '+' }[v.def.mode] || '';
-      return `<div class="li"><div class="name"><div class="t">${esc(v.name)}
-        ${res ? `<span class="tag ${left ? 'gold' : ''}" title="${esc(res.info.name)}">${left}/${res.info.max}</span>` : ''}</div>
-        <div class="d">${esc([v.def.action, v.def.range, res?.info.die ? `${sign}${res.info.die}` : ''].filter(Boolean).join(' · '))}</div></div>
-        <div class="acts">${res ? `<button class="btn" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small">Ressource fehlt</span>'}</div></div>`;
-    }).join('')}
-    ${quickSpells.map((x) => combatSpellRow(c, x, x.k.timing)).join('')}
-    ${potions.map((i) => `<div class="li"><div class="name"><div class="t">🧪 ${esc(i.name)} <span class="muted">×${i.qty}</span></div>
-      <div class="d">Bonusaktion${potionDice(i) ? ` · ${esc(potionDice(i))} TP` : ''}</div></div>
-      <div class="acts"><button class="btn green" data-act="potion" data-id="${i.id}">Trinken</button></div></div>`).join('')}
-  </div></section>`;
+// ---------- Kampf-Tab: Kopfhöhen, Sprünge, Handy-Kopf ----------
+// Nach einem Neuaufbau (Würfeln, TP, Ressourcen) den Fokus auf das gleiche Bedienelement zurücksetzen
+function mwFocusKey(el) {
+  if (!el || !$app.contains(el) || !el.dataset?.act) return null;
+  return ['act', 'id', 'g', 'i', 'mode', 'key', 'crit'].map((k) => el.dataset[k] ?? '').join('|');
 }
+function mwRestoreFocus(key) {
+  if (!key) return;
+  const el = [...$app.querySelectorAll('[data-act]')].find((x) => mwFocusKey(x) === key && x.offsetParent !== null);
+  if (el) el.focus({ preventScroll: true });
+}
+const MW = { stick: 0, stickCompact: 0, touching: false, pending: false };
+const phoneMQ = matchMedia('(max-width:599px)');
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const rootStyle = document.documentElement.style;
+const MW_COLLAPSE_AT = 72; const MW_EXPAND_AT = 4; // Hysterese: zusammen ab 72 px, ganz auf erst am Listenanfang
+function mwEls() {
+  const s = $app.querySelector('.mw-shell');
+  return s && { s, rail: s.querySelector('.mw-rail'), bar: s.querySelector('.mw-bar'), tail: s.querySelector('.mw-tail'), secs: [...s.querySelectorAll('.mw-sec[data-jump]')] };
+}
+function mwMeasure(e) {
+  const band = e.rail.getBoundingClientRect().width >= innerWidth - 1 ? e.rail.offsetHeight : 0;
+  rootStyle.setProperty('--mw-band', `${band}px`);
+  MW.stick = band + e.bar.offsetHeight;
+  rootStyle.setProperty('--mw-stick', `${MW.stick}px`);
+}
+function mwLayout() {
+  const e = mwEls(); if (!e) return;
+  const tb = $app.querySelector('.tabbar'); if (tb) rootStyle.setProperty('--mw-tabbar', `${tb.offsetHeight}px`);
+  if (!phoneMQ.matches && (ui.mwCompact || ui.mwKw)) { ui.mwCompact = false; ui.mwKw = false; e.s.classList.remove('compact', 'kw-open'); }
+  if (phoneMQ.matches) {
+    // beide Kopfhöhen messen – der Kopf liegt am Handy über dem Inhalt, die Messung verschiebt nichts
+    e.s.classList.remove('compact'); mwMeasure(e); rootStyle.setProperty('--mw-head', `${MW.stick}px`);
+    e.s.classList.add('compact'); mwMeasure(e); MW.stickCompact = MW.stick;
+    e.s.classList.toggle('compact', !!ui.mwCompact);
+  }
+  mwMeasure(e);
+  if (!phoneMQ.matches) MW.stickCompact = MW.stick;
+  // Leerraum am Ende: nur so viel, dass der letzte Abschnitt unter dem Kopf anlanden kann (ohne zwischendurch zu kürzen)
+  const last = e.secs[e.secs.length - 1];
+  if (last) {
+    const top = last.getBoundingClientRect().top + scrollY;
+    const doc = document.documentElement.scrollHeight - e.tail.offsetHeight;
+    rootStyle.setProperty('--mw-tail', `${Math.max(0, Math.ceil(top - MW.stickCompact - mwJumpGap() + innerHeight - doc))}px`);
+  }
+  mwSpy(e);
+}
+// Abstand zwischen Kopfkante und angesprungener Überschrift (CSS-Variable --mw-jump-gap)
+const mwJumpGap = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--mw-jump-gap')) || 0;
+// Nach dem Scrollen nachmessen: hat sich die Kopfhöhe unterwegs geändert (Schrift, Browserleisten), Ziel sofort korrigieren
+let mwSettleTimer = 0;
+function mwSettleJump(id) {
+  clearTimeout(mwSettleTimer);
+  let last = -1; let tries = 0;
+  const check = () => {
+    const e = mwEls(); const sec = document.getElementById(`mw-${id}`); if (!e || !sec) return;
+    if (scrollY !== last && tries++ < 20) { last = scrollY; mwSettleTimer = setTimeout(check, 120); return; } // Scrollen läuft noch
+    mwMeasure(e);
+    const want = e.bar.getBoundingClientRect().bottom + mwJumpGap();
+    const off = sec.getBoundingClientRect().top - want;
+    if (Math.abs(off) > 2) scrollTo({ top: Math.max(0, scrollY + off), behavior: 'auto' });
+  };
+  mwSettleTimer = setTimeout(check, 200);
+}
+function mwSpy(e) {
+  let i = 0;
+  e.secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= MW.stick + mwJumpGap() + 8) i = k; });
+  e.s.querySelectorAll('.mw-jl').forEach((b, k) => { b.classList.toggle('on', k === i); if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+function mwApply(e, compact) {
+  if (compact === !!ui.mwCompact) return;
+  ui.mwCompact = compact;
+  if (!compact) mwKwClose(e, false);
+  e.s.classList.toggle('compact', compact);
+  mwMeasure(e);
+}
+function mwWanted() { const y = scrollY; if (y <= MW_EXPAND_AT) return false; if (y >= MW_COLLAPSE_AT) return true; return !!ui.mwCompact; }
+function mwKwClose(e, focusToggle = true) {
+  if (!ui.mwKw) return;
+  ui.mwKw = false; e.s.classList.remove('kw-open');
+  const t = e.s.querySelector('.mw-kwbtn'); if (t) { t.setAttribute('aria-expanded', 'false'); if (focusToggle) t.focus({ preventScroll: true }); }
+}
+addEventListener('scroll', () => {
+  const e = mwEls(); if (!e) return;
+  if (phoneMQ.matches) { if (MW.touching) MW.pending = true; else mwApply(e, mwWanted()); }
+  mwSpy(e);
+}, { passive: true });
+// Während einer Berührung keine Umbauten am Kopf – erst nach dem Loslassen
+addEventListener('touchstart', () => { MW.touching = true; clearTimeout(mwSettleTimer); }, { passive: true });
+addEventListener('wheel', () => clearTimeout(mwSettleTimer), { passive: true });
+['touchend', 'touchcancel'].forEach((t) => addEventListener(t, () => {
+  MW.touching = false;
+  if (MW.pending) { MW.pending = false; const e = mwEls(); if (e && phoneMQ.matches) { mwApply(e, mwWanted()); mwSpy(e); } }
+}, { passive: true }));
+addEventListener('resize', () => mwLayout());
+// Späte Schriften ändern Kopf- und Leistenhöhe: danach neu messen
+document.fonts?.ready.then(() => mwLayout());
+document.fonts?.addEventListener?.('loadingdone', () => mwLayout());
+addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape' || !ui.mwKw || modalState) return;
+  const e = mwEls(); if (e) { ev.preventDefault(); mwKwClose(e, true); }
+});
 
 // ---------- Zauber ----------
 function renderSpells(c) {
@@ -781,7 +906,26 @@ function numberPad(title, sub, onOk, { okLabel = 'Übernehmen', initial = '' } =
 
 // ---------- Aktionen ----------
 const A = {
-  tab: (d) => { ui.tab = d.id; ui.view = 'sheet'; window.scrollTo(0, 0); render(); },
+  tab: (d) => { ui.tab = d.id; ui.view = 'sheet'; ui.mwCompact = false; ui.mwKw = false; window.scrollTo(0, 0); render(); },
+  'mw-jump': (d) => {
+    const e = mwEls(); const sec = document.getElementById(`mw-${d.id}`); if (!e || !sec) return;
+    mwKwClose(e, false); mwLayout();
+    const gap = mwJumpGap();
+    const abs = sec.getBoundingClientRect().top + scrollY;
+    let target = abs - (phoneMQ.matches ? MW.stickCompact : MW.stick) - gap;
+    if (phoneMQ.matches) { if (target > MW_EXPAND_AT) mwApply(e, true); else { mwApply(e, false); target = abs - MW.stick - gap; } }
+    scrollTo({ top: Math.max(0, target), behavior: reduceMQ.matches ? 'auto' : 'smooth' });
+    sec.querySelector('.mw-gt')?.focus({ preventScroll: true });
+    mwSettleJump(d.id);
+  },
+  'mw-kw': () => {
+    const e = mwEls(); if (!e) return;
+    if (ui.mwKw) { mwKwClose(e, true); return; }
+    ui.mwKw = true; e.s.classList.add('kw-open');
+    e.s.querySelector('.mw-kwbtn')?.setAttribute('aria-expanded', 'true');
+    e.s.querySelector('#mw-kw-panel button')?.focus({ preventScroll: true });
+  },
+  'mw-kw-close': () => { const e = mwEls(); if (e) mwKwClose(e, true); },
   rollmode: (d) => { ui.rollMode = ui.rollMode === d.mode ? 'normal' : d.mode; renderRollMode(); },
   close: () => closeModal(),
   'open-char': (d) => { store.setActive(d.id); ui.view = 'sheet'; ui.tab = 'uebersicht'; render(); },
@@ -934,10 +1078,11 @@ const A = {
       ${field('bonus', 'Magischer Bonus', a.bonus ?? 0, '', 'number')}
       ${field('type', 'Schadensart', a.type || '')}
       ${field('range', 'Reichweite', a.range || '')}
+      <label class="f">Zeitpunkt im Kampf<select name="timing">${Object.entries(ATTACK_TIMING).map(([k, v]) => `<option value="${k}" ${attackTiming(a) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="check"><input type="checkbox" name="proficient" ${a.proficient !== false ? 'checked' : ''}> Geübt</label>
       <label class="check"><input type="checkbox" name="addMod" ${a.addMod !== false ? 'checked' : ''}> Modifikator auf Schaden</label>
       ${field('notes', 'Notizen (Eigenschaften, Meisterschaft …)', a.notes || '', 'wide')}
-    </div>`),
+    </div>`, (a) => { if (a.timing === 'action') delete a.timing; }), // Standard „Aktion“ wird nicht gespeichert
 
   // Merkmal einsetzen: verbraucht eine Anwendung der verknüpften Ressource (gemeinsamer Vorrat)
   'feat-use': (d) => {
@@ -1544,15 +1689,26 @@ function openMenu() {
   });
 }
 
+// Datei als Text lesen (File.text() fehlt in älteren Safari-Versionen)
+const readText = (file) => (file.text ? file.text() : new Promise((ok, fail) => {
+  const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => fail(r.error); r.readAsText(file);
+}));
 function importFile() {
+  // iOS Safari meldet die Auswahl nur zuverlässig, wenn das Eingabefeld im Dokument hängt
+  document.getElementById('import-input')?.remove();
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = '.json,application/json';
+  input.id = 'import-input';
+  input.accept = '.json,application/json,text/plain';
+  input.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;opacity:0';
+  input.setAttribute('aria-hidden', 'true'); input.tabIndex = -1;
+  document.body.append(input);
   input.onchange = async () => {
     const file = input.files?.[0];
+    input.remove();
     if (!file) return;
     try {
-      const n = store.importData(await file.text());
+      const n = store.importData(await readText(file));
       for (const c of store.characters()) normalize(c);
       closeModal();
       ui.view = store.active() ? 'sheet' : 'list';
