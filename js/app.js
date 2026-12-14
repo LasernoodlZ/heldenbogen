@@ -66,8 +66,8 @@ function rollAndShow(label, expr, { d20 = false, crit = false, mode } = {}) {
   }).join(' ');
   const modeTxt = m === 'adv' ? ' · Vorteil' : m === 'dis' ? ' · Nachteil' : '';
   const t = { what: label + modeTxt + (crit ? ' · Kritisch' : ''), how, total: res.total };
-  if (d20 && res.natural === 20) t.kind = 'crit';
-  if (d20 && res.natural === 1) t.kind = 'fumble';
+  if (d20 && res.natural === 20) { t.kind = 'crit'; t.what += ' · Natürliche 20'; }
+  if (d20 && res.natural === 1) { t.kind = 'fumble'; t.what += ' · Natürliche 1'; }
   toast(t);
   ui.rollLog.unshift({ ...t, at: new Date() });
   ui.rollLog = ui.rollLog.slice(0, 40);
@@ -135,7 +135,7 @@ function renderTop(c) {
   </header>`;
 }
 const rollModeButtons = () => [['dis', 'Nachteil'], ['normal', 'Normal'], ['adv', 'Vorteil']]
-  .map(([m, n]) => `<button class="${ui.rollMode === m ? 'on' : ''}" data-act="rollmode" data-mode="${m}">${n}</button>`).join('');
+  .map(([m, n]) => `<button class="${ui.rollMode === m ? 'on' : ''}" aria-pressed="${ui.rollMode === m}" data-act="rollmode" data-mode="${m}">${n}</button>`).join('');
 function renderRollMode() { const el = document.getElementById('rollmode'); if (el) el.innerHTML = rollModeButtons(); }
 function renderSyncDot() {
   const el = document.getElementById('syncdot');
@@ -143,6 +143,7 @@ function renderSyncDot() {
   const s = ui.syncState;
   el.className = `syncdot ${s === 'synchron' ? 'ok' : ['fehler'].includes(s) ? 'err' : ['speichert…', 'synchronisiert…', 'lädt'].includes(s) ? 'busy' : ''}`;
   el.title = `Synchronisation: ${s}`;
+  el.closest('.menubtn')?.setAttribute('aria-label', s === 'fehler' ? 'Menü – Synchronisation fehlgeschlagen' : 'Menü');
 }
 
 // ---------- Charakterliste ----------
@@ -189,8 +190,8 @@ function renderOverview(c) {
           <div class="bar"><i class="${hpPct <= 25 ? 'hp-critical' : hpPct <= 50 ? 'hp-wounded' : ''}" style="width:${hpPct}%"></i></div>
         </div>
         <div class="row" style="flex-direction:column;align-items:stretch">
-          <button class="btn red" data-act="hp" data-mode="damage">Schaden</button>
-          <button class="btn green" data-act="hp" data-mode="heal">Heilung</button>
+          <button class="btn" data-act="hp" data-mode="damage">− Schaden</button>
+          <button class="btn" data-act="hp" data-mode="heal">+ Heilung</button>
         </div>
       </div>
       <div class="row" style="margin-top:10px">
@@ -328,8 +329,8 @@ function mwSpellRow(c, { e, s, k }, prefix = '') {
     : k.save ? `<span class="mw-sv">${R.SAVE_ABBR[k.save] || k.save}-Rettung SG ${R.spellSaveDC(c)}</span>` : '';
   const free = e.free ? ` <span class="mw-res ${e.free.used < e.free.max ? '' : 'out'}">frei ${e.free.max - e.free.used}/${e.free.max}</span>` : '';
   const meta = [prefix, s.level === 0 ? 'Zaubertrick' : `${s.level}. Grad`, s.range, s.concentration ? 'Konzentration' : ''].filter(Boolean).join(' · ');
-  const ops = `${dice ? `<button class="btn mw-c-dmg ${k.heal ? 'green' : 'red'}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}" aria-label="${k.heal ? 'Heilung' : 'Schaden'} ${esc(s.name)}: ${esc(dice)}">${esc(dice)}</button>` : ''}
-    <button class="btn mw-alt mw-c-run" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>`;
+  const ops = `${dice ? `<button class="btn mw-b mw-c-dmg" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}" aria-label="${k.heal ? 'Heilung' : 'Schaden'} ${esc(s.name)}: ${esc(dice)}">${ico(k.heal ? 'roll-heal' : 'roll-dmg')}<span>${esc(dice)}</span></button>` : ''}
+    <button class="btn mw-b mw-alt mw-c-run" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>`;
   return mwRow(spellIcon(k), `${esc(s.name)}${free}${hit ? ` ${hit}` : ''}`, meta, ops, { open: { act: 'spell-open', id: e.id } });
 }
 // Zeitpunkt eines Angriffs (optionales Feld attacks[].timing; fehlt es oder ist es unbekannt, gilt „action“)
@@ -339,10 +340,10 @@ function mwAttackRow(c, a) {
   const dmg = R.attackDamage(c, a) || '–';
   const t = attackTiming(a);
   return mwRow('weapon', esc(a.name), [t !== 'action' ? ATTACK_TIMING[t] : '', a.range, a.notes].filter(Boolean).join(' · '), `
-    <button class="btn mw-roll mw-c-hit" data-act="atk-roll" data-id="${a.id}" aria-label="Trefferwurf ${esc(a.name)}: ${R.fmt(R.attackBonus(c, a))}">${R.fmt(R.attackBonus(c, a))}</button>
-    <button class="btn red mw-c-dmg" data-act="atk-dmg" data-id="${a.id}" aria-label="Schaden ${esc(a.name)}: ${esc(dmg)}">${esc(dmg)}</button>
-    <button class="btn ghost mw-c-run" data-act="atk-dmg" data-id="${a.id}" data-crit="1" aria-label="Kritischer Schaden ${esc(a.name)}">Krit</button>
-    <button class="btn icon ghost mw-c-edit" data-act="atk-edit" data-id="${a.id}" aria-label="${esc(a.name)} bearbeiten">${ico('edit')}</button>`);
+    <button class="btn mw-b mw-roll mw-c-hit" data-act="atk-roll" data-id="${a.id}" aria-label="Trefferwurf ${esc(a.name)}: ${R.fmt(R.attackBonus(c, a))}">${ico('roll-hit')}<span>${R.fmt(R.attackBonus(c, a))}</span></button>
+    <button class="btn mw-b mw-c-dmg" data-act="atk-dmg" data-id="${a.id}" aria-label="Schaden ${esc(a.name)}: ${esc(dmg)}">${ico('roll-dmg')}<span>${esc(dmg)}</span></button>
+    <button class="btn mw-b mw-c-run" data-act="atk-dmg" data-id="${a.id}" data-crit="1" aria-label="Kritischer Schaden ${esc(a.name)}">Krit</button>
+    <button class="btn icon mw-b mw-c-edit" data-act="atk-edit" data-id="${a.id}" aria-label="${esc(a.name)} bearbeiten">${ico('edit')}</button>`);
 }
 function mwFeatureRow(c, v) {
   const res = R.linkedResource(c, v.def.uses);
@@ -352,10 +353,10 @@ function mwFeatureRow(c, v) {
   const tag = res ? ` <span class="mw-res ${left ? '' : 'out'}" title="${esc(res.info.name)}">${left}/${res.info.max}${res.info.die ? ` · ${esc(res.info.die)}` : ''}</span>` : '';
   return mwRow(FEATURE_ICON[v.def.key] || 'features', `${esc(v.name)}${tag}`,
     [v.def.action, v.def.range, res?.info.die && sign ? `${sign}${res.info.die} auf einen Wurf` : ''].filter(Boolean).join(' · '),
-    res ? `<button class="btn mw-alt mw-c-run" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small mw-c-run">Ressource fehlt</span>');
+    res ? `<button class="btn mw-b mw-alt mw-c-run" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small mw-c-run">Ressource fehlt</span>');
 }
 const mwPotionRow = (i) => mwRow('potion', `${esc(i.name)} <span class="mw-res">×${i.qty}</span>`,
-  `Bonusaktion${potionDice(i) ? ` · ${potionDice(i)} TP` : ''}`, `<button class="btn mw-alt mw-c-run" data-act="potion" data-id="${i.id}">Trinken</button>`);
+  `Bonusaktion${potionDice(i) ? ` · ${potionDice(i)} TP` : ''}`, `<button class="btn mw-b mw-alt mw-c-run" data-act="potion" data-id="${i.id}">Trinken</button>`);
 
 const mwSection = (id, title, rows, extra = '') => `<section class="mw-sec" id="mw-${id}" data-jump="${id}">
   <h3 class="mw-gt" tabindex="-1">${moonGlyph()}<span>${title}</span>${extra}</h3>${rows}</section>`;
@@ -363,10 +364,10 @@ const moonGlyph = () => '<svg class="mw-mg" viewBox="0 0 24 24" aria-hidden="tru
 
 function mwSaves(c, cls) {
   return `<div class="mw-saves ${cls}">
-    <div class="mw-conds"><button class="btn mw-alt" data-act="conditions">${ico('conditions')} Zustände</button>
+    <div class="mw-conds"><button class="btn mw-b mw-alt" data-act="conditions">${ico('conditions')} Zustände</button>
       ${(c.conditions || []).map((x) => `<span class="tag red">${esc(x)}</span>`).join('')}${c.exhaustion ? `<span class="tag red">Erschöpfung ${c.exhaustion}</span>` : ''}
       ${!(c.conditions || []).length && !c.exhaustion ? '<span class="muted small">keine</span>' : ''}</div>
-    ${c.concentration ? `<div class="mw-conc"><span>Konzentration: <b>${esc(c.concentration)}</b></span><button class="btn mw-alt" data-act="roll-conc">Rettungswurf</button><button class="btn ghost" data-act="end-conc">Beenden</button></div>` : ''}
+    ${c.concentration ? `<div class="mw-conc"><span>Konzentration: <b>${esc(c.concentration)}</b></span><button class="btn mw-b mw-alt" data-act="roll-conc">Rettungswurf</button><button class="btn mw-b" data-act="end-conc">Beenden</button></div>` : ''}
     <div class="mw-svrow" role="group" aria-label="Rettungswürfe">${R.ABILITIES.map((a) => {
       const prof = (c.saves || []).includes(a.id);
       const v = R.fmt(R.saveBonus(c, a.id));
@@ -439,7 +440,7 @@ function renderCombat(c) {
       <div class="sub">${esc([c.species?.name, classLine(c)].filter(Boolean).join(' · '))}</div></div>
     <div class="mw-hp"><div class="num">${c.hp.current}<small> / ${c.hp.max} TP</small>${c.hp.temp ? ` <span class="temp">+${c.hp.temp}</span>` : ''}</div>
       <div class="bar"><i class="${hpCls}" style="width:${hpPct}%"></i></div>
-      <div class="mw-hpctl"><button class="btn red" data-act="hp" data-mode="damage">− Schaden</button><button class="btn green" data-act="hp" data-mode="heal">+ Heilung</button><button class="btn mw-alt" data-act="hp" data-mode="temp">Temp.</button></div></div>
+      <div class="mw-hpctl"><button class="btn mw-b" data-act="hp" data-mode="damage">− Schaden</button><button class="btn mw-b" data-act="hp" data-mode="heal">+ Heilung</button><button class="btn mw-b mw-alt" data-act="hp" data-mode="temp">Temp.</button></div></div>
     <div class="mw-panel" id="mw-kw-panel" role="group" aria-label="Kennwerte und Rettungswürfe">
       <div class="mw-st">${stat('RK', 'RK', R.armorClass(c))}${tap('roll-init', 'Initiative', 'Ini', R.fmt(R.initiative(c)), `Initiative würfeln, ${R.fmt(R.initiative(c))}`)}${stat('Bewegung', 'Bew.', esc(c.speed || '9 m'))}
         ${ab ? stat('Zauber-SG', 'SG', R.spellSaveDC(c)) + tap('roll-spellatk', 'Zauberangr.', 'Zaub.', R.fmt(R.spellAttack(c)), `Zauberangriff würfeln, ${R.fmt(R.spellAttack(c))}`) : ''}
@@ -454,7 +455,7 @@ function renderCombat(c) {
       <h2>${moonGlyph()}Kampf</h2>
       <nav class="mw-jump" aria-label="Springe zu">${jump('aktion', 'Aktion', 'Aktion', nAktion)}${jump('bonus', 'Bonusaktion', 'Bonus', bonusRows.length)}${jump('reaktion', 'Reaktion', 'Reaktion', reaktRows.length)}</nav>
       <div class="seg" id="rollmode" role="group" aria-label="Würfelmodus">${rollModeButtons()}</div>
-      <button class="btn mw-alt mw-kwbtn" data-act="mw-kw" aria-expanded="${ui.mwKw ? 'true' : 'false'}" aria-controls="mw-kw-panel">Kennwerte <span class="chev" aria-hidden="true">▾</span></button>
+      <button class="btn mw-b mw-alt mw-kwbtn" data-act="mw-kw" aria-expanded="${ui.mwKw ? 'true' : 'false'}" aria-controls="mw-kw-panel">Kennwerte <span class="chev" aria-hidden="true">▾</span></button>
     </div>
     ${c.hp.current === 0 ? `<section class="mw-death">${renderDeathSaves(c)}</section>` : ''}
     ${mwSaves(c, 'in-main')}
@@ -771,7 +772,7 @@ function renderInventory(c) {
         <input type="number" inputmode="numeric" value="${Number(c.coins?.[k]) || 0}" data-bind="coins.${k}" data-type="num" style="text-align:center;font:700 22px var(--sans);font-variant-numeric:tabular-nums;border:0;background:none;min-height:44px;padding:0"></label>`).join('')}</div>
     </section>
     <section class="card">
-      <h2><span class="grow">Ausrüstung</span><span class="tag ${attuned > 3 ? 'red' : 'gold'}">Eingestimmt ${attuned}/3</span><button class="btn sm" data-act="item-edit" data-id="">+ Neu</button></h2>
+      <h2><span class="grow">Ausrüstung</span><span class="tag ${attuned > 3 ? 'red' : 'gold'}">Eingestimmt ${attuned}/3${attuned > 3 ? ' · zu viele' : ''}</span><button class="btn sm" data-act="item-edit" data-id="">+ Neu</button></h2>
       <div class="list">
       ${(c.inventory || []).map((i) => `<div class="li">
         <button class="name" style="background:none;border:0;text-align:left;padding:0" data-act="item-edit" data-id="${i.id}">
@@ -1001,7 +1002,7 @@ const A = {
   conditions: () => openModal(() => {
     const c = cur();
     return `${modalHead('Zustände')}
-      <div class="row">${R.CONDITIONS.map((x) => `<button class="btn sm ${(c.conditions || []).includes(x) ? 'gold' : ''}" data-act="cond" data-x="${x}">${x}</button>`).join('')}</div>
+      <div class="row">${R.CONDITIONS.map((x) => `<button class="btn sm ${(c.conditions || []).includes(x) ? 'gold' : ''}" aria-pressed="${(c.conditions || []).includes(x)}" data-act="cond" data-x="${x}">${x}</button>`).join('')}</div>
       <div class="hr"></div>
       <div class="spread"><span>Erschöpfung (−2 je Stufe auf W20-Würfe)</span>
         <span class="row"><button class="btn sm icon" data-act="exh" data-d="-1">−</button><b style="min-width:20px;text-align:center">${c.exhaustion || 0}</b><button class="btn sm icon" data-act="exh" data-d="1">+</button></span></div>`;
@@ -1125,7 +1126,7 @@ const A = {
           return `<div class="li"><span class="name"><span class="t">${s.name}</span>
             <span class="d">${other ? `schon geübt${c.skillSources?.[s.id] ? ` (${esc(c.skillSources[s.id])})` : ''}` : ''}</span></span>
             <span class="bonus">${R.fmt(R.skillBonus(c, s.id))}</span>
-            <button class="btn sm ${mine ? 'gold' : ''}" data-act="fs-toggle" data-id="${s.id}" ${mine || (!other && picked < def.choice.count) ? '' : 'disabled'}>${mine ? 'Gewählt' : 'Wählen'}</button></div>`;
+            <button class="btn sm ${mine ? 'gold' : ''}" aria-pressed="${!!mine}" data-act="fs-toggle" data-id="${s.id}" ${mine || (!other && picked < def.choice.count) ? '' : 'disabled'}>${mine ? 'Gewählt' : 'Wählen'}</button></div>`;
         }).join('')}</div>
         <button class="btn gold" style="width:100%;margin-top:12px" data-act="close">Fertig</button>`;
     }, {
@@ -1369,7 +1370,7 @@ function openSpell(entryId) {
         <div class="muted small" style="margin-bottom:8px">Wirken mit Zauberplatz</div>
         <div class="row">${grades.map((g) => {
           const left = R.slotMax(c, g) - (c.spellcasting?.used?.[g] || 0);
-          return `<button class="btn ${grade === g ? 'gold' : ''}" data-act="sp-grade" data-g="${g}">${g}. Grad <span class="small">(${left})</span></button>`;
+          return `<button class="btn ${grade === g ? 'gold' : ''}" aria-pressed="${grade === g}" data-act="sp-grade" data-g="${g}">${g}. Grad <span class="small">(${left})</span></button>`;
         }).join('') || '<span class="muted small">Keine passenden Plätze</span>'}</div>
         <div class="row" style="margin-top:10px">
           <button class="btn gold" data-act="sp-cast" ${grades.includes(grade) && R.slotMax(c, grade) - (c.spellcasting?.used?.[grade] || 0) > 0 ? '' : 'disabled'}>Wirken (${grade}. Grad)</button>
@@ -1532,10 +1533,10 @@ function levelUpWizard() {
     const cantrOld = def?.cantrips ? Object.entries(def.cantrips).filter(([l]) => Number(l) <= k.level).pop()?.[1] : null;
     const pbOld = R.profBonus(ch); const pbNew = R.profBonus(sim);
     return `${modalHead(`Stufenaufstieg: ${k.name} ${newLvl}`, `Gesamtstufe ${R.totalLevel(ch)} → ${R.totalLevel(ch) + 1} · ${ch.xp} EP`)}
-      ${ch.classes.length > 1 ? `<div class="row" style="margin-bottom:10px">${ch.classes.map((x, i) => `<button class="btn sm ${i === classIdx ? 'gold' : ''}" data-act="lu-class" data-i="${i}">${esc(x.name)}</button>`).join('')}</div>` : ''}
+      ${ch.classes.length > 1 ? `<div class="row" style="margin-bottom:10px">${ch.classes.map((x, i) => `<button class="btn sm ${i === classIdx ? 'gold' : ''}" aria-pressed="${i === classIdx}" data-act="lu-class" data-i="${i}">${esc(x.name)}</button>`).join('')}</div>` : ''}
       <section class="card" style="background:var(--panel-2)"><h2>Trefferpunkte</h2>
-        <div class="row"><button class="btn sm ${hpMode === 'avg' ? 'gold' : ''}" data-act="lu-hp" data-m="avg">Durchschnitt (${avg})</button>
-        <button class="btn sm ${hpMode === 'roll' ? 'gold' : ''}" data-act="lu-roll">W${die} würfeln${rolled ? `: ${rolled}` : ''}</button></div>
+        <div class="row"><button class="btn sm ${hpMode === 'avg' ? 'gold' : ''}" aria-pressed="${hpMode === 'avg'}" data-act="lu-hp" data-m="avg">Durchschnitt (${avg})</button>
+        <button class="btn sm ${hpMode === 'roll' ? 'gold' : ''}" aria-pressed="${hpMode === 'roll'}" data-act="lu-roll">W${die} würfeln${rolled ? `: ${rolled}` : ''}</button></div>
         <p>+${gain} TP (${hpMode === 'avg' ? avg : rolled ?? avg} ${R.fmt(con)} KO) → Maximum <b>${ch.hp.max + gain}</b>, Trefferwürfel ${R.totalLevel(ch) + 1}W${die}</p>
       </section>
       ${pbNew > pbOld ? `<p>Übungsbonus steigt auf <b>${R.fmt(pbNew)}</b>.</p>` : ''}
@@ -1641,7 +1642,7 @@ function openMenu() {
       <section class="card" style="background:var(--panel-2)">
         <h2>Synchronisation</h2>
         <div class="row"><span class="syncdot ${ui.syncState === 'synchron' ? 'ok' : ui.syncState === 'fehler' ? 'err' : ''}"></span>
-          <span>${u ? `Angemeldet als <b>${esc(u.displayName || u.email || 'Google-Konto')}</b> · ${esc(ui.syncState)}` : ui.syncState === 'offline' ? 'Offline – Änderungen bleiben auf diesem Gerät' : 'Nicht angemeldet – Daten nur auf diesem Gerät'}</span></div>
+          <span>${u ? `Angemeldet als <b>${esc(u.displayName || u.email || 'Google-Konto')}</b> · ${esc(ui.syncState === 'fehler' ? 'Synchronisation fehlgeschlagen' : ui.syncState)}` : ui.syncState === 'offline' ? 'Offline – Änderungen bleiben auf diesem Gerät' : 'Nicht angemeldet – Daten nur auf diesem Gerät'}</span></div>
         ${ui.syncDetail ? `<div class="muted small" style="margin-top:6px">${esc(ui.syncDetail)}</div>` : ''}
         <div class="row" style="margin-top:10px">${u ? '<button class="btn" data-act="m-signout">Abmelden</button>' : '<button class="btn gold" data-act="m-signin">Mit Google anmelden</button>'}</div>
       </section>
@@ -1684,7 +1685,7 @@ function openMenu() {
     }),
     'm-about': () => openModal(() => `${modalHead('Über Heldenbogen')}
       <p>Charakterbögen für D&amp;D nach den Regeln von 2024.</p>
-      <p class="small">Die Regeldaten (Zauber, Klassen, Unterklassen) stammen aus dem <b>System Reference Document 5.2.1</b> (deutsche Fassung) von Wizards of the Coast LLC, verfügbar unter <a href="https://www.dndbeyond.com/srd" style="color:var(--gold)">dndbeyond.com/srd</a>, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" style="color:var(--gold)">CC BY 4.0</a>. Die Texte wurden für die App aufbereitet.</p>
+      <p class="small">Die Regeldaten (Zauber, Klassen, Unterklassen) stammen aus dem <b>System Reference Document 5.2.1</b> (deutsche Fassung) von Wizards of the Coast LLC, verfügbar unter <a href="https://www.dndbeyond.com/srd" class="ui-link">dndbeyond.com/srd</a>, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" class="ui-link">CC BY 4.0</a>. Die Texte wurden für die App aufbereitet.</p>
       <p class="small muted">Inoffizielle Fan-App, nicht von Wizards of the Coast unterstützt. Eigene Einträge und Charakterdaten liegen nur in deinem Konto bzw. auf deinem Gerät.</p>`),
   });
 }
