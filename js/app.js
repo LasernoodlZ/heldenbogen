@@ -1,6 +1,7 @@
 import * as R from './rules.js';
 import * as store from './store.js';
 import * as sync from './sync.js';
+import * as dice3d from './dice3d.js';
 import { newCharacter, normalize } from './character.js';
 
 const $app = document.getElementById('app');
@@ -68,7 +69,9 @@ function rollAndShow(label, expr, { d20 = false, crit = false, mode } = {}) {
   const t = { what: label + modeTxt + (crit ? ' · Kritisch' : ''), how, total: res.total };
   if (d20 && res.natural === 20) { t.kind = 'crit'; t.what += ' · Natürliche 20'; }
   if (d20 && res.natural === 1) { t.kind = 'fumble'; t.what += ' · Natürliche 1'; }
-  toast(t);
+  // Würfelanimation zeigt das bereits feststehende Ergebnis; die Meldung folgt, wenn die Würfel liegen
+  const anim = dice3d.show(res);
+  if (anim) anim.then(() => toast(t)); else toast(t);
   ui.rollLog.unshift({ ...t, at: new Date() });
   ui.rollLog = ui.rollLog.slice(0, 40);
   return res;
@@ -1658,11 +1661,14 @@ function openMenu() {
         ${menuItem('m-import', '⤒', 'Datei laden', 'Sicherung oder Charakterdatei')}
         ${menuItem('m-library', '✦', 'Eigene Zauber', `${store.libraryEntries('spell').length} Einträge, nur in deinem Konto`)}
       </div>
+      <div class="menu-group">Anzeige</div>
+      <div class="menu">${menuItem('m-dice3d', '⚄', 'Würfelanimation', dice3d.isOn() ? 'An – 3D-Würfel vor dem Ergebnis, Antippen überspringt' : 'Aus – Ergebnis erscheint sofort')}</div>
       <div class="menu-group">Info</div>
       <div class="menu">${menuItem('m-about', 'ℹ', 'Über Heldenbogen', 'Regeln und Lizenz')}</div>`;
   }, {
     'm-signin': async () => { try { await sync.signIn(); closeModal(); } catch (e) { note('Anmeldung fehlgeschlagen', e.message); } },
     'm-signout': async () => { await sync.signOut(); renderModal(); },
+    'm-dice3d': () => { dice3d.setOn(!dice3d.isOn()); renderModal(); },
     'm-edit': () => { closeModal(); ui.view = 'edit'; window.scrollTo(0, 0); render(); },
     'm-levelup': () => levelUpWizard(),
     'm-chars': () => { closeModal(); ui.view = 'list'; render(); },
@@ -1686,6 +1692,7 @@ function openMenu() {
     'm-about': () => openModal(() => `${modalHead('Über Heldenbogen')}
       <p>Charakterbögen für D&amp;D nach den Regeln von 2024.</p>
       <p class="small">Die Regeldaten (Zauber, Klassen, Unterklassen) stammen aus dem <b>System Reference Document 5.2.1</b> (deutsche Fassung) von Wizards of the Coast LLC, verfügbar unter <a href="https://www.dndbeyond.com/srd" class="ui-link">dndbeyond.com/srd</a>, lizenziert unter <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" class="ui-link">CC BY 4.0</a>. Die Texte wurden für die App aufbereitet.</p>
+      <p class="small">3D-Würfel: <b>dice-box-threejs</b> von 3D Dice (MIT-Lizenz, Lizenztext unter <a href="vendor/dice-box-threejs/LICENSE" class="ui-link">vendor/dice-box-threejs/LICENSE</a>).</p>
       <p class="small muted">Inoffizielle Fan-App, nicht von Wizards of the Coast unterstützt. Eigene Einträge und Charakterdaten liegen nur in deinem Konto bzw. auf deinem Gerät.</p>`),
   });
 }

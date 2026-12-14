@@ -1085,3 +1085,8 @@ input[type=checkbox] { accent-color: var(--gold); }
   .mw-ops > .btn.mw-c-hit { padding: 4px; gap: 3px; }
   .mw-ops > .btn.mw-c-hit .hb-icon { width: 13px; height: 13px; }
 }
+
+/* Würfelanimation: durchsichtige Ebene über der App, Antippen überspringt */
+.dice3d { position: fixed; inset: 0; z-index: 70; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, visibility .2s; }
+.dice3d.on { opacity: 1; visibility: visible; pointer-events: auto; background: rgba(4, 8, 18, .32); }
+.dice3d canvas { display: block; width: 100% !important; height: 100% !important; }
