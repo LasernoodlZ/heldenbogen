@@ -768,7 +768,7 @@ function renderInventory(c) {
     <section class="card">
       <h2>Münzen</h2>
       <div class="stats">${COINS.map(([k, n]) => `<label class="stat"><div class="lbl">${n}</div>
-        <input type="number" inputmode="numeric" value="${Number(c.coins?.[k]) || 0}" data-bind="coins.${k}" data-type="num" style="text-align:center;font:600 22px var(--serif);border:0;background:none;min-height:0;padding:2px"></label>`).join('')}</div>
+        <input type="number" inputmode="numeric" value="${Number(c.coins?.[k]) || 0}" data-bind="coins.${k}" data-type="num" style="text-align:center;font:700 22px var(--sans);font-variant-numeric:tabular-nums;border:0;background:none;min-height:44px;padding:0"></label>`).join('')}</div>
     </section>
     <section class="card">
       <h2><span class="grow">Ausrüstung</span><span class="tag ${attuned > 3 ? 'red' : 'gold'}">Eingestimmt ${attuned}/3</span><button class="btn sm" data-act="item-edit" data-id="">+ Neu</button></h2>

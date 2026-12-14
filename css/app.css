@@ -5,6 +5,8 @@
  */
 /* Lokale Schriften (SIL OFL 1.1, Lizenztexte in fonts/) */
 @font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* Ziffern in Serifentext aus der Sans-Schrift: Cormorant hat im Untersatz nur Mediävalziffern („1“ sähe aus wie „I“) */
+@font-face { font-family: "MW Ziffern"; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0030-0039; }
 @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 :root {
   --bg: #0c1426;
@@ -58,7 +60,7 @@
   --icon-size-large: 46px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --serif: "MW Ziffern", "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
   --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color-scheme: dark;
   /* Spacing scale (legacy values preserved where needed) */
@@ -887,3 +889,76 @@ body { background-image: radial-gradient(120% 60% at 50% 0%, #101b3a, var(--bg) 
   .tabbar button { font-size: 11.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .mw-kwbtn .chev { transition: none; } }
+
+/* =====================================================================
+   Mondweber – übrige Tabs (Übersicht, Zauber, Merkmale, Inventar, Notizen, Bearbeiten)
+   Gleiche Muster wie im Kampf-Tab: Abschnitte statt Kastenkarten, Mond + Haarlinie,
+   antippbare Werte erkennbar, ruhige Zeilen, Punktreihen.
+   ===================================================================== */
+:root { --mw-moon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 3a9 9 0 1 0 6 13A7 7 0 0 1 15 3z'/%3E%3C/svg%3E"); }
+
+/* Kopfzeile: Nachtband hinter dem Porträt, Porträt mit Mondring */
+.topbar { background: var(--bg); isolation: isolate; overflow: hidden; }
+.topbar::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url("../img/mw-vista-band.svg") left center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .55) 40%, transparent 75%); mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, .55) 40%, transparent 75%); opacity: .9; pointer-events: none; }
+.topbar .avatar { box-shadow: 0 0 0 2px #0b1428, 0 0 0 3.5px rgba(163, 224, 191, .75), 0 0 14px rgba(163, 224, 191, .3); }
+.topbar h1 { text-shadow: 0 0 18px rgba(159, 220, 240, .25); }
+.topbar .btn.icon:not(.gold) { background: transparent !important; border-color: transparent; box-shadow: none; color: var(--muted); }
+
+/* Abschnitte statt Kastenkarten */
+.content .grid { gap: 22px; }
+.content .card:not(.charcard) { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.content .card:not(.charcard) > h2 {
+  font: italic 600 21px/1.15 var(--serif); color: #eef3fb; letter-spacing: 0; text-transform: none;
+  border-bottom: 0; padding: 4px 0; margin: 0 0 6px; gap: 10px; flex-wrap: wrap; row-gap: 4px;
+}
+.content .card:not(.charcard) > h2::before { content: ''; flex: none; width: 14px; height: 14px; background: var(--gold); filter: drop-shadow(0 0 4px rgba(159, 220, 240, .6));
+  -webkit-mask: var(--mw-moon-mask) center / contain no-repeat; mask: var(--mw-moon-mask) center / contain no-repeat; }
+.content .card:not(.charcard) > h2::after { content: ''; order: 1; flex: 1 1 24px; height: 1px; background: linear-gradient(90deg, rgba(190, 208, 240, .34), transparent); }
+.content .card:not(.charcard) > h2 > .grow { flex: 0 1 auto; }
+.content .card:not(.charcard) > h2 > :not(.grow) { order: 2; font-style: normal; }
+.content .card > h2 .btn { font-style: normal; font-weight: 500; background: transparent; background-image: none; border-color: rgba(190, 208, 240, .34); color: var(--text); box-shadow: none; }
+.content .card .hr { background: linear-gradient(90deg, var(--line), transparent); margin: 14px 0 10px; }
+
+/* Werte: nur Anzeige = ohne Rahmen; antippbar = Mond-Fläche wie im Kampf-Tab */
+.content .stat { background: none; background-image: none; border: 0; box-shadow: none; border-radius: 12px; padding: 8px 6px; }
+.content .stat .lbl { font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.content .stat .val { font: 700 26px/1.1 var(--sans); font-variant-numeric: tabular-nums; }
+.content button.stat { background: linear-gradient(180deg, rgba(159, 220, 240, .11), rgba(159, 220, 240, .03)); box-shadow: inset 0 0 0 1px rgba(159, 220, 240, .26), inset 0 1px 0 rgba(255, 255, 255, .06); color: inherit; }
+.content button.stat .lbl { color: #bfe3f2; }
+.content .stat.on { background: linear-gradient(180deg, rgba(159, 220, 240, .2), rgba(159, 220, 240, .06)); }
+.content .stat.on .val { color: var(--gold); text-shadow: 0 0 12px rgba(159, 220, 240, .5); }
+/* eingebbare Werte (Münzen): Eingabefeld erkennbar */
+.content label.stat { box-shadow: inset 0 0 0 1px rgba(176, 196, 232, .16); background: rgba(10, 16, 34, .45); }
+
+/* Attribute: Modifikator würfelt, Rettung wie die Rettungswürfel im Kampf */
+.content .ability { background: none; background-image: none; border: 0; box-shadow: inset 0 0 0 1px rgba(176, 196, 232, .14); border-radius: 14px; }
+.content .ability .mod { border-radius: 10px; color: #f2fbff; }
+.content .ability .score { border-color: rgba(176, 196, 232, .2); }
+.content .ability .save { border: 0; border-radius: 10px; min-height: 44px; background: linear-gradient(180deg, rgba(159, 220, 240, .08), rgba(159, 220, 240, .02)); box-shadow: inset 0 0 0 1px rgba(176, 196, 232, .2); color: var(--text); }
+.content .ability .save.prof { box-shadow: inset 0 0 0 1px var(--gold-line), inset 0 0 12px rgba(159, 220, 240, .1); color: var(--gold); }
+
+/* Zeilen und Merkmale: Haarlinien statt fester Trennstriche */
+.content .li { border-bottom-color: rgba(176, 196, 232, .1); }
+.content .feature + .feature { border-top-color: rgba(176, 196, 232, .1); }
+.content .feature summary .t { font-weight: 600; }
+
+/* Punktreihen wie die Vorräte im Kampf-Tab */
+.content .pips { gap: 0; }
+.content .pip::before { inset: 16px; border: 0; background: #c9d5e8; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .25); }
+.content .pip.sq::before { inset: 17px; border-radius: 2px; transform: rotate(45deg); }
+.content .pip.used::before { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(176, 196, 232, .4); }
+.content .pip.ok::before { background: var(--green); } .content .pip.fail::before { background: var(--red); }
+.content .pip.ok.used::before, .content .pip.fail.used::before { background: transparent; }
+
+/* Ausrüstungsplätze und Notizfelder im Nachtton */
+.content .doll, .content .doll-extra { background: rgba(10, 16, 34, .5); box-shadow: inset 0 0 0 1px rgba(176, 196, 232, .12); border-color: transparent; }
+.content textarea { background: rgba(10, 16, 34, .5); border-color: rgba(176, 196, 232, .16); }
+.content .li > button.name { min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
+/* Handy: Zeilen mit Punktreihe (Ressourcen, Ladungen) zweizeilig – Name oben, Punkte und Knöpfe darunter */
+@media (max-width: 599px) {
+  .content .li:has(> .pips) { flex-wrap: wrap; row-gap: 2px; }
+  .content .li:has(> .pips) > .name { flex: 1 1 100%; }
+  .content .li:has(> .pips) > .pips { margin-right: auto; margin-left: -12px; }
+}
+@media (max-width: 599px) { .content .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
