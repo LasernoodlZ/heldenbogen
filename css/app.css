@@ -857,10 +857,13 @@ body { background-image: radial-gradient(120% 60% at 50% 0%, #101b3a, var(--bg) 
   .mw-sch .t { max-width: none; white-space: normal; }
   .mw-sch { white-space: normal; }
   .mw-dots { margin-left: -12px; flex-wrap: wrap; }
-  .mw-row { display: flex; flex-wrap: wrap; column-gap: 12px; row-gap: 6px; }
-  .mw-row .mw-glyph { flex: none; }
-  .mw-row .mw-nm { flex: 1 1 150px; }
-  .mw-row .mw-ops { margin-left: auto; }
+  /* Name oben, Knopfgruppe darunter in festem Raster: Trefferwurf | Schaden/Heilung | Ausführen | Bearbeiten */
+  .mw-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; row-gap: 6px; }
+  .mw-row .mw-ops { grid-column: 1 / -1; display: grid; grid-template-columns: 52px minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 8px; align-items: stretch; }
+  .mw-row .mw-ops:empty { display: none; }
+  .mw-ops > .mw-c-hit { grid-column: 1; } .mw-ops > .mw-c-dmg { grid-column: 2; } .mw-ops > .mw-c-run { grid-column: 3; } .mw-ops > .mw-c-edit { grid-column: 4; }
+  .mw-ops > .btn { min-width: 0; padding: 4px 8px; white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+  .mw-ops > .muted { align-self: center; text-align: center; }
   .mw-nm .d { white-space: normal; }
   .mw-subh, .mw-empty { margin-left: 52px; padding-left: 0; }
   .mw-gt { font-size: 21px; flex-wrap: wrap; }
@@ -962,3 +965,25 @@ body { background-image: radial-gradient(120% 60% at 50% 0%, #101b3a, var(--bg) 
   .content .li:has(> .pips) > .pips { margin-right: auto; margin-left: -12px; }
 }
 @media (max-width: 599px) { .content .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Kampfzeilen: gemeinsames unsichtbares Spaltenraster (iPad) ----------
+   Icon | Name + Beschreibung | Trefferwurf | Schaden/Heilung | Ausführen | Bearbeiten.
+   Alle Abschnitte teilen über Subgrid dieselben Spalten; fehlende Knöpfe lassen ihren Platz frei. */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 600px) {
+    .mw-main { display: grid; grid-template-columns: 44px minmax(0, 1fr) repeat(4, auto); column-gap: 10px; align-content: start; }
+    .mw-main > * { grid-column: 1 / -1; min-width: 0; }
+    .mw-sec { display: grid; grid-template-columns: subgrid; align-content: start; }
+    .mw-sec > * { grid-column: 1 / -1; min-width: 0; }
+    .mw-sec > .mw-row { grid-template-columns: subgrid; }
+    .mw-row > .mw-glyph { grid-column: 1; }
+    .mw-row > .mw-nm { grid-column: 2; }
+    .mw-row > .mw-ops { display: contents; }
+    .mw-ops > .mw-c-hit { grid-column: 3; } .mw-ops > .mw-c-dmg { grid-column: 4; } .mw-ops > .mw-c-run { grid-column: 5; } .mw-ops > .mw-c-edit { grid-column: 6; }
+    .mw-ops > .btn { justify-self: stretch; min-width: 44px; }
+    .mw-ops > .mw-c-dmg { max-width: 11rem; white-space: normal; line-height: 1.15; }
+    .mw-ops > .muted { align-self: center; }
+    .mw-sec > .mw-subh, .mw-sec > .mw-empty { grid-column: 2 / -1; margin-left: 0; padding-left: 0; }
+    .mw-row + .mw-row::before, .mw-subh + .mw-row::before { left: 54px; }
+  }
+}

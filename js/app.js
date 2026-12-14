@@ -328,8 +328,8 @@ function mwSpellRow(c, { e, s, k }, prefix = '') {
     : k.save ? `<span class="mw-sv">${R.SAVE_ABBR[k.save] || k.save}-Rettung SG ${R.spellSaveDC(c)}</span>` : '';
   const free = e.free ? ` <span class="mw-res ${e.free.used < e.free.max ? '' : 'out'}">frei ${e.free.max - e.free.used}/${e.free.max}</span>` : '';
   const meta = [prefix, s.level === 0 ? 'Zaubertrick' : `${s.level}. Grad`, s.range, s.concentration ? 'Konzentration' : ''].filter(Boolean).join(' · ');
-  const ops = `${dice ? `<button class="btn ${k.heal ? 'green' : 'red'}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}" aria-label="${k.heal ? 'Heilung' : 'Schaden'} ${esc(s.name)}: ${esc(dice)}">${esc(dice)}</button>` : ''}
-    <button class="btn mw-alt" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>`;
+  const ops = `${dice ? `<button class="btn mw-c-dmg ${k.heal ? 'green' : 'red'}" data-act="cs-dice" data-id="${e.id}" data-x="${esc(dice)}" aria-label="${k.heal ? 'Heilung' : 'Schaden'} ${esc(s.name)}: ${esc(dice)}">${esc(dice)}</button>` : ''}
+    <button class="btn mw-alt mw-c-run" data-act="spell-open" data-id="${e.id}">${s.level === 0 ? 'Wirken' : 'Wirken …'}</button>`;
   return mwRow(spellIcon(k), `${esc(s.name)}${free}${hit ? ` ${hit}` : ''}`, meta, ops, { open: { act: 'spell-open', id: e.id } });
 }
 // Zeitpunkt eines Angriffs (optionales Feld attacks[].timing; fehlt es oder ist es unbekannt, gilt „action“)
@@ -339,10 +339,10 @@ function mwAttackRow(c, a) {
   const dmg = R.attackDamage(c, a) || '–';
   const t = attackTiming(a);
   return mwRow('weapon', esc(a.name), [t !== 'action' ? ATTACK_TIMING[t] : '', a.range, a.notes].filter(Boolean).join(' · '), `
-    <button class="btn mw-roll" data-act="atk-roll" data-id="${a.id}" aria-label="Trefferwurf ${esc(a.name)}: ${R.fmt(R.attackBonus(c, a))}">${R.fmt(R.attackBonus(c, a))}</button>
-    <button class="btn red" data-act="atk-dmg" data-id="${a.id}" aria-label="Schaden ${esc(a.name)}: ${esc(dmg)}">${esc(dmg)}</button>
-    <button class="btn ghost" data-act="atk-dmg" data-id="${a.id}" data-crit="1" aria-label="Kritischer Schaden ${esc(a.name)}">Krit</button>
-    <button class="btn icon ghost" data-act="atk-edit" data-id="${a.id}" aria-label="${esc(a.name)} bearbeiten">${ico('edit')}</button>`);
+    <button class="btn mw-roll mw-c-hit" data-act="atk-roll" data-id="${a.id}" aria-label="Trefferwurf ${esc(a.name)}: ${R.fmt(R.attackBonus(c, a))}">${R.fmt(R.attackBonus(c, a))}</button>
+    <button class="btn red mw-c-dmg" data-act="atk-dmg" data-id="${a.id}" aria-label="Schaden ${esc(a.name)}: ${esc(dmg)}">${esc(dmg)}</button>
+    <button class="btn ghost mw-c-run" data-act="atk-dmg" data-id="${a.id}" data-crit="1" aria-label="Kritischer Schaden ${esc(a.name)}">Krit</button>
+    <button class="btn icon ghost mw-c-edit" data-act="atk-edit" data-id="${a.id}" aria-label="${esc(a.name)} bearbeiten">${ico('edit')}</button>`);
 }
 function mwFeatureRow(c, v) {
   const res = R.linkedResource(c, v.def.uses);
@@ -352,10 +352,10 @@ function mwFeatureRow(c, v) {
   const tag = res ? ` <span class="mw-res ${left ? '' : 'out'}" title="${esc(res.info.name)}">${left}/${res.info.max}${res.info.die ? ` · ${esc(res.info.die)}` : ''}</span>` : '';
   return mwRow(FEATURE_ICON[v.def.key] || 'features', `${esc(v.name)}${tag}`,
     [v.def.action, v.def.range, res?.info.die && sign ? `${sign}${res.info.die} auf einen Wurf` : ''].filter(Boolean).join(' · '),
-    res ? `<button class="btn mw-alt" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small">Ressource fehlt</span>');
+    res ? `<button class="btn mw-alt mw-c-run" data-act="feat-use" data-key="${esc(v.def.key)}" ${left > 0 ? '' : 'disabled'}>${verb}</button>` : '<span class="muted small mw-c-run">Ressource fehlt</span>');
 }
 const mwPotionRow = (i) => mwRow('potion', `${esc(i.name)} <span class="mw-res">×${i.qty}</span>`,
-  `Bonusaktion${potionDice(i) ? ` · ${potionDice(i)} TP` : ''}`, `<button class="btn mw-alt" data-act="potion" data-id="${i.id}">Trinken</button>`);
+  `Bonusaktion${potionDice(i) ? ` · ${potionDice(i)} TP` : ''}`, `<button class="btn mw-alt mw-c-run" data-act="potion" data-id="${i.id}">Trinken</button>`);
 
 const mwSection = (id, title, rows, extra = '') => `<section class="mw-sec" id="mw-${id}" data-jump="${id}">
   <h3 class="mw-gt" tabindex="-1">${moonGlyph()}<span>${title}</span>${extra}</h3>${rows}</section>`;
